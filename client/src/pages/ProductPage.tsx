@@ -50,7 +50,7 @@ export function ProductPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
       <Link
         to={paths.shop(locale)}
-        className="group inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-forest"
+        className="group inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-primary"
       >
         <ArrowLeft
           className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5 motion-reduce:transform-none rtl:-scale-x-100 rtl:group-hover:translate-x-0.5"
@@ -76,7 +76,7 @@ export function ProductPage() {
               {product.brand.name}
             </p>
           )}
-          <h1 className="mt-3 font-display text-display-2 text-forest">{name}</h1>
+          <h1 className="mt-3 font-display text-display-2 text-primary">{name}</h1>
 
           {variant && (
             <div className="mt-8 space-y-4 border-y border-line py-7">
@@ -100,8 +100,8 @@ export function ProductPage() {
           )}
 
           <section className="mt-10 border-t border-line pt-8">
-            <h2 className="text-sm font-semibold text-forest">{t('product', 'description')}</h2>
-            <div className="mt-3 max-w-[65ch] leading-relaxed whitespace-pre-line text-charcoal">
+            <h2 className="text-sm font-semibold text-primary">{t('product', 'description')}</h2>
+            <div className="mt-3 max-w-[65ch] leading-relaxed whitespace-pre-line text-ink">
               {description}
             </div>
           </section>
@@ -112,7 +112,7 @@ export function ProductPage() {
                 <li key={c.id}>
                   <Link
                     to={paths.category(locale, c.slug)}
-                    className="inline-flex min-h-11 items-center border border-line bg-white px-4 text-sm transition-colors hover:border-forest"
+                    className="inline-flex min-h-11 items-center border border-line bg-white px-4 text-sm transition-colors hover:border-primary"
                   >
                     {pick(c, 'name', locale)}
                   </Link>

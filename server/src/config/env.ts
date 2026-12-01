@@ -14,7 +14,7 @@ const envSchema = z.object({
   CLOUDINARY_CLOUD_NAME: z.string().min(1).optional(),
   CLOUDINARY_API_KEY: z.string().min(1).optional(),
   CLOUDINARY_API_SECRET: z.string().min(1).optional(),
-  CLOUDINARY_FOLDER: z.string().min(1).default('orologio/products'),
+  CLOUDINARY_FOLDER: z.string().min(1).default('horlogerie-dey/products'),
   /** Admin session lifetime in hours (absolute). */
   SESSION_TTL_HOURS: z.coerce
     .number()

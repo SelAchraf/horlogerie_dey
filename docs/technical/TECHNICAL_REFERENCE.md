@@ -1,12 +1,12 @@
 ---
-title: OROLOGIO Technical Reference
+title: Horlogerie Dey Technical Reference
 subtitle: How the watch store is built, run, debugged and extended
-commit: 9bcc6c4
-date: 2026-11-30
+commit: 13289cf
+date: 2026-12-01
 ---
 
 <!--
-This file is the source of docs/technical/OROLOGIO_Technical_Reference.pdf.
+This file is the source of docs/technical/Horlogerie_Dey_Technical_Reference.pdf.
 Rebuild: cd docs/technical/tools && npm install --no-package-lock && node build-pdf.mjs
 When you update the text for a newer commit, change `commit:` and `date:` above: they print on the
 cover and in every page footer.
@@ -14,7 +14,7 @@ cover and in every page footer.
 
 # Summary
 
-**OROLOGIO** is an e-commerce site for a watch shop that sells only in Algeria. Prices are in
+**Horlogerie Dey** is an e-commerce site for a watch shop that sells only in Algeria. Prices are in
 Algerian dinars (DZD). The site is in French (left to right) and Arabic (right to left). It has two
 sales channels (D-034): website orders paid by **cash on delivery (COD)**, and **in-person sales
 in the shop** ("boutique sales") that staff record in the admin panel. WhatsApp is only a contact
@@ -110,7 +110,7 @@ versions in `pnpm-lock.yaml` (lockfile v9.0).
 # Repository structure
 
 ```text
-orologio/
+horlogerie-dey/
 ├── AGENTS.md, CLAUDE.md          rules for contributors and AI agents (read first)
 ├── PRODUCT.md, IMAGE_PLAN.md     short product record; plan for non-product storefront images
 ├── README.md
@@ -187,7 +187,7 @@ calls), `<name>.schemas.ts` (zod schemas grouped as `{ body, query, params }`), 
 - **In development**, Vite serves the client on `http://localhost:5173` and proxies `/api`,
   `/robots.txt` and `/sitemap.xml` to `http://localhost:4000` (`client/vite.config.ts`).
 - **In production**, Nginx serves `client/dist` and forwards the same three paths to the API on
-  `127.0.0.1:4000`. Shop and API share one origin (`deploy/nginx/orologio.conf`,
+  `127.0.0.1:4000`. Shop and API share one origin (`deploy/nginx/horlogerie-dey.conf`,
   `docs/DEPLOYMENT.md` §1).
 - Images are uploaded by the server, never by the browser (D-012). The browser loads them straight
   from `res.cloudinary.com`, with `f_auto,q_auto,c_limit,w_<width>` added to the URL
@@ -205,7 +205,7 @@ Step by step, in the order of `createApp()` (`server/src/app.ts`):
 4. `express.json({ limit: '100kb' })`: parses JSON bodies. A bad body becomes `400 BAD_REQUEST
 "Malformed request body"`. A body over 100 kB becomes status 413 with the same code and message
    (`error-handler.ts`).
-5. `cookieParser()`: makes `orologio_admin_session` readable.
+5. `cookieParser()`: makes `horlogerie_dey_admin_session` readable.
 6. `pinoHttp({ logger, redact: [...] })`: one log line per request; the `authorization` header,
    the `cookie` header and `res.headers["set-cookie"]` are redacted.
 7. `app.use('/api/v1', apiRouter)`, then `app.use(seoRouter)` for `/robots.txt` and `/sitemap.xml`.
@@ -235,7 +235,7 @@ There are no global rate-limit, session or CSRF middlewares. They are attached p
 ## Client data flow
 
 - **Routing** (`client/src/app/router.tsx`). `/` redirects to `/<locale>`: the locale saved in
-  `localStorage['orologio:locale']`, otherwise `ar` when `navigator.language` starts with `ar`,
+  `localStorage['horlogerie-dey:locale']`, otherwise `ar` when `navigator.language` starts with `ar`,
   otherwise `fr`. Everything else lives under `/:locale`. `LocaleBoundary` sends an unknown locale
   to `/fr`, wraps the tree in `I18nProvider` and renders `ScrollRestoration`. The `/:locale` route
   has `errorElement: <ErrorPage />`.
@@ -282,7 +282,7 @@ There are no global rate-limit, session or CSRF middlewares. They are attached p
   the queue and timers live in `toast-store.ts`. Used by "Ajouter au panier".
 - **Browser storage**: the cart in `localStorage` (`client/src/features/cart/cart.ts`); the
   checkout `clientRequestId`, the last order (for the confirmation page) and
-  `orologio:last-order-document` (the order whose bon de commande already downloaded by itself,
+  `horlogerie-dey:last-order-document` (the order whose bon de commande already downloaded by itself,
   D-049) in `sessionStorage` (`client/src/pages/CheckoutPage.tsx`,
   `client/src/features/checkout/last-order.ts`); the admin
   sidebar state in `localStorage` (`client/src/features/admin/AdminLayout.tsx`).
@@ -339,8 +339,8 @@ Four tables stand alone, with no foreign keys: `DeliveryRate`, `StoreSetting`, `
 | `Page` (`pages`)                                     | PK `key`, `titleFr/Ar`, `contentFr/Ar`, `isPublished`                                                                                                                                                                                                                                                                                                                                                            | Non-FAQ pages need content in both languages to save.                                                                                                               |
 | `FaqItem` (`faq_items`)                              | `questionFr/Ar`, `answerFr/Ar`, `sortOrder`, `isPublished`                                                                                                                                                                                                                                                                                                                                                       | At most 100 (D-037).                                                                                                                                                |
 
-**CHECK constraints** live only in `server/prisma/migrations/20261119150000_sales_channels_boutique/migration.sql`
-`20261130083944_checkout_commune_code_conditional_address/migration.sql` and `20261130120000_optional_home_address/migration.sql` (Prisma does not model them):
+**CHECK constraints** live only in `server/prisma/migrations/20261201000000_init/migration.sql` (Prisma does not
+model them):
 
 - `orders_website_delivery_check`: a `WEBSITE` order has `customerName`, `customerPhone`, `wilayaCode`,
   `wilayaName` and `commune`; the address is optional (D-051).
@@ -494,7 +494,7 @@ browser (D-049): it downloads by itself once per order, and a button downloads i
 
 | Method | Path                   | Access                                                   | Validation                                                                                         | Success                                                             | Errors                                                                            |
 | ------ | ---------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| POST   | `/admin/auth/login`    | Public, `loginRateLimit` 10 / 15 min                     | `loginSchema` `{ username (trimmed, lower case, 1–254), password 1–256 }`                          | 200 `{ user }` + `Set-Cookie: orologio_admin_session`               | 401 `UNAUTHORIZED` "Invalid username or password" (also inactive accounts); 429   |
+| POST   | `/admin/auth/login`    | Public, `loginRateLimit` 10 / 15 min                     | `loginSchema` `{ username (trimmed, lower case, 1–254), password 1–256 }`                          | 200 `{ user }` + `Set-Cookie: horlogerie_dey_admin_session`         | 401 `UNAUTHORIZED` "Invalid username or password" (also inactive accounts); 429   |
 | POST   | `/admin/auth/logout`   | `requireAuth`                                            | —                                                                                                  | 204, cookie cleared                                                 | —                                                                                 |
 | GET    | `/admin/auth/me`       | `requireAuth`                                            | —                                                                                                  | 200 `{ user }` (`SessionUser`)                                      | —                                                                                 |
 | PATCH  | `/admin/auth/me`       | `requireAuth`                                            | `updateMeSchema` `{ fullName?, phone?, email? }` (strict, at least one; `email: null`/`""` clears) | 200 `{ user }`                                                      | 409 `PHONE_TAKEN`, `EMAIL_TAKEN`                                                  |
@@ -602,7 +602,7 @@ Sources: `server/src/modules/auth/auth.service.ts`, `server/src/middleware/auth.
   all get the same `401 "Invalid username or password"`.
 - **Token**: 32 random bytes, base64url. The cookie holds the raw token; the `sessions` table stores
   only its SHA-256 hash (`tokenHash`). The session also records IP and user agent.
-- **Cookie** `orologio_admin_session` (`sessionCookieOptions`): `httpOnly`, `sameSite: 'strict'`,
+- **Cookie** `horlogerie_dey_admin_session` (`sessionCookieOptions`): `httpOnly`, `sameSite: 'strict'`,
   `path: '/api/v1/admin'`, `secure` only when `NODE_ENV=production`, `expires` = session expiry.
 - **TTL**: `SESSION_TTL_HOURS` (default 12, at most 720). The expiry is absolute; activity only
   updates `lastSeenAt` (at most once a minute), never `expiresAt`.
@@ -688,37 +688,36 @@ pnpm --filter server user:transfer-super-admin -- <from> <to>
 #   SUPER_ADMIN, <from> (must be SUPER_ADMIN) becomes ADMIN; both users' sessions deleted
 ```
 
-The migration `20261124170100_promote_first_super_admin` promotes the oldest active `ADMIN` when no
-`SUPER_ADMIN` exists, and does nothing otherwise.
+The owner's account is created as `SUPER_ADMIN` by `pnpm --filter server db:seed` (D-042).
 
 # Configuration
 
 ## Server environment (`server/src/config/env.ts`)
 
 `import 'dotenv/config'` loads `server/.env` (in production that is a symlink to
-`/srv/orologio/shared/server.env`, `docs/DEPLOYMENT.md` §3.6). The variables are then validated with
+`/srv/horlogerie-dey/shared/server.env`, `docs/DEPLOYMENT.md` §3.6). The variables are then validated with
 zod.
 
-| Variable                | Required?              | Default                 | Effect                                                                                                                                                | Example                                           |
-| ----------------------- | ---------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-| `NODE_ENV`              | no                     | `development`           | `development`, `test` or `production`. Production: `Secure` cookie, `info` logs. Test: silent logs. Development: `debug` logs, Prisma `warn`+`error`. | `production`                                      |
-| `PORT`                  | no                     | `4000`                  | Listening port (positive integer). Must match `proxy_pass` in `orologio.conf`.                                                                        | `4000`                                            |
-| `HOST`                  | no (yes in production) | all interfaces          | Interface to bind. Production uses `127.0.0.1` so that only Nginx reaches the API (D-048).                                                            | `127.0.0.1`                                       |
-| `CLIENT_ORIGIN`         | no                     | `http://localhost:5173` | Must be a URL. Used by CORS, the CSRF Origin check, `robots.txt` and `sitemap.xml`. Must match the browser origin **exactly** (no trailing slash).    | `https://example.dz`                              |
-| `DATABASE_URL`          | **yes**                | —                       | Must start with `postgresql://`. Used by the Prisma adapter and `prisma.config.ts`.                                                                   | `postgresql://orologio:…@127.0.0.1:5432/orologio` |
-| `SESSION_TTL_HOURS`     | no                     | `12`                    | Admin session lifetime, integer 1–720.                                                                                                                | `12`                                              |
-| `CLOUDINARY_CLOUD_NAME` | for uploads            | —                       | Uploads work only when all three credentials are set; otherwise image endpoints answer 503.                                                           | `demo-cloud`                                      |
-| `CLOUDINARY_API_KEY`    | for uploads            | —                       | —                                                                                                                                                     | (secret)                                          |
-| `CLOUDINARY_API_SECRET` | for uploads            | —                       | —                                                                                                                                                     | (secret)                                          |
-| `CLOUDINARY_FOLDER`     | no                     | `orologio/products`     | Prefix of every public id: `<folder>/<productId>/…`, `<folder>/brands/…`.                                                                             | `orologio/products`                               |
+| Variable                | Required?              | Default                   | Effect                                                                                                                                                | Example                                                       |
+| ----------------------- | ---------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `NODE_ENV`              | no                     | `development`             | `development`, `test` or `production`. Production: `Secure` cookie, `info` logs. Test: silent logs. Development: `debug` logs, Prisma `warn`+`error`. | `production`                                                  |
+| `PORT`                  | no                     | `4000`                    | Listening port (positive integer). Must match `proxy_pass` in `horlogerie-dey.conf`.                                                                  | `4000`                                                        |
+| `HOST`                  | no (yes in production) | all interfaces            | Interface to bind. Production uses `127.0.0.1` so that only Nginx reaches the API (D-048).                                                            | `127.0.0.1`                                                   |
+| `CLIENT_ORIGIN`         | no                     | `http://localhost:5173`   | Must be a URL. Used by CORS, the CSRF Origin check, `robots.txt` and `sitemap.xml`. Must match the browser origin **exactly** (no trailing slash).    | `https://example.dz`                                          |
+| `DATABASE_URL`          | **yes**                | —                         | Must start with `postgresql://`. Used by the Prisma adapter and `prisma.config.ts`.                                                                   | `postgresql://horlogerie-dey:…@127.0.0.1:5432/horlogerie_dey` |
+| `SESSION_TTL_HOURS`     | no                     | `12`                      | Admin session lifetime, integer 1–720.                                                                                                                | `12`                                                          |
+| `CLOUDINARY_CLOUD_NAME` | for uploads            | —                         | Uploads work only when all three credentials are set; otherwise image endpoints answer 503.                                                           | `demo-cloud`                                                  |
+| `CLOUDINARY_API_KEY`    | for uploads            | —                         | —                                                                                                                                                     | (secret)                                                      |
+| `CLOUDINARY_API_SECRET` | for uploads            | —                         | —                                                                                                                                                     | (secret)                                                      |
+| `CLOUDINARY_FOLDER`     | no                     | `horlogerie-dey/products` | Prefix of every public id: `<folder>/<productId>/…`, `<folder>/brands/…`.                                                                             | `horlogerie-dey/products`                                     |
 
 **Seed-only variables** (`server/prisma/seed.ts`), read only by `pnpm --filter server db:seed`:
 `ADMIN_USERNAME` (username rules), `ADMIN_PHONE` (Algerian phone), `ADMIN_PASSWORD` (≥12),
 `ADMIN_NAME` (default `Store Admin`), `ADMIN_EMAIL` (optional).
 
-**Deploy-script variables** (`deploy/scripts/*.sh`): `OROLOGIO_ROOT`, `OROLOGIO_ENV_FILE`,
-`OROLOGIO_BACKUP_DIR` (default `/var/backups/orologio`), `OROLOGIO_BACKUP_KEEP_DAYS` (default 30),
-`OROLOGIO_BACKUP_REMOTE` (rclone remote; off-server copy when set), `OROLOGIO_SYSTEMCTL` (default
+**Deploy-script variables** (`deploy/scripts/*.sh`): `HORLOGERIE_DEY_ROOT`, `HORLOGERIE_DEY_ENV_FILE`,
+`HORLOGERIE_DEY_BACKUP_DIR` (default `/var/backups/horlogerie-dey`), `HORLOGERIE_DEY_BACKUP_KEEP_DAYS` (default 30),
+`HORLOGERIE_DEY_BACKUP_REMOTE` (rclone remote; off-server copy when set), `HORLOGERIE_DEY_SYSTEMCTL` (default
 `sudo systemctl`). Defaults are in `deploy/scripts/lib.sh` and each script.
 
 **What happens when a value is missing or wrong.** `env.ts` runs `safeParse`. On failure it prints
@@ -786,11 +785,9 @@ a fresh clone against a database that is already migrated, or a missing `src/gen
 | `db:generate`                      | `prisma generate`       | (Re)create `server/src/generated/prisma` (git-ignored).               |
 | `db:studio`                        | `prisma studio`         | Browse data.                                                          |
 
-The 18 migrations, in order (`server/prisma/migrations/`): `init`, `add_sessions`,
-`stock_movements_cascade_variant`, `order_client_request_id`, `brand_image`, `product_attributes`,
-`store_address_maps_url`, `gender_single_choice`, `variant_images`, `sales_channels_boutique`,
-`faq_items`, `variant_barcodes`, `user_roles_seller`, `user_username_phone`,
-`user_role_super_admin`, `promote_first_super_admin`, `checkout_commune_code_conditional_address`, `optional_home_address`. Never edit an applied migration (`CLAUDE.md`).
+One migration (`server/prisma/migrations/`): `20261201000000_init` (D-054), which creates the whole data model, the
+order CHECK constraints and the attribute reference data (Gender, Movement, Display, Strap, Case size, Water
+resistance). Later schema changes add migrations after it. Never edit an applied migration (`CLAUDE.md`).
 
 ## Seed scripts
 
@@ -801,7 +798,7 @@ The 18 migrations, in order (`server/prisma/migrations/`): `init`, `add_sessions
 | `db:seed:brands` [`-- --force-images`]     | `prisma/seed-brands.ts`         | Upserts brands from `seeds/brands.json` by slug (name, active flag); stops before writing if a listed name belongs to another slug. Each entry's `image` (a file in `client/public/brands/`) goes through the same pipeline as the category pictures (`prisma/lib/seed-images.ts`): checked like an admin upload, uploaded once to Cloudinary under `brands/seed-<slug>`, an admin logo kept unless `--force-images`, skipped with a warning without Cloudinary. Lists brands not in the file with their product counts. | Yes (upsert; never deletes).                                                             |
 | `db:seed:delivery` [`-- --missing-only`]   | `prisma/seed-delivery-rates.ts` | Upserts indicative per-wilaya fees from `seeds/delivery-rates.json` through the admin upsert. `--missing-only` creates only absent wilayas.                                                                                                                                                                                                                                                                                                                                                                              | Yes; without `--missing-only` it **overwrites** edited fees.                             |
 | `db:seed:pages`                            | `prisma/seed-pages.ts`          | Creates missing pages, **published** (D-052; drafted text still holds `[À compléter : …]` markers), and FAQ questions (unpublished while they hold a marker) from `seeds/pages.json`.                                                                                                                                                                                                                                                                                                                                    | Yes: never overwrites content or publish status.                                         |
-| `db:seed:settings` [`-- --force`]          | `prisma/seed-settings.ts`       | Fills the store settings (row id 1, D-021) from `seeds/settings.json`, validated with the admin schema (`updateSettingsSchema`; a refused value stops it before writing). Creates the row if missing, fills only null/empty fields (store names only while still `OROLOGIO`); `--force` overwrites every field in the file.                                                                                                                                                                                              | Yes: never overwrites an owner edit unless `--force`.                                    |
+| `db:seed:settings` [`-- --force`]          | `prisma/seed-settings.ts`       | Fills the store settings (row id 1, D-021) from `seeds/settings.json`, validated with the admin schema (`updateSettingsSchema`; a refused value stops it before writing). Creates the row if missing, fills only null/empty fields (store names only while still `Horlogerie Dey`); `--force` overwrites every field in the file.                                                                                                                                                                                        | Yes: never overwrites an owner edit unless `--force`.                                    |
 | `db:seed:demo-products` [`-- --reset`]     | `prisma/seed-demo-products.ts`  | Demo catalogue from `seeds/demo-products.json` + `client/public/watches/…`, images uploaded to Cloudinary (required). `--reset` deletes `demo-*` products and their images (refused if any is in an order).                                                                                                                                                                                                                                                                                                              | Yes (by slug/SKU/fixed public id). **Never in production** (`docs/DEPLOYMENT.md` §3.10). |
 
 ## Day-to-day commands
@@ -822,19 +819,19 @@ The built server starts with `pnpm --filter server start` (`node dist/server.js`
 ## Production deployment (summary of `docs/DEPLOYMENT.md`, D-048)
 
 - One Ubuntu 24.04 VPS with Nginx (Let's Encrypt TLS; HTTP and `www` redirect to
-  `https://<domain>`), the API as one Node process under systemd (`deploy/systemd/orologio-api.service`:
-  user `orologio`, `ExecStart=/usr/bin/node dist/server.js`, `Restart=on-failure`, hardening such as
-  `ProtectSystem=strict` and `ReadOnlyPaths=/srv/orologio`), and PostgreSQL 16 on the same host.
+  `https://<domain>`), the API as one Node process under systemd (`deploy/systemd/horlogerie-dey-api.service`:
+  user `horlogerie-dey`, `ExecStart=/usr/bin/node dist/server.js`, `Restart=on-failure`, hardening such as
+  `ProtectSystem=strict` and `ReadOnlyPaths=/srv/horlogerie-dey`), and PostgreSQL 16 on the same host.
   Firewall: ports 22, 80 and 443 only.
-- Nginx (`deploy/nginx/orologio.conf`): forwards `/api/`, `/robots.txt` and `/sitemap.xml` to
-  `127.0.0.1:4000` and overwrites `X-Forwarded-For`; serves `/srv/orologio/current/client/dist` with
+- Nginx (`deploy/nginx/horlogerie-dey.conf`): forwards `/api/`, `/robots.txt` and `/sitemap.xml` to
+  `127.0.0.1:4000` and overwrites `X-Forwarded-For`; serves `/srv/horlogerie-dey/current/client/dist` with
   an SPA fallback; `client_max_body_size 6m`; `/assets/` cached for a year, images for a week,
   `index.html` never (`no-cache`). Security headers, including the CSP, come from
-  `deploy/nginx/orologio-security-headers.conf`.
-- Layout: `/srv/orologio/{repo.git, releases/<UTC time>-<sha>, current → releases/…, shared/server.env, releases.log}`;
-  backups in `/var/backups/orologio`.
+  `deploy/nginx/horlogerie-dey-security-headers.conf`.
+- Layout: `/srv/horlogerie-dey/{repo.git, releases/<UTC time>-<sha>, current → releases/…, shared/server.env, releases.log}`;
+  backups in `/var/backups/horlogerie-dey`.
 - **Release**: tag on your machine (`git tag v1.1.0 && git push origin v1.1.0`), then on the server
-  `/srv/orologio/current/deploy/scripts/release.sh v1.1.0`. The script fetches the tag, runs
+  `/srv/horlogerie-dey/current/deploy/scripts/release.sh v1.1.0`. The script fetches the tag, runs
   `pnpm install --frozen-lockfile` and `pnpm build`, takes a `pre-release` backup, runs
   `prisma migrate deploy`, switches `current`, restarts the API, waits up to 30 s for
   `/api/v1/health/ready`, and switches back automatically on failure. It keeps 5 releases.
@@ -961,19 +958,19 @@ env validation (printed to the console only).
 - Errors: `errorHandler` logs only status ≥ 500, as
   `logger.error({ err, reqId, method, url }, 'Unhandled error')`. 4xx answers appear only in the
   request line.
-- Other lines: `OROLOGIO API listening` (host, port, env), `Deleted expired sessions`, `Expired
+- Other lines: `Horlogerie Dey API listening` (host, port, env), `Deleted expired sessions`, `Expired
 session cleanup failed`, failed Cloudinary deletes (logged without failing the request, D-026),
   and Prisma's own `warn`/`error` output (`server/src/lib/prisma.ts`).
 - Redacted: `req.headers.authorization`, `req.headers.cookie`, `res.headers["set-cookie"]`.
 - **Where to read them**: in development, the terminal running `pnpm dev` (pipe through
   `npx pino-pretty` if you want readable output; it is not a project dependency). In production,
-  journald: `journalctl -u orologio-api -f`. Nginx writes `/var/log/nginx/access.log` and
-  `error.log`. Release history is in `/srv/orologio/releases.log`, backup logs in
-  `journalctl -t orologio-backup`.
+  journald: `journalctl -u horlogerie-dey-api -f`. Nginx writes `/var/log/nginx/access.log` and
+  `error.log`. Release history is in `/srv/horlogerie-dey/releases.log`, backup logs in
+  `journalctl -t horlogerie-dey-backup`.
 
 ```bash
 # production: all 5xx in the last hour, with the matching error line
-journalctl -u orologio-api --since "1 hour ago" -o cat | grep -E '"statusCode":5|Unhandled error'
+journalctl -u horlogerie-dey-api --since "1 hour ago" -o cat | grep -E '"statusCode":5|Unhandled error'
 ```
 
 ## Troubleshooting playbook
@@ -1002,9 +999,9 @@ journalctl -u orologio-api --since "1 hour ago" -o cat | grep -E '"statusCode":5
 | Checkout says items must be reviewed; `POST /orders` 409                                                                                    | Price or stock changed since the item was put in the cart (`ITEMS_UNAVAILABLE` / `INSUFFICIENT_STOCK`)                                                                                                               | The response `details`                                                                             | Expected behaviour (D-023). The cart page re-quotes.                                                                                     |
 | Confirming an order: 409 `INSUFFICIENT_STOCK`                                                                                               | Pending orders reserve no stock (D-018); another order or a boutique sale took it                                                                                                                                    | Dashboard "À confirmer" short-stock warning; inventory                                             | Adjust stock or cancel the order.                                                                                                        |
 | `release.sh` stops before switching                                                                                                         | Install, build, backup or migration failed (`current` is untouched)                                                                                                                                                  | Script output; `releases.log`                                                                      | Fix and rerun (`docs/DEPLOYMENT.md` §4).                                                                                                 |
-| `release.sh` switched back automatically                                                                                                    | The API was not ready within 30 s (env error, DB, crash)                                                                                                                                                             | `journalctl -u orologio-api -n 100`                                                                | Fix the cause; rerun. Read the migrations before any rollback (§5).                                                                      |
-| Production 502 from Nginx                                                                                                                   | The API is down or listening on another port or host                                                                                                                                                                 | `systemctl status orologio-api`; `PORT`/`HOST` vs `proxy_pass`                                     | Restart; align `PORT`, `HOST=127.0.0.1` and `orologio.conf`.                                                                             |
-| Browser console shows a CSP violation in production                                                                                         | A new external source (font, script, image host) not in the CSP                                                                                                                                                      | `deploy/nginx/orologio-security-headers.conf`                                                      | Add the source deliberately, or keep the asset local.                                                                                    |
+| `release.sh` switched back automatically                                                                                                    | The API was not ready within 30 s (env error, DB, crash)                                                                                                                                                             | `journalctl -u horlogerie-dey-api -n 100`                                                          | Fix the cause; rerun. Read the migrations before any rollback (§5).                                                                      |
+| Production 502 from Nginx                                                                                                                   | The API is down or listening on another port or host                                                                                                                                                                 | `systemctl status horlogerie-dey-api`; `PORT`/`HOST` vs `proxy_pass`                               | Restart; align `PORT`, `HOST=127.0.0.1` and `horlogerie-dey.conf`.                                                                       |
+| Browser console shows a CSP violation in production                                                                                         | A new external source (font, script, image host) not in the CSP                                                                                                                                                      | `deploy/nginx/horlogerie-dey-security-headers.conf`                                                | Add the source deliberately, or keep the asset local.                                                                                    |
 
 ## How to trace a failing request end to end
 
@@ -1023,7 +1020,7 @@ journalctl -u orologio-api --since "1 hour ago" -o cat | grep -E '"statusCode":5
    - Business codes (`INSUFFICIENT_STOCK`, `CONFLICT` …): search for the code or message in
      `server/src/modules`: `grep -rn "INSUFFICIENT_STOCK" server/src/modules`.
    - `INTERNAL_ERROR`: go to the logs (next step).
-5. **Read the server log**. In dev, the `pnpm dev` terminal; in prod, `journalctl -u orologio-api`.
+5. **Read the server log**. In dev, the `pnpm dev` terminal; in prod, `journalctl -u horlogerie-dey-api`.
    Find the `request errored` line for the URL, take its `req.id`, and find the `Unhandled error`
    line with the same `reqId`. Its `err` has the stack.
 6. **Reproduce without the browser**. For public endpoints, `curl -s localhost:4000/api/v1/...`. For
@@ -1180,7 +1177,7 @@ them.
   every hour.
 - **Headers**: `helmet()` on the API. Nginx adds HSTS, `nosniff`, referrer policy, permissions
   policy, COOP and a CSP limited to the site, Google Fonts, `res.cloudinary.com` images and admin
-  `blob:` previews, with no inline scripts and no `eval` (`deploy/nginx/orologio-security-headers.conf`).
+  `blob:` previews, with no inline scripts and no `eval` (`deploy/nginx/horlogerie-dey-security-headers.conf`).
 - **Uploads**: admin only, in memory, at most 5 MB, one file. The declared MIME type must be
   JPEG/PNG/WebP/AVIF, and so must the content sniffed by `file-type`. SVG is refused because it can
   carry scripts (D-026). The browser never gets Cloudinary credentials.
@@ -1224,7 +1221,7 @@ Full text: [`docs/DECISIONS.md`](../DECISIONS.md). Status as recorded there.
 | D-008 | Website and WhatsApp ordering.                                                                   | Superseded by D-034                            |
 | D-009 | COD is the only website payment.                                                                 | Accepted; amended by D-034                     |
 | D-010 | Arabic and French.                                                                               | Accepted                                       |
-| D-011 | "Luxury Typography" style in forest green and champagne.                                         | Accepted                                       |
+| D-011 | "Luxury Typography" style in forest green and champagne (template).                              | Superseded by D-053                            |
 | D-012 | Images in Cloudinary, uploaded by the server after size/type/content checks.                     | Accepted                                       |
 | D-013 | DB sessions with a hashed opaque token in an HttpOnly cookie; Argon2id.                          | Accepted (amended by D-041, D-042)             |
 | D-014 | Node 20.20, pnpm 12 workspace, TypeScript, exact versions.                                       | Accepted                                       |
@@ -1263,9 +1260,11 @@ Full text: [`docs/DECISIONS.md`](../DECISIONS.md). Status as recorded there.
 | D-047 | Cloudinary transformations with `srcset`; route code loaded on demand.                           | Accepted                                       |
 | D-048 | Single Ubuntu VPS: Nginx, systemd API, PostgreSQL 16, release/rollback/backup scripts.           | Accepted                                       |
 | D-049 | Bon de commande PDF on the confirmation page, drawn in the browser from the saved order.         | Accepted                                       |
-| D-050 | Toast notifications, required-field asterisks and legends, browser-tab icon.                     | Accepted                                       |
+| D-050 | Toast notifications, required-field asterisks (legend removed), tab icon.                        | Accepted                                       |
 | D-051 | Commune chosen from the wilaya's list (server reference data); address optional, home only.      | Accepted (amended 2026-11-30)                  |
 | D-052 | The pages seed creates missing pages published; existing pages are never changed.                | Accepted                                       |
+| D-054 | One fresh `init` migration replaces the template's migration history.                            | Accepted                                       |
+| D-053 | Horlogerie Dey identity: name, technical names, neutral tokens, navy and gold heritage design.   | Accepted                                       |
 
 # Glossary and appendix
 
@@ -1307,12 +1306,12 @@ pnpm --filter server db:seed:settings [-- --force]
 pnpm --filter server user:reset-super-admin-password -- <username>
 pnpm --filter server user:transfer-super-admin -- <from> <to>
 pnpm --filter server start                    # node dist/server.js
-# production (as the orologio user)
-/srv/orologio/current/deploy/scripts/release.sh <tag>
-/srv/orologio/current/deploy/scripts/rollback.sh [release-folder]
-/srv/orologio/current/deploy/scripts/backup-db.sh daily|manual
-/srv/orologio/current/deploy/scripts/restore-db.sh <dump> <empty-database-url>
-journalctl -u orologio-api -f
+# production (as the horlogerie-dey user)
+/srv/horlogerie-dey/current/deploy/scripts/release.sh <tag>
+/srv/horlogerie-dey/current/deploy/scripts/rollback.sh [release-folder]
+/srv/horlogerie-dey/current/deploy/scripts/backup-db.sh daily|manual
+/srv/horlogerie-dey/current/deploy/scripts/restore-db.sh <dump> <empty-database-url>
+journalctl -u horlogerie-dey-api -f
 # this document
 cd docs/technical/tools && npm install --no-package-lock && node build-pdf.mjs
 ```

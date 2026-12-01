@@ -19,16 +19,13 @@ MANIFEST = ROOT / "src" / "lib" / "site-images.ts"
 #        optional crop window as fractions x0,y0,x1,y1)
 # The crop window is applied first; the result is then centre-cropped to the ratio.
 IMAGES = {
-    # Full-bleed home hero (D-030): the page crops it with object-fit, so keep the whole portrait frame.
-    "hero-home": ("hero-home.jpeg", None, [640, 960, 1280, 1856], None),
-    # Full-bleed home section (D-031): the supplied 3:2 frame, up to its full 2496 px width.
-    "story-atelier": ("story-atelier.jpg", 3 / 2, [640, 1200, 1800, 2496], None),
-    # Supplied at 2:1. Trim the curtain edge on the left and keep all three straps inside 21:9.
-    "divider-strap": ("divider-strap.jpg", 21 / 9, [800, 1600, 2400], (0.05, 0.12, 1.0, 0.955)),
-    "collection-fallback": ("collection-fallback.jpg", 3 / 2, [600, 1200], None),
-    "about-header": ("about-header.jpeg", 16 / 9, [640, 1280, 1920], None),
+    # Home hero arch (D-053): shown at 4:5 under a round-topped frame that hides the top corners.
+    "hero-home": ("hero-home.jpeg", 4 / 5, [640, 960, 1280, 1856], None),
+    # Collections arcade (D-053): a 3:4 arched window, at most ~260 px wide.
+    "collection-fallback": ("collection-fallback.jpg", 3 / 4, [480, 960], None),
 }
-# Link-preview image: JPEG, because some social crawlers do not read WebP.
+# Link-preview image: JPEG, because some social crawlers do not read WebP. The Horlogerie Dey card
+# (gold emblem and wordmark on navy, D-053) is its own source: image-sources/share-card.jpeg.
 SHARE = ("share-card.jpeg", 1200, 630)
 
 

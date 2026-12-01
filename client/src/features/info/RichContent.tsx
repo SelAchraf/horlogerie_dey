@@ -12,7 +12,7 @@ function Text({ text }: { text: string }) {
     <>
       {parts.map((part, i) =>
         i % 2 ? (
-          <mark key={i} className="bg-champagne-soft px-1 text-forest-deep">
+          <mark key={i} className="bg-accent-soft px-1 text-primary-deep">
             {part}
           </mark>
         ) : (
@@ -24,7 +24,7 @@ function Text({ text }: { text: string }) {
 }
 
 const linkClass =
-  'link-draw border-b border-champagne text-forest transition-colors hover:border-transparent';
+  'link-draw border-b border-accent text-primary transition-colors hover:border-transparent';
 
 function Inlines({ nodes }: { nodes: Inline[] }): ReactNode {
   return nodes.map((n, i) => {
@@ -32,7 +32,7 @@ function Inlines({ nodes }: { nodes: Inline[] }): ReactNode {
     const children = <Inlines nodes={n.children} />;
     if (n.type === 'strong')
       return (
-        <strong key={i} className="font-semibold text-forest">
+        <strong key={i} className="font-semibold text-primary">
           {children}
         </strong>
       );
@@ -64,7 +64,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <h2
           id={block.id}
-          className="mt-14 scroll-mt-28 font-display text-3xl leading-tight text-forest first:mt-0 sm:text-[2.125rem]"
+          className="mt-14 scroll-mt-28 font-display text-3xl leading-tight text-primary first:mt-0 sm:text-[2.125rem]"
         >
           <Inlines nodes={block.children} />
         </h2>
@@ -73,7 +73,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <h3
           id={block.id}
-          className="mt-9 scroll-mt-28 text-lg font-semibold text-forest first:mt-0"
+          className="mt-9 scroll-mt-28 text-lg font-semibold text-primary first:mt-0"
         >
           <Inlines nodes={block.children} />
         </h3>
@@ -94,7 +94,7 @@ function BlockView({ block }: { block: Block }) {
       const List = block.type;
       return (
         <List
-          className={`mt-5 space-y-2.5 ps-6 marker:text-champagne first:mt-0 ${
+          className={`mt-5 space-y-2.5 ps-6 marker:text-accent first:mt-0 ${
             block.type === 'ul' ? 'list-disc' : 'list-decimal marker:font-semibold'
           }`}
         >
@@ -121,7 +121,7 @@ export function RichContent({
 }) {
   const parsed = useMemo(() => blocks ?? parseContent(source ?? ''), [blocks, source]);
   return (
-    <div className={`text-[1.0625rem] leading-[1.8] text-charcoal ${className}`}>
+    <div className={`text-[1.0625rem] leading-[1.8] text-ink ${className}`}>
       {parsed.map((block, i) => (
         <BlockView key={i} block={block} />
       ))}

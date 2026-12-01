@@ -45,11 +45,11 @@ function renderFaq(url = '/fr/pages/faq', locale: Locale = 'fr') {
             <FaqList
               items={ITEMS}
               settings={{
-                storeNameFr: 'OROLOGIO',
-                storeNameAr: 'OROLOGIO',
+                storeNameFr: 'Horlogerie Dey',
+                storeNameAr: 'Horlogerie Dey',
                 whatsappNumber: '+213 555 00 00 00',
                 contactPhone: null,
-                contactEmail: 'contact@orologio.example',
+                contactEmail: 'contact@horlogerie-dey.example',
                 addressFr: null,
                 addressAr: null,
                 addressMapsUrl: null,

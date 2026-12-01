@@ -21,7 +21,7 @@ import { cdnImage } from '@/lib/image';
 export const MAX_IMAGES = 12;
 
 const tileButton =
-  'flex h-10 flex-1 items-center justify-center text-forest transition-colors hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent';
+  'flex h-10 flex-1 items-center justify-center text-primary transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent';
 
 /**
  * Product images: drop or pick files, thumbnails, drag (or arrow buttons) to reorder, remove,
@@ -128,7 +128,7 @@ export function ProductImagesField({
       onDrop={onCardDrop}
     >
       <div className="flex items-baseline justify-between gap-4">
-        <h2 id="images-title" className="font-display text-2xl text-forest">
+        <h2 id="images-title" className="font-display text-2xl text-primary">
           {t('adminCatalog', 'images')}
         </h2>
         <span className="text-sm text-muted tabular-nums">
@@ -146,7 +146,7 @@ export function ProductImagesField({
             if (tile.removed) {
               return (
                 <li key={tile.key} className="flex flex-col border border-dashed border-line">
-                  <span className="relative block aspect-4/5 w-full overflow-hidden bg-ivory">
+                  <span className="relative block aspect-4/5 w-full overflow-hidden bg-surface">
                     <img
                       src={cdnImage(tile.url, 320)}
                       alt=""
@@ -198,7 +198,7 @@ export function ProductImagesField({
                 onDragEnd={endTileDrag}
                 className={`flex flex-col border bg-white transition-[border-color,opacity] ${
                   isSelected || (overKey === tile.key && dragKey !== tile.key)
-                    ? 'border-forest'
+                    ? 'border-primary'
                     : 'border-line'
                 } ${dragKey === tile.key ? 'opacity-40' : ''} ${busy ? '' : 'cursor-grab active:cursor-grabbing'}`}
               >
@@ -209,7 +209,7 @@ export function ProductImagesField({
                   disabled={!variants}
                   aria-pressed={variants ? isSelected : undefined}
                   aria-label={t('adminCatalog', 'imageSelect', { n: index + 1 })}
-                  className="relative block aspect-4/5 w-full overflow-hidden bg-ivory disabled:cursor-[inherit]"
+                  className="relative block aspect-4/5 w-full overflow-hidden bg-surface disabled:cursor-[inherit]"
                 >
                   <img
                     src={cdnImage(tile.url, 320)}
@@ -219,17 +219,17 @@ export function ProductImagesField({
                     className={`size-full object-cover transition-opacity ${busy && tile.file ? 'opacity-40' : ''}`}
                   />
                   {index === 0 && (
-                    <span className="absolute inset-s-2 top-2 bg-forest px-2 py-0.5 text-[11px] tracking-wider text-ivory uppercase">
+                    <span className="absolute inset-s-2 top-2 bg-primary px-2 py-0.5 text-[11px] tracking-wider text-surface uppercase">
                       {t('adminCatalog', 'imageMain')}
                     </span>
                   )}
                   {tile.file && variants && (
-                    <span className="absolute inset-e-2 top-2 border border-line bg-white/95 px-2 py-0.5 text-[11px] tracking-wider text-forest uppercase">
+                    <span className="absolute inset-e-2 top-2 border border-line bg-white/95 px-2 py-0.5 text-[11px] tracking-wider text-primary uppercase">
                       {t('adminCatalog', 'imageNewBadge')}
                     </span>
                   )}
                   {variantName(tile.variantId) && (
-                    <span className="absolute inset-x-2 bottom-2 truncate border border-line bg-white/95 px-2 py-0.5 text-start text-[11px] text-charcoal">
+                    <span className="absolute inset-x-2 bottom-2 truncate border border-line bg-white/95 px-2 py-0.5 text-start text-[11px] text-ink">
                       {variantName(tile.variantId)}
                     </span>
                   )}
@@ -274,16 +274,16 @@ export function ProductImagesField({
 
       <label
         htmlFor={inputId}
-        className={`mt-4 flex flex-col items-center justify-center gap-1.5 border border-dashed px-4 py-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${
+        className={`mt-4 flex flex-col items-center justify-center gap-1.5 border border-dashed px-4 py-6 text-center transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${
           full || busy
             ? 'cursor-not-allowed border-line opacity-50'
             : fileOver
-              ? 'cursor-copy border-forest bg-champagne-soft/40'
-              : 'cursor-pointer border-line hover:border-forest'
+              ? 'cursor-copy border-primary bg-accent-soft/40'
+              : 'cursor-pointer border-line hover:border-primary'
         }`}
       >
-        <ImagePlus className="size-6 text-forest" aria-hidden="true" />
-        <span className="text-sm font-medium text-forest">
+        <ImagePlus className="size-6 text-primary" aria-hidden="true" />
+        <span className="text-sm font-medium text-primary">
           {t('adminCatalog', full ? 'imageLimit' : 'imageDrop')}
         </span>
         <span id={`${inputId}-hint`} className="text-xs text-muted">
@@ -312,7 +312,7 @@ export function ProductImagesField({
 
       {variants && selectedTile && (
         <div className="mt-4 border-t border-line pt-4">
-          <h3 className="text-sm font-semibold text-forest">
+          <h3 className="text-sm font-semibold text-primary">
             {t('adminCatalog', 'imageAltTitle', { n: selectedIndex + 1 })}
           </h3>
           <div className="mt-3">

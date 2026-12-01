@@ -17,7 +17,7 @@ export function isMovementType(value: string | null): value is MovementType {
 /** Status dot per type, from existing colour tokens only. */
 export const MOVEMENT_DOT: Record<MovementType, string> = {
   ORDER_CONFIRMED: 'bg-warning',
-  BOUTIQUE_SALE: 'bg-forest',
+  BOUTIQUE_SALE: 'bg-primary',
   ORDER_CANCELLED: 'bg-success',
   MANUAL_ADJUSTMENT: 'bg-muted',
 };

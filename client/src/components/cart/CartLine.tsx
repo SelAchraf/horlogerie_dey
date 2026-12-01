@@ -52,7 +52,7 @@ export function CartLine({
           <div className="min-w-0">
             <Link
               to={paths.product(locale, item.slug)}
-              className="link-draw font-display text-xl leading-tight text-forest"
+              className="link-draw font-display text-xl leading-tight text-primary"
             >
               {name}
             </Link>

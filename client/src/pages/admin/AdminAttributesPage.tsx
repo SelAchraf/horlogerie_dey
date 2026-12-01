@@ -34,7 +34,7 @@ export function AdminAttributesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">
+        <h1 className="font-display text-display-3 text-primary">
           {t('adminCatalog', 'attributesTitle')}
         </h1>
         <ButtonLink to={adminPaths.newAttribute(locale)}>
@@ -66,7 +66,7 @@ export function AdminAttributesPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {attributes.map((a) => (
-                <tr key={a.id} className="hover:bg-ivory">
+                <tr key={a.id} className="hover:bg-surface">
                   <td className="px-4 py-3">
                     <span className="font-medium">{attributeName(a, locale)}</span>
                   </td>
@@ -82,7 +82,7 @@ export function AdminAttributesPage() {
                         {a.values.slice(0, 2).map((v) => (
                           <li
                             key={v.id}
-                            className="border border-line bg-ivory px-2 py-0.5 text-xs whitespace-nowrap text-charcoal"
+                            className="border border-line bg-surface px-2 py-0.5 text-xs whitespace-nowrap text-ink"
                           >
                             {valueLabel(v, locale)}
                           </li>

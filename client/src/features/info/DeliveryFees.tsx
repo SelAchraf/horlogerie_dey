@@ -35,7 +35,7 @@ export function DeliveryFees({ rates }: { rates: DeliveryRate[] | null }) {
     <section className="mt-16" aria-labelledby={FEES_SECTION_ID}>
       <h2
         id={FEES_SECTION_ID}
-        className="scroll-mt-28 font-display text-3xl leading-tight text-forest sm:text-[2.125rem]"
+        className="scroll-mt-28 font-display text-3xl leading-tight text-primary sm:text-[2.125rem]"
       >
         {t('info', 'feesTitle')}
       </h2>
@@ -60,14 +60,14 @@ export function DeliveryFees({ rates }: { rates: DeliveryRate[] | null }) {
               onChange={(e) => setQuery(e.currentTarget.value)}
               placeholder={t('info', 'feesSearch')}
               autoComplete="off"
-              className="h-12 w-full border border-line bg-white ps-11 pe-4 text-base text-charcoal placeholder:text-muted focus-visible:border-forest"
+              className="h-12 w-full border border-line bg-white ps-11 pe-4 text-base text-ink placeholder:text-muted focus-visible:border-primary"
             />
           </div>
           <p className="mt-3 text-xs text-muted" aria-live="polite">
             {t('info', 'feesCount', { count: shown.length })}
           </p>
           {shown.length === 0 ? (
-            <p className="mt-4 border border-dashed border-line px-6 py-8 text-center text-charcoal">
+            <p className="mt-4 border border-dashed border-line px-6 py-8 text-center text-ink">
               {t('info', 'feesNoResults', { query: query.trim() })}
             </p>
           ) : (
@@ -76,10 +76,10 @@ export function DeliveryFees({ rates }: { rates: DeliveryRate[] | null }) {
               tabIndex={0}
               role="region"
               aria-label={t('info', 'feesTable')}
-              className="mt-3 max-h-[30rem] overflow-y-auto border border-line bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+              className="mt-3 max-h-[30rem] overflow-y-auto border border-line bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <table className="w-full text-sm">
-                <thead className="sticky top-0 bg-ivory text-xs tracking-wider text-muted uppercase">
+                <thead className="sticky top-0 bg-surface text-xs tracking-wider text-muted uppercase">
                   <tr className="border-b border-line">
                     <th scope="col" className="px-4 py-3 text-start font-medium">
                       {t('info', 'feesWilaya')}
@@ -95,20 +95,20 @@ export function DeliveryFees({ rates }: { rates: DeliveryRate[] | null }) {
                 <tbody className="divide-y divide-line">
                   {shown.map((r) => (
                     <tr key={r.wilayaCode}>
-                      <th scope="row" className="px-4 py-3 text-start font-normal text-charcoal">
+                      <th scope="row" className="px-4 py-3 text-start font-normal text-ink">
                         <span className="me-2 text-muted tabular-nums" dir="ltr">
                           {String(r.wilayaCode).padStart(2, '0')}
                         </span>
                         {pick(r, 'name', locale)}
                       </th>
-                      <td className="px-4 py-3 text-end whitespace-nowrap text-forest tabular-nums">
+                      <td className="px-4 py-3 text-end whitespace-nowrap text-primary tabular-nums">
                         {formatPrice(r.homeFee, locale)}
                       </td>
                       <td className="px-4 py-3 text-end whitespace-nowrap tabular-nums">
                         {r.stopDeskFee === null ? (
                           <span className="text-muted">{t('info', 'feesNone')}</span>
                         ) : (
-                          <span className="text-forest">{formatPrice(r.stopDeskFee, locale)}</span>
+                          <span className="text-primary">{formatPrice(r.stopDeskFee, locale)}</span>
                         )}
                       </td>
                     </tr>

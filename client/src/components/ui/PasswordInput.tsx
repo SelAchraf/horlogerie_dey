@@ -74,7 +74,7 @@ export function PasswordInput({
           aria-pressed={shown}
           aria-controls={rest.id}
           disabled={rest.disabled}
-          className="absolute inset-y-0 inset-e-0 flex w-11 items-center justify-center text-muted transition-colors duration-200 hover:text-charcoal focus-visible:text-forest disabled:cursor-not-allowed disabled:opacity-50"
+          className="absolute inset-y-0 inset-e-0 flex w-11 items-center justify-center text-muted transition-colors duration-200 hover:text-ink focus-visible:text-primary disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Icon className="size-4.5" aria-hidden="true" />
         </button>

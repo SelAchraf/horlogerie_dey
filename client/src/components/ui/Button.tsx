@@ -7,12 +7,11 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'accent';
 const base =
   'inline-flex min-h-11 items-center justify-center gap-2 rounded-none border px-6 py-3 text-sm font-medium tracking-wide transition-[background-color,border-color,color,transform] duration-200 ease-out hover:-translate-y-px active:translate-y-0 active:duration-75 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0 motion-reduce:transform-none';
 const variants: Record<Variant, string> = {
-  primary: 'border-forest bg-forest text-ivory hover:bg-forest-deep',
-  secondary: 'border-forest bg-transparent text-forest hover:bg-forest hover:text-ivory',
-  ghost: 'border-transparent bg-transparent text-forest hover:bg-line/60',
-  // For dark forest surfaces, where the primary button would disappear.
-  accent:
-    'border-champagne bg-champagne text-forest hover:border-champagne-soft hover:bg-champagne-soft',
+  primary: 'border-primary bg-primary text-surface hover:bg-primary-deep',
+  secondary: 'border-primary bg-transparent text-primary hover:bg-primary hover:text-surface',
+  ghost: 'border-transparent bg-transparent text-primary hover:bg-line/60',
+  // For dark primary surfaces, where the primary button would disappear.
+  accent: 'border-accent bg-accent text-primary hover:border-accent-soft hover:bg-accent-soft',
 };
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

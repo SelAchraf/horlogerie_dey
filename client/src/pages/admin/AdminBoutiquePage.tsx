@@ -13,7 +13,7 @@ import { ApiError } from '@/services/api';
 import type { StoreSettings } from '@/types/catalog';
 import type { BoutiqueSale, BoutiqueVariant } from '@/types/admin';
 import { Button } from '@/components/ui/Button';
-import { Input, Label, RequiredLegend, RequiredMark } from '@/components/ui/Field';
+import { Input, Label, RequiredMark } from '@/components/ui/Field';
 import { PhoneInput } from '@/components/ui/PhoneInput';
 import { Notice } from '@/components/admin/Notice';
 import { QuantityStepper } from '@/components/cart/QuantityStepper';
@@ -261,7 +261,7 @@ export function AdminBoutiquePage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-display-3 text-forest">{t('adminBoutique', 'title')}</h1>
+        <h1 className="font-display text-display-3 text-primary">{t('adminBoutique', 'title')}</h1>
         <p className="mt-2 max-w-3xl text-sm text-muted">{t('adminBoutique', 'hint')}</p>
       </div>
 
@@ -356,7 +356,7 @@ export function AdminBoutiquePage() {
           </div>
 
           <div className="border border-line bg-white p-5">
-            <h2 className="text-sm font-semibold text-forest">{t('adminBoutique', 'lines')}</h2>
+            <h2 className="text-sm font-semibold text-primary">{t('adminBoutique', 'lines')}</h2>
             {lines.length === 0 ? (
               <p className="mt-3 border border-dashed border-line p-6 text-center text-sm text-muted">
                 {t('adminBoutique', 'noLines')}
@@ -414,10 +414,9 @@ export function AdminBoutiquePage() {
         </section>
 
         <section className="space-y-4">
-          <RequiredLegend />
           <div className="border border-line bg-white p-5">
             <fieldset>
-              <legend className="mb-3 text-sm font-semibold text-forest">
+              <legend className="mb-3 text-sm font-semibold text-primary">
                 {t('adminBoutique', 'payment')}
                 <RequiredMark />
               </legend>
@@ -425,10 +424,10 @@ export function AdminBoutiquePage() {
                 {(['CASH', 'CARD'] as const).map((method) => (
                   <label
                     key={method}
-                    className={`flex min-h-11 cursor-pointer items-center justify-center border px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-forest ${
+                    className={`flex min-h-11 cursor-pointer items-center justify-center border px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary ${
                       payment === method
-                        ? 'border-forest bg-forest text-ivory'
-                        : 'border-line text-charcoal hover:border-forest'
+                        ? 'border-primary bg-primary text-surface'
+                        : 'border-line text-ink hover:border-primary'
                     }`}
                   >
                     <input
@@ -473,7 +472,7 @@ export function AdminBoutiquePage() {
 
           <div className="border border-line bg-white p-5">
             <fieldset className="space-y-3">
-              <legend className="mb-3 text-sm font-semibold text-forest">
+              <legend className="mb-3 text-sm font-semibold text-primary">
                 {t('adminBoutique', 'customer')}
               </legend>
               <div>
@@ -527,7 +526,7 @@ export function AdminBoutiquePage() {
             )}
             <div className="flex items-baseline justify-between border-t border-line pt-2">
               <dt className="font-medium">{t('adminBoutique', 'total')}</dt>
-              <dd className="font-display text-2xl text-forest tabular-nums">
+              <dd className="font-display text-2xl text-primary tabular-nums">
                 {formatPrice(total, locale)}
               </dd>
             </div>
@@ -544,7 +543,7 @@ export function AdminBoutiquePage() {
 
 function Thumb({ url }: { url: string | null }) {
   return (
-    <span className="block size-11 shrink-0 overflow-hidden bg-ivory">
+    <span className="block size-11 shrink-0 overflow-hidden bg-surface">
       {url && (
         <img src={cdnImage(url, 160)} alt="" className="size-full object-cover" loading="lazy" />
       )}
@@ -577,7 +576,7 @@ function SaleDone({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4 print:hidden">
         <div role="status">
-          <h1 className="font-display text-display-3 text-forest">{t('adminBoutique', 'done')}</h1>
+          <h1 className="font-display text-display-3 text-primary">{t('adminBoutique', 'done')}</h1>
           <p className="mt-1 text-sm text-muted">
             <bdi dir="ltr">{sale.orderNumber}</bdi>
           </p>
@@ -596,7 +595,7 @@ function SaleDone({
 
       <article className="print-receipt max-w-md border border-line bg-white p-6 text-sm">
         <header className="border-b border-dashed border-line pb-4 text-center">
-          <p className="font-display text-xl tracking-[0.2em] text-forest">
+          <p className="font-display text-xl tracking-[0.2em] text-primary">
             {pick(settings, 'storeName', locale)}
           </p>
           {address && <p className="mt-1 whitespace-pre-line text-muted">{address}</p>}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { jsonLd, localizedPath, pageSeo, productStructuredData } from './seo';
 
-const ORIGIN = 'https://orologio.dz';
+const ORIGIN = 'https://horlogerie-dey.dz';
 
 describe('pageSeo', () => {
   it('builds the canonical URL and both language alternates', () => {

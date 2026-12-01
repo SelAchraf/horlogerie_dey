@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState, type PointerEvent } from 'react';
+import { EASE_OUT } from '@/components/motion/ease';
 import { Link, useLocation } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
@@ -11,7 +12,7 @@ const CLOSE_DELAY = 150;
  * Header disclosure (D-036): a button that shows a list of links under it. Opens on click, and
  * on mouse hover with a short close delay. Closes on Escape (focus returns to the button), on an
  * outside click, when focus leaves, and on navigation. The button is never marked current; the
- * link for the current page is (`aria-current`, forest text and a champagne marker).
+ * link for the current page is (`aria-current`, primary text and a accent marker).
  */
 export function NavDropdown({ item }: { item: NavItem }) {
   const panelId = `${useId()}-panel`;
@@ -96,7 +97,7 @@ export function NavDropdown({ item }: { item: NavItem }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onClick}
-        className={`inline-flex items-center gap-1.5 pt-1 text-sm tracking-wide transition-colors hover:text-forest ${open ? 'text-forest' : 'text-charcoal'}`}
+        className={`inline-flex items-center gap-1.5 pt-1 text-sm tracking-wide transition-colors hover:text-primary ${open ? 'text-primary' : 'text-ink'}`}
       >
         <span className="link-draw">{item.label}</span>
         <ChevronDown
@@ -113,20 +114,20 @@ export function NavDropdown({ item }: { item: NavItem }) {
             initial={reduce ? { opacity: 1 } : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 1 } : { opacity: 0, y: -6 }}
-            transition={{ duration: reduce ? 0 : 0.18, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: reduce ? 0 : 0.18, ease: EASE_OUT }}
           >
-            <ul className="min-w-52 border border-line bg-ivory py-2 shadow-lift">
+            <ul className="min-w-52 border border-line bg-surface py-2 shadow-lift">
               {item.children?.map((child) => (
                 <li key={child.to}>
                   <Link
                     to={child.to!}
                     aria-current={child.current}
-                    className={`flex min-h-10 items-center gap-3 px-5 text-sm tracking-wide transition-colors hover:bg-white hover:text-forest focus-visible:outline-offset-[-3px] ${
-                      child.current ? 'text-forest' : 'text-charcoal'
+                    className={`flex min-h-10 items-center gap-3 px-5 text-sm tracking-wide transition-colors hover:bg-white hover:text-primary focus-visible:outline-offset-[-3px] ${
+                      child.current ? 'text-primary' : 'text-ink'
                     }`}
                   >
                     <span
-                      className={`size-1.5 shrink-0 rounded-full ${child.current ? 'bg-champagne' : 'bg-transparent'}`}
+                      className={`size-1.5 shrink-0 rounded-full ${child.current ? 'bg-accent' : 'bg-transparent'}`}
                       aria-hidden="true"
                     />
                     <span className="link-draw">{child.label}</span>

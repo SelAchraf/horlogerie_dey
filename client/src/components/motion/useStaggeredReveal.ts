@@ -1,17 +1,18 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { animate, useReducedMotionConfig, type AnimationPlaybackControls } from 'framer-motion';
+import { EASE_OUT, RISE, RISE_DURATION } from './ease';
 
 /**
- * "Fall perspective" entrance for a list of items (D-032).
+ * Staggered "rise" entrance for a list of items (D-032, calmed by D-053).
  *
- * The list is the 3D stage (`perspective: 1300px`). Each child carries `data-reveal-key` (a stable
- * id) and is what the IntersectionObserver watches; its first element child is what moves, so the
- * observer measures the item where it really sits, not its transformed box.
+ * Each child carries `data-reveal-key` (a stable id) and is what the IntersectionObserver watches;
+ * its first element child is what moves, so the observer measures the item where it really sits,
+ * not its transformed box.
  *
- * - Fine pointer, 768px and up: an item starts when its top edge + 20px enters the viewport.
- *   Items revealed by the same observer callback form a batch, in DOM order; item k (from 1)
- *   waits 100ms × k, and the count restarts with every batch.
- * - Coarse pointer or under 768px: every item fades in 200ms after mount, no 3D, no trigger.
+ * - Fine pointer, 768px and up: an item starts when its top edge + 20px enters the viewport, and
+ *   fades in while rising 14px. Items revealed by the same observer callback form a batch, in DOM
+ *   order; item k (from 1) waits 80ms × k, and the count restarts with every batch.
+ * - Coarse pointer or under 768px: every item fades in 200ms after mount, no movement, no trigger.
  * - Reduced motion (app MotionConfig): nothing moves.
  *
  * The hidden start state is written in a layout effect, so the markup itself is always visible
@@ -19,14 +20,11 @@ import { animate, useReducedMotionConfig, type AnimationPlaybackControls } from 
  * items that stay mounted when the list changes are never replayed.
  */
 
-const FALL_FROM = 'translateZ(400px) translateY(300px) rotateX(-65deg)';
-const FALL_TO = 'translateZ(0px) translateY(0px) rotateX(0deg)';
-/** CSS `ease-in-out`. */
-const EASE_IN_OUT = [0.42, 0, 0.58, 1] as const;
+const RISE_FROM = `translateY(${RISE}px)`;
+const RISE_TO = 'translateY(0px)';
 /** CSS `ease`. */
 const EASE = [0.25, 0.1, 0.25, 1] as const;
-const FALL_DURATION = 0.75;
-const STAGGER = 0.1;
+const STAGGER = 0.08;
 const FADE_DURATION = 0.4;
 const FADE_DELAY = 0.2;
 const SIMPLE_QUERY = '(max-width: 767px), (pointer: coarse)';
@@ -111,7 +109,7 @@ export function useStaggeredReveal<T extends HTMLElement>(keys: readonly string[
       pending.current.set(item, { key: item.dataset.revealKey! });
       const el = targetOf(item);
       el.style.opacity = '0';
-      if (!simple) el.style.transform = FALL_FROM;
+      if (!simple) el.style.transform = RISE_FROM;
     }
 
     if (simple) {
@@ -133,8 +131,8 @@ export function useStaggeredReveal<T extends HTMLElement>(keys: readonly string[
           observer.current?.unobserve(item);
           play(
             item,
-            { opacity: [0, 1], transform: [FALL_FROM, FALL_TO] },
-            { duration: FALL_DURATION, ease: EASE_IN_OUT, delay: batchDelay(i + 1) },
+            { opacity: [0, 1], transform: [RISE_FROM, RISE_TO] },
+            { duration: RISE_DURATION, ease: EASE_OUT, delay: batchDelay(i + 1) },
           );
         });
       },

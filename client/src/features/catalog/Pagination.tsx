@@ -8,9 +8,9 @@ import { getPageItems, type PageItem } from './pagination';
 
 const cell =
   'inline-flex min-h-11 min-w-11 items-center justify-center border text-sm transition-colors duration-200';
-const idle = `${cell} border-line bg-white text-forest hover:border-forest`;
-const current = `${cell} border-forest bg-forest font-medium text-white`;
-const disabled = `${cell} border-line bg-white text-forest opacity-40`;
+const idle = `${cell} border-line bg-white text-primary hover:border-primary`;
+const current = `${cell} border-primary bg-primary font-medium text-white`;
+const disabled = `${cell} border-line bg-white text-primary opacity-40`;
 const step = 'gap-1.5 px-3 sm:px-4';
 
 /**

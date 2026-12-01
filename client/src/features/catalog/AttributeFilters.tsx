@@ -63,7 +63,7 @@ function AttributeGroup({
       <legend className="contents">
         <button
           type="button"
-          className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-sm font-medium text-charcoal transition-colors hover:text-forest"
+          className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-sm font-medium text-ink transition-colors hover:text-primary"
           aria-expanded={open}
           aria-controls={`${id}-values`}
           onClick={() => setOpen((o) => !o)}
@@ -90,12 +90,12 @@ function AttributeGroup({
             <li key={v.id}>
               <label
                 htmlFor={inputId}
-                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-charcoal hover:text-forest"
+                className="flex min-h-11 cursor-pointer items-center gap-2.5 text-sm text-ink hover:text-primary"
               >
                 <input
                   id={inputId}
                   type="checkbox"
-                  className="size-[1.125rem] shrink-0 accent-forest"
+                  className="size-[1.125rem] shrink-0 accent-primary"
                   checked={checked}
                   onChange={() => onToggle(v.slug)}
                 />

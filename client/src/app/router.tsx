@@ -87,7 +87,7 @@ function lazyPage<K extends string>(load: () => Promise<Record<K, ComponentType>
 function detectLocale(): Locale {
   const stored = (() => {
     try {
-      return localStorage.getItem('orologio:locale');
+      return localStorage.getItem('horlogerie-dey:locale');
     } catch {
       return null;
     }
@@ -99,7 +99,7 @@ function detectLocale(): Locale {
 async function layoutLoader({ params, request }: LoaderFunctionArgs): Promise<LayoutData> {
   if (!isLocale(params.locale)) throw redirect(`/${DEFAULT_LOCALE}`);
   try {
-    localStorage.setItem('orologio:locale', params.locale);
+    localStorage.setItem('horlogerie-dey:locale', params.locale);
   } catch {
     /* storage unavailable */
   }

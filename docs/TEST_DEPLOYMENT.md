@@ -1,4 +1,4 @@
-# OROLOGIO — Temporary test deployment (Vercel + Render + Supabase)
+# Horlogerie Dey — Temporary test deployment (Vercel + Render + Supabase)
 
 > **Temporary.** This is for testing only. Production stays on one VPS (D-048,
 > `docs/DEPLOYMENT.md`). When you move to the VPS, follow
@@ -61,16 +61,16 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
 
 3. Environment variables:
 
-   | Name                    | Value                                                               |
-   | ----------------------- | ------------------------------------------------------------------- |
-   | `NODE_VERSION`          | `20.20.2`                                                           |
-   | `NODE_ENV`              | `production`                                                        |
-   | `DATABASE_URL`          | the Supabase session pooler string (§3)                             |
-   | `CLIENT_ORIGIN`         | your Vercel address, e.g. `https://orologio-test.vercel.app` (§5.4) |
-   | `CLOUDINARY_CLOUD_NAME` | from Cloudinary                                                     |
-   | `CLOUDINARY_API_KEY`    | from Cloudinary                                                     |
-   | `CLOUDINARY_API_SECRET` | from Cloudinary                                                     |
-   | `CLOUDINARY_FOLDER`     | `orologio/test` (keeps test images apart from production)           |
+   | Name                    | Value                                                                     |
+   | ----------------------- | ------------------------------------------------------------------------- |
+   | `NODE_VERSION`          | `20.20.2`                                                                 |
+   | `NODE_ENV`              | `production`                                                              |
+   | `DATABASE_URL`          | the Supabase session pooler string (§3)                                   |
+   | `CLIENT_ORIGIN`         | your Vercel address, e.g. `https://horlogerie-dey-test.vercel.app` (§5.4) |
+   | `CLOUDINARY_CLOUD_NAME` | from Cloudinary                                                           |
+   | `CLOUDINARY_API_KEY`    | from Cloudinary                                                           |
+   | `CLOUDINARY_API_SECRET` | from Cloudinary                                                           |
+   | `CLOUDINARY_FOLDER`     | `horlogerie-dey/test` (keeps test images apart from production)           |
 
    Don't set `PORT` (Render provides it) or `HOST` (the API must listen on all interfaces here).
 
@@ -80,7 +80,7 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
 ## 5. Vercel (storefront)
 
 1. In `client/vercel.json`, replace `YOUR-API-HOST` with your Render host, e.g.
-   `orologio-api.onrender.com`, and push the change.
+   `horlogerie-dey-api.onrender.com`, and push the change.
 2. **Add New → Project**, import the repository.
 3. Settings:
    - **Root directory:** `client`
@@ -90,7 +90,7 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
    - **Environment variable:** `ENABLE_EXPERIMENTAL_COREPACK` = `1`, so Vercel uses the pnpm
      version pinned in `package.json`.
    - Don't set `VITE_API_BASE_URL`. The client must keep calling `/api` on its own address.
-4. Deploy. The production address (e.g. `https://orologio-test.vercel.app`) must be **exactly**
+4. Deploy. The production address (e.g. `https://horlogerie-dey-test.vercel.app`) must be **exactly**
    the `CLIENT_ORIGIN` on Render: `https`, no trailing slash. If it differs, update
    `CLIENT_ORIGIN` on Render and redeploy the API.
 
@@ -118,7 +118,7 @@ DATABASE_URL='<supabase session pooler string>' pnpm --filter server db:seed:pag
 Optional demo catalog (needs the Cloudinary variables too):
 
 ```bash
-DATABASE_URL='<supabase session pooler string>' CLOUDINARY_CLOUD_NAME='…' CLOUDINARY_API_KEY='…' CLOUDINARY_API_SECRET='…' CLOUDINARY_FOLDER='orologio/test' pnpm --filter server db:seed:demo-products
+DATABASE_URL='<supabase session pooler string>' CLOUDINARY_CLOUD_NAME='…' CLOUDINARY_API_KEY='…' CLOUDINARY_API_SECRET='…' CLOUDINARY_FOLDER='horlogerie-dey/test' pnpm --filter server db:seed:demo-products
 ```
 
 Then check that it works:
@@ -136,7 +136,7 @@ Then check that it works:
   order rate limits can then apply to all testers together. If you get locked out, wait for the
   limit window or restart the Render service.
 - **No Nginx security headers.** The Content-Security-Policy and HSTS from
-  `deploy/nginx/orologio-security-headers.conf` don't apply on Vercel.
+  `deploy/nginx/horlogerie-dey-security-headers.conf` don't apply on Vercel.
 - **The Render API is also reachable directly** at `onrender.com`. Give testers only the Vercel
   address.
 - **Free tiers:** Render sleeps when idle. A Supabase free project pauses after about a week
@@ -155,7 +155,7 @@ Do this when the VPS production deployment (`docs/DEPLOYMENT.md`) is live.
 4. **Supabase:** Project Settings → delete the project. Export anything you want to keep
    first. Never copy test data into the production database: production starts from its own
    migrations and seeds.
-5. **Cloudinary:** delete the `orologio/test` folder.
+5. **Cloudinary:** delete the `horlogerie-dey/test` folder.
 6. **Credentials:** change the Cloudinary API secret if it was used on Render. Don't reuse the
    test admin password in production.
 7. Check that nothing still points at the test deployment:

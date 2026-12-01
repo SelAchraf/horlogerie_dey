@@ -54,7 +54,7 @@ const stored: StoredOrder = {
 };
 
 const settings: StoreSettings = {
-  storeNameFr: 'OROLOGIO',
+  storeNameFr: 'Horlogerie Dey',
   storeNameAr: 'أورولوجيو',
   whatsappNumber: '+213555000111',
   contactPhone: '0770000222',
@@ -87,7 +87,11 @@ describe('buildOrderDocument', () => {
     const doc = buildOrderDocument(stored, settings, 'fr', fr);
     expect(doc.dir).toBe('ltr');
     expect(doc.title).toBe('Bon de commande');
-    expect(doc.store).toEqual({ name: 'OROLOGIO', address: 'Hydra, Alger', phone: '0770000222' });
+    expect(doc.store).toEqual({
+      name: 'Horlogerie Dey',
+      address: 'Hydra, Alger',
+      phone: '0770000222',
+    });
     expect(doc.table.lines[0]).toMatchObject({
       product: 'Montre Classique',
       variant: 'Acier',
@@ -157,7 +161,7 @@ describe('buildOrderDocument', () => {
 
     const none = buildOrderDocument(stored, null, 'fr', fr);
     expect(none.contact).toBeNull();
-    expect(none.store).toEqual({ name: 'OROLOGIO', address: null, phone: null });
+    expect(none.store).toEqual({ name: 'Horlogerie Dey', address: null, phone: null });
   });
 });
 

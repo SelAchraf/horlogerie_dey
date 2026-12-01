@@ -11,7 +11,7 @@ import {
 } from '@/services/admin';
 import { ApiError } from '@/services/api';
 import type { AdminCategory } from '@/types/admin';
-import { Checkbox, Input, Label, RequiredLegend } from '@/components/ui/Field';
+import { Checkbox, Input, Label } from '@/components/ui/Field';
 import { Notice } from '@/components/admin/Notice';
 import { useAction, type ActionMessage } from '@/features/admin/useAction';
 import { useFormDirty } from '@/features/admin/useFormDirty';
@@ -143,10 +143,9 @@ export function AdminCategoryEditPage() {
       <FlashNotice />
       <form ref={formRef} onSubmit={onSubmit} className="flex flex-1 flex-col space-y-6">
         <section className="grid gap-4 border border-line bg-white p-6 sm:grid-cols-2">
-          <h2 className="font-display text-2xl text-forest sm:col-span-2">
+          <h2 className="font-display text-2xl text-primary sm:col-span-2">
             {t('adminCatalog', 'details')}
           </h2>
-          <RequiredLegend className="sm:col-span-2" />
           <div>
             <Label htmlFor="nameFr" required>
               {t('adminCatalog', 'nameFr')}

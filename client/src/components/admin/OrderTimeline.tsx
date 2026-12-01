@@ -72,12 +72,12 @@ function MovementCard({
       aria-label={t('adminOrder', 'stockMovements')}
       className="mt-3 border border-line"
     >
-      <div className="flex items-center gap-2 border-b border-line bg-ivory px-3 py-2 text-xs">
+      <div className="flex items-center gap-2 border-b border-line bg-surface px-3 py-2 text-xs">
         <Icon
           className={`size-4 shrink-0 ${out ? 'text-danger' : 'text-success'}`}
           aria-hidden="true"
         />
-        <span className="font-medium text-charcoal">
+        <span className="font-medium text-ink">
           {title ?? t('adminOrder', out ? 'stockOut' : 'stockIn')}
         </span>
         <span className="ms-auto text-muted">{t('adminOrder', 'units', { count: units })}</span>
@@ -91,9 +91,7 @@ function MovementCard({
               <div className="min-w-0 flex-1">
                 {item ? (
                   <>
-                    <p className="truncate text-sm text-charcoal">
-                      {pick(item, 'productName', locale)}
-                    </p>
+                    <p className="truncate text-sm text-ink">{pick(item, 'productName', locale)}</p>
                     <p className="truncate text-xs text-muted">
                       {pick(item, 'variantName', locale)} · <span dir="ltr">{item.sku}</span>
                     </p>
@@ -115,7 +113,7 @@ function MovementCard({
                   to={`${adminPaths.inventory(locale)}?productId=${encodeURIComponent(item.productId)}`}
                   title={t('adminOrder', 'openStock')}
                   aria-label={`${t('adminOrder', 'openStock')} — ${item.sku}`}
-                  className="-me-1 inline-flex size-8 shrink-0 items-center justify-center text-muted hover:text-forest"
+                  className="-me-1 inline-flex size-8 shrink-0 items-center justify-center text-muted hover:text-primary"
                 >
                   <Boxes className="size-4" aria-hidden="true" />
                 </Link>
@@ -164,7 +162,7 @@ export function OrderTimeline({ history, movements, items, currentStatus, canOpe
             )}
             <span
               className={`relative mt-1.5 size-2.75 shrink-0 rounded-full ring-4 ring-white ${dot} ${
-                current ? 'outline-2 outline-offset-2 outline-forest/30' : ''
+                current ? 'outline-2 outline-offset-2 outline-primary/30' : ''
               }`}
               aria-hidden="true"
             />
@@ -193,14 +191,14 @@ export function OrderTimeline({ history, movements, items, currentStatus, canOpe
                       </>
                     ) : (
                       <>
-                        <span className="text-sm font-medium text-charcoal">
+                        <span className="text-sm font-medium text-ink">
                           {t('adminOrder', 'created')}
                         </span>
                         <StatusBadge status={ev.entry.toStatus} />
                       </>
                     )}
                     {current && (
-                      <span className="text-xs font-medium tracking-wide text-forest uppercase">
+                      <span className="text-xs font-medium tracking-wide text-primary uppercase">
                         {t('adminOrder', 'currentStatus')}
                       </span>
                     )}
@@ -215,7 +213,7 @@ export function OrderTimeline({ history, movements, items, currentStatus, canOpe
                       : t('adminOrder', 'system')}
                   </p>
                   {ev.entry.note && (
-                    <blockquote className="mt-2 border-s-2 border-champagne bg-ivory px-3 py-2 text-sm whitespace-pre-line text-charcoal">
+                    <blockquote className="mt-2 border-s-2 border-accent bg-surface px-3 py-2 text-sm whitespace-pre-line text-ink">
                       {ev.entry.note}
                     </blockquote>
                   )}

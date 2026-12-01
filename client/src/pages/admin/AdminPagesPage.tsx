@@ -13,7 +13,7 @@ import {
 import { ApiError } from '@/services/api';
 import type { AdminFaqItem, AdminPage, PageKey } from '@/types/admin';
 import { Button } from '@/components/ui/Button';
-import { Checkbox, Input, Label, RequiredLegend } from '@/components/ui/Field';
+import { Checkbox, Input, Label } from '@/components/ui/Field';
 import { Notice } from '@/components/admin/Notice';
 import { useFormDirty } from '@/features/admin/useFormDirty';
 import { useFadingSuccess } from '@/features/admin/useFadingSuccess';
@@ -63,7 +63,7 @@ function visibleDrafts(page: PageText | null, published: boolean, rows: FaqRow[]
 }
 
 const textarea =
-  'w-full border border-line bg-white px-3 py-2.5 text-base focus-visible:border-forest sm:text-sm';
+  'w-full border border-line bg-white px-3 py-2.5 text-base focus-visible:border-primary sm:text-sm';
 
 function PageEditor({
   pageKey,
@@ -185,7 +185,6 @@ function PageEditor({
       onSubmit={onSubmit}
       className="grid grid-cols-1 gap-4 border border-line bg-white p-6 sm:grid-cols-2"
     >
-      <RequiredLegend className="sm:col-span-2" />
       <div>
         <Label htmlFor="titleFr" required>
           {t('adminPages', 'titleFr')}
@@ -222,7 +221,7 @@ function PageEditor({
           type="button"
           onClick={() => setPreview((v) => !v)}
           aria-pressed={preview}
-          className="inline-flex min-h-10 items-center gap-2 border border-line px-3 text-sm text-forest transition-colors hover:border-forest"
+          className="inline-flex min-h-10 items-center gap-2 border border-line px-3 text-sm text-primary transition-colors hover:border-primary"
         >
           {preview ? (
             <PencilLine className="size-4" aria-hidden="true" />
@@ -257,7 +256,7 @@ function PageEditor({
               <div
                 dir={lang === 'Ar' ? 'rtl' : 'ltr'}
                 lang={lang === 'Ar' ? 'ar' : 'fr'}
-                className="max-h-128 overflow-y-auto border border-line bg-ivory px-5 py-4"
+                className="max-h-128 overflow-y-auto border border-line bg-surface px-5 py-4"
               >
                 <RichContent source={text[name]} />
               </div>
@@ -316,7 +315,7 @@ export function AdminPagesPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-display-3 text-forest">{t('adminPages', 'title')}</h1>
+      <h1 className="font-display text-display-3 text-primary">{t('adminPages', 'title')}</h1>
       <p className="max-w-3xl text-sm text-muted">{t('adminPages', 'hint')}</p>
       <div className="flex flex-wrap gap-2" role="tablist" aria-label={t('adminPages', 'select')}>
         {pages.map((p) => (
@@ -327,7 +326,7 @@ export function AdminPagesPage() {
             aria-selected={p.key === selected}
             onClick={() => select(p.key)}
             className={`inline-flex min-h-10 items-center border px-3 text-sm ${
-              p.key === selected ? 'border-forest bg-forest text-ivory' : 'border-line bg-white'
+              p.key === selected ? 'border-primary bg-primary text-surface' : 'border-line bg-white'
             }`}
           >
             {t('adminPages', `key_${p.key}`)}

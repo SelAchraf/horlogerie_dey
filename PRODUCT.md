@@ -15,11 +15,11 @@ web
 
 ## Product Purpose
 
-OROLOGIO is an online watch store serving customers in Algeria only. It presents the collection with genuine product photography and clear information, and sells through two channels (D-034): a guest website checkout (cash on delivery) and in-person sales at the shop, recorded by staff against the same stock. Success means a visitor can find a watch, trust what they see, and place an order easily on a phone, and that staff can fulfil it reliably.
+Horlogerie Dey is an online watch store serving customers in Algeria only. It presents the collection with genuine product photography and clear information, and sells through two channels (D-034): a guest website checkout (cash on delivery) and in-person sales at the shop, recorded by staff against the same stock. Success means a visitor can find a watch, trust what they see, and place an order easily on a phone, and that staff can fulfil it reliably.
 
 ## Positioning
 
-OROLOGIO sells authentic watches from known brands. Authenticity is the main promise. Copy and design must not overstate it: no certification, warranty, or official-dealer claims unless the store owner supplies them.
+Horlogerie Dey sells authentic watches from known brands. Authenticity is the main promise. Copy and design must not overstate it: no certification, warranty, or official-dealer claims unless the store owner supplies them.
 
 ## Operating Context
 
@@ -36,13 +36,14 @@ OROLOGIO sells authentic watches from known brands. Authenticity is the main pro
 - Two languages, Arabic (RTL) and French (LTR).
 - Prices, delivery fees, totals, and stock are decided by the server, never by the browser alone.
 - Out of scope: online payment, international sales, customer accounts at launch, loyalty points, courier integrations, automated WhatsApp messaging, native apps.
-- Undecided or still to be supplied by the owner: official WhatsApp number, delivery provider and delivery-time wording, return and exchange policy, public store address and contact details.
+- Supplied by the owner (2026-12-01, `server/prisma/seeds/settings.json`): WhatsApp number, shop address (El Magharia, Algiers) with its Google Maps link, Instagram, Facebook and TikTok.
+- Undecided or still to be supplied by the owner: contact e-mail, delivery provider and delivery-time wording, return and exchange policy.
 
 ## Brand Commitments
 
-- Name: OROLOGIO.
-- The supplied logo is the source of truth and must not be redrawn, recoloured, cropped, or given effects without approval.
-- The visual system is recorded in `docs/DESIGN.md`.
+- Name: Horlogerie Dey (Latin wordmark "HORLOGERIE DEY"); Arabic name ساعات الداي.
+- The supplied logo (gold crown, "OR" band, "DEY") is the source of truth. The approved variants cut from it (emblem, crown; gold, navy, parchment) are listed in `docs/DESIGN.md` §2; it must not be redrawn or given effects without approval.
+- The visual system (classic heritage, navy and gold, D-053) is recorded in `docs/DESIGN.md`.
 
 ## Evidence on Hand
 

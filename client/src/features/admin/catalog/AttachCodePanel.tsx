@@ -111,9 +111,9 @@ export function AttachCodePanel({
     <section
       aria-labelledby={titleId}
       onKeyDown={onKeyDown}
-      className="mt-3 border border-warning/40 bg-ivory p-4"
+      className="mt-3 border border-warning/40 bg-surface p-4"
     >
-      <h3 id={titleId} className="text-sm font-semibold text-forest">
+      <h3 id={titleId} className="text-sm font-semibold text-primary">
         {before}
         <span dir="ltr" className="font-mono">
           {code}
@@ -154,13 +154,13 @@ export function AttachCodePanel({
           <ul className="max-h-64 divide-y divide-line overflow-y-auto border border-line bg-white text-sm">
             {list.map((o) => (
               <li key={o.variantId}>
-                <label className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 has-checked:bg-ivory">
+                <label className="flex min-h-11 cursor-pointer items-center gap-3 px-3 py-2 has-checked:bg-surface">
                   <input
                     type="radio"
                     name={`${titleId}-variant`}
                     checked={selected?.variantId === o.variantId}
                     onChange={() => setSelected(o)}
-                    className="accent-forest"
+                    className="accent-primary"
                   />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium">{pick(o, 'name', locale)}</span>

@@ -4,7 +4,7 @@ import { imagesForVariant } from '@/features/catalog/variant-images';
 
 /** Per-line cap in the browser; the server enforces its own limits and stock. */
 export const MAX_QUANTITY = 10;
-export const STORAGE_KEY = 'orologio:cart';
+export const STORAGE_KEY = 'horlogerie-dey:cart';
 
 /** Stored cart line. Names, image and price are display snapshots; the server re-prices at checkout. */
 export interface CartItem {

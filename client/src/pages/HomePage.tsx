@@ -5,12 +5,14 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import type { Brand, Product } from '@/types/catalog';
 import type { LayoutData } from '@/components/layout/SiteLayout';
 import { Container } from '@/components/ui/Container';
-import { SiteImage } from '@/components/ui/SiteImage';
 import { SectionHeading } from '@/components/ui/States';
 import { ProductGrid } from '@/components/product/ProductGrid';
-import { BrandMarquee } from '@/components/home/BrandMarquee';
-import { CollectionsRing } from '@/components/home/CollectionsRing';
-import { PhotoBanner } from '@/components/home/PhotoBanner';
+import { BrandRegistry } from '@/components/home/BrandRegistry';
+import { CollectionsArcade } from '@/components/home/CollectionsArcade';
+import { Commitments, type Commitment } from '@/components/home/Commitments';
+import { HomeHero } from '@/components/home/HomeHero';
+import { HouseStory } from '@/components/home/HouseStory';
+import { whatsappUrl } from '@/lib/store-contact';
 
 export interface HomeData {
   /** Featured products, or the newest ones when none is featured (D-038). */
@@ -21,16 +23,14 @@ export interface HomeData {
 
 export function HomePage() {
   const { selection, brands } = useLoaderData() as HomeData;
-  const { categories, settings } = useRouteLoaderData('layout') as LayoutData;
+  const { categories, settings, pages } = useRouteLoaderData('layout') as LayoutData;
   const { locale } = useLocale();
   const t = useT();
   usePageMeta(t('nav', 'home'), t('meta', 'tagline'));
 
   // WhatsApp is a contact channel only (D-034): orders go through the website checkout.
-  const whatsapp = settings?.whatsappNumber
-    ? `https://wa.me/${settings.whatsappNumber.replace(/\D/g, '')}`
-    : null;
-  const trust = [
+  const whatsapp = whatsappUrl(settings?.whatsappNumber);
+  const commitments: Commitment[] = [
     { title: t('home', 'trustCod'), text: t('home', 'trustCodText'), link: null },
     {
       title: t('home', 'trustContact'),
@@ -40,58 +40,12 @@ export function HomePage() {
     { title: t('home', 'trustDelivery'), text: t('home', 'trustDeliveryText'), link: null },
   ];
 
+  // Composition (D-053): frontispiece, commitments, collections, selection, brands, the house.
   return (
     <>
-      {/* First screen: the house photograph under the headline and the shop button (D-030). */}
-      <PhotoBanner
-        image="hero-home"
-        alt={t('images', 'hero')}
-        imageClassName="object-[60%_55%]"
-        priority
-        title={t('home', 'heroTitle')}
-        headingLevel={1}
-        text={t('home', 'heroSubtitle')}
-        action={{ to: paths.shop(locale), label: t('home', 'heroCta') }}
-        trigger="load"
-        liftOnExit
-        // On phones the copy sits higher, so the strap and buckle stay visible below the button.
-        copyClassName="pt-[12svh] pb-16 sm:py-24"
-      />
-
-      <section className="border-b border-line bg-white">
-        <Container>
-          <dl className="grid divide-y divide-line sm:grid-cols-3 sm:divide-y-0">
-            {trust.map(({ title, text, link }) => (
-              <div
-                key={title}
-                className="py-7 sm:border-s sm:border-line sm:px-8 sm:py-12 sm:first:border-s-0 sm:first:ps-0 sm:last:pe-0 lg:px-10"
-              >
-                <dt className="font-display text-display-4 text-forest">{title}</dt>
-                <dd className="mt-2.5 max-w-xs text-sm leading-relaxed text-muted">
-                  {text}
-                  {link && (
-                    <a
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-draw mt-2 block w-fit font-medium text-forest"
-                    >
-                      {link.label}
-                    </a>
-                  )}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Container>
-      </section>
-
-      {/* Static divider band: no reveal or parallax. */}
-      <div className="aspect-3/2 overflow-hidden bg-forest sm:aspect-21/9">
-        <SiteImage name="divider-strap" alt="" sizes="100vw" className="size-full object-cover" />
-      </div>
-
-      <CollectionsRing categories={categories} />
+      <HomeHero />
+      <Commitments items={commitments} />
+      <CollectionsArcade categories={categories} />
 
       {selection.length > 0 && (
         <section>
@@ -101,7 +55,7 @@ export function HomePage() {
               action={
                 <Link
                   to={paths.shop(locale)}
-                  className="link-draw shrink-0 text-sm font-medium text-forest"
+                  className="link-draw text-sm font-medium text-primary"
                 >
                   {t('home', 'viewAll')}
                 </Link>
@@ -112,22 +66,8 @@ export function HomePage() {
         </section>
       )}
 
-      {/* Placed after the selection and before the house's story: who the house carries. */}
-      <BrandMarquee brands={brands} />
-
-      {/* The house's story on a full-bleed photograph; its overlay and copy enter in view (D-031). */}
-      <PhotoBanner
-        image="story-atelier"
-        alt={t('images', 'story')}
-        imageClassName="object-[35%_60%]"
-        title={t('home', 'storyTitle')}
-        headingLevel={2}
-        text={t('home', 'storyText')}
-        trigger="view"
-        // The photograph is there from the start; only the overlay and the copy enter.
-        animateImage={false}
-        flushEnd
-      />
+      <BrandRegistry brands={brands} />
+      <HouseStory settings={settings} aboutPublished={pages.some((p) => p.key === 'ABOUT')} />
     </>
   );
 }

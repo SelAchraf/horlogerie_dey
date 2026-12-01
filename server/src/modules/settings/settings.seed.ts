@@ -11,9 +11,14 @@ export type SettingsSeed = UpdateSettingsInput;
 type Field = keyof SettingsSeed;
 type Current = Partial<Record<Field, string | null>>;
 
-/** Schema default of the store names: still holding it means the owner has not named the store. */
-const DEFAULT_STORE_NAME = 'OROLOGIO';
-const STORE_NAMES: readonly Field[] = ['storeNameFr', 'storeNameAr'];
+/**
+ * Schema defaults of the store names (D-053): still holding one means the owner has not named the
+ * store. Must match schema.prisma; change them only together with a migration of those defaults.
+ */
+const DEFAULT_STORE_NAMES: Partial<Record<Field, string>> = {
+  storeNameFr: 'Horlogerie Dey',
+  storeNameAr: 'ساعات الداي',
+};
 
 export type FieldOutcome =
   | 'set'
@@ -25,7 +30,7 @@ export type FieldOutcome =
 /** True while a field holds no owner value: null/empty, or a store name still at its default. */
 function isUnset(field: Field, value: string | null | undefined) {
   if (value == null || value.trim() === '') return true;
-  return STORE_NAMES.includes(field) && value === DEFAULT_STORE_NAME;
+  return value === DEFAULT_STORE_NAMES[field];
 }
 
 /**

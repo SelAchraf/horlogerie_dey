@@ -24,7 +24,7 @@ export function ProductActions({ product, variant }: { product: Product; variant
     <div className="space-y-4">
       {!outOfStock && (
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <label htmlFor="quantity" className="text-sm font-medium text-charcoal">
+          <label htmlFor="quantity" className="text-sm font-medium text-ink">
             {t('product', 'quantity')}
           </label>
           <QuantityStepper

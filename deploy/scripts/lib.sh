@@ -1,8 +1,8 @@
-# Shared helpers for the OROLOGIO operations scripts (D-048). Sourced, not run.
+# Shared helpers for the Horlogerie Dey operations scripts (D-048). Sourced, not run.
 
 # Where the production settings live; the same file is linked into each release as server/.env.
-OROLOGIO_ROOT="${OROLOGIO_ROOT:-/srv/orologio}"
-OROLOGIO_ENV_FILE="${OROLOGIO_ENV_FILE:-$OROLOGIO_ROOT/shared/server.env}"
+HORLOGERIE_DEY_ROOT="${HORLOGERIE_DEY_ROOT:-/srv/horlogerie-dey}"
+HORLOGERIE_DEY_ENV_FILE="${HORLOGERIE_DEY_ENV_FILE:-$HORLOGERIE_DEY_ROOT/shared/server.env}"
 
 die() {
   echo "error: $*" >&2
@@ -12,8 +12,8 @@ die() {
 # Reads one KEY=value line from the env file without executing the file.
 env_value() {
   local key="$1"
-  [ -r "$OROLOGIO_ENV_FILE" ] || die "cannot read $OROLOGIO_ENV_FILE"
-  grep -E "^${key}=" "$OROLOGIO_ENV_FILE" | tail -n 1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
+  [ -r "$HORLOGERIE_DEY_ENV_FILE" ] || die "cannot read $HORLOGERIE_DEY_ENV_FILE"
+  grep -E "^${key}=" "$HORLOGERIE_DEY_ENV_FILE" | tail -n 1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"
 }
 
 # Exports PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE (and PGSSLMODE) from a postgresql:// URL,

@@ -1,6 +1,6 @@
 import type { Order } from '@/types/order';
 
-const KEY = 'orologio:last-order';
+const KEY = 'horlogerie-dey:last-order';
 
 export interface StoredOrder {
   order: Order;
@@ -31,7 +31,7 @@ export function loadLastOrder(orderNumber: string): StoredOrder | null {
   }
 }
 
-const DOCUMENT_KEY = 'orologio:last-order-document';
+const DOCUMENT_KEY = 'horlogerie-dey:last-order-document';
 
 /**
  * The bon de commande downloads by itself once per order (D-049): the order number is kept

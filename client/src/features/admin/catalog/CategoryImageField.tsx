@@ -7,7 +7,7 @@ import type { ImageChange } from './imageDraft';
 import { cdnImage } from '@/lib/image';
 
 const iconButton =
-  'flex min-h-10 items-center justify-center gap-2 border border-line bg-white px-3 text-sm text-forest transition-colors hover:border-forest disabled:cursor-not-allowed disabled:opacity-40';
+  'flex min-h-10 items-center justify-center gap-2 border border-line bg-white px-3 text-sm text-primary transition-colors hover:border-primary disabled:cursor-not-allowed disabled:opacity-40';
 
 /**
  * The category's picture, shown on the home page Collections cards (3:2, cropped to fill).
@@ -70,7 +70,7 @@ export function CategoryImageField({
 
   return (
     <div>
-      <span className="mb-1.5 block text-sm font-medium text-charcoal">
+      <span className="mb-1.5 block text-sm font-medium text-ink">
         {t('adminCatalog', 'categoryImage')}
       </span>
       <label
@@ -81,8 +81,8 @@ export function CategoryImageField({
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={onDrop}
-        className={`relative flex aspect-3/2 w-full max-w-sm cursor-pointer items-center justify-center overflow-hidden border bg-ivory transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-forest ${
-          dragging ? 'border-forest bg-champagne-soft/40' : 'border-line hover:border-forest'
+        className={`relative flex aspect-3/2 w-full max-w-sm cursor-pointer items-center justify-center overflow-hidden border bg-surface transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary ${
+          dragging ? 'border-primary bg-accent-soft/40' : 'border-line hover:border-primary'
         } ${busy ? 'pointer-events-none' : ''}`}
       >
         <input
@@ -113,7 +113,7 @@ export function CategoryImageField({
         )}
         {busy && change && (
           <span
-            className="absolute size-6 animate-spin rounded-full border-2 border-forest border-t-transparent"
+            className="absolute size-6 animate-spin rounded-full border-2 border-primary border-t-transparent"
             aria-hidden="true"
           />
         )}
@@ -150,7 +150,7 @@ export function CategoryImageField({
           {t('adminCatalog', file ? 'categoryImageChangePending' : 'categoryImageRemovePending')}
           <button
             type="button"
-            className="inline-flex items-center gap-1 text-forest underline underline-offset-4 disabled:opacity-40"
+            className="inline-flex items-center gap-1 text-primary underline underline-offset-4 disabled:opacity-40"
             onClick={() => {
               onMessage(null);
               onChange(null);

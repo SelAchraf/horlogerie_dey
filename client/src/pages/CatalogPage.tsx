@@ -63,7 +63,7 @@ export function CatalogPage() {
           <button
             type="button"
             onClick={() => setParams(clearAllFilters(params), { preventScrollReset: true })}
-            className="min-h-11 text-sm text-forest underline underline-offset-4 hover:text-forest-deep"
+            className="min-h-11 text-sm text-primary underline underline-offset-4 hover:text-primary-deep"
           >
             {t('catalog', 'clearAll')}
           </button>
@@ -87,7 +87,7 @@ export function CatalogPage() {
   return (
     <Container className="pt-page">
       <header className="mb-10">
-        <h1 className="font-display text-display-2 text-forest">{title}</h1>
+        <h1 className="font-display text-display-2 text-primary">{title}</h1>
         {description && <p className="mt-3 max-w-2xl text-muted">{description}</p>}
       </header>
 
@@ -107,7 +107,7 @@ export function CatalogPage() {
         >
           <button
             type="button"
-            className="mb-4 flex min-h-11 items-center gap-2 border border-line bg-white px-4 text-sm font-medium text-forest transition-colors hover:border-forest lg:hidden"
+            className="mb-4 flex min-h-11 items-center gap-2 border border-line bg-white px-4 text-sm font-medium text-primary transition-colors hover:border-primary lg:hidden"
             aria-haspopup="dialog"
             aria-expanded={filtersOpen}
             onClick={() => setFiltersOpen(true)}
@@ -115,7 +115,7 @@ export function CatalogPage() {
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             {t('catalog', 'showFilters')}
             {activeCount > 0 && (
-              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-forest px-1.5 text-[11px] text-ivory tabular-nums">
+              <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] text-surface tabular-nums">
                 {activeCount}
               </span>
             )}

@@ -42,7 +42,7 @@ export function CatalogToolbar({ total }: { total: number }) {
         />
         <button
           type="submit"
-          className="flex min-w-11 items-center justify-center border border-forest bg-forest px-3 text-ivory transition-colors hover:bg-forest-deep"
+          className="flex min-w-11 items-center justify-center border border-primary bg-primary px-3 text-surface transition-colors hover:bg-primary-deep"
           aria-label={t('catalog', 'search')}
         >
           <Search className="size-4" aria-hidden="true" />

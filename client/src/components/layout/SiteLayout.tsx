@@ -36,20 +36,20 @@ export function SiteLayout() {
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:inset-s-4 focus:top-4 focus:z-50 focus:bg-forest focus:px-4 focus:py-2 focus:text-ivory"
+        className="sr-only focus:not-sr-only focus:absolute focus:inset-s-4 focus:top-4 focus:z-50 focus:bg-primary focus:px-4 focus:py-2 focus:text-surface"
       >
         {t('nav', 'skipToContent')}
       </a>
       <Header publishedPages={pages.map((p) => p.key)} />
       <div
-        className={`h-0.5 bg-champagne transition-opacity ${busy ? 'opacity-100' : 'opacity-0'}`}
+        className={`h-0.5 bg-accent transition-opacity ${busy ? 'opacity-100' : 'opacity-0'}`}
         aria-hidden="true"
       />
       {/* Bottom space before the footer; a page that ends on a full-bleed band opts out with data-flush-end. */}
       <main
         ref={mainRef}
         id="main"
-        className="flex-1 pb-16 has-[>[data-flush-end]:last-child]:pb-0 sm:pb-24"
+        className="flex-1 pb-16 has-[>[data-flush-end]:last-child]:pb-0 sm:pb-24 sm:has-[>[data-flush-end]:last-child]:pb-0"
         aria-busy={busy}
       >
         <Outlet />

@@ -6,7 +6,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { adminLogin } from '@/services/admin';
 import { ApiError } from '@/services/api';
 import { Button } from '@/components/ui/Button';
-import { Input, Label, RequiredLegend } from '@/components/ui/Field';
+import { Input, Label } from '@/components/ui/Field';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { Notice } from '@/components/admin/Notice';
 import { afterSignInPath } from '@/features/admin/access';
@@ -43,11 +43,10 @@ export function AdminLoginPage() {
   }
 
   return (
-    <main id="main" className="flex min-h-dvh items-center justify-center bg-ivory px-4">
+    <main id="main" className="flex min-h-dvh items-center justify-center bg-surface px-4">
       <form onSubmit={onSubmit} className="w-full max-w-sm border border-line bg-white p-8">
-        <Logo className="h-9" />
-        <h1 className="mt-2 text-base font-semibold text-charcoal">{t('admin', 'login')}</h1>
-        <RequiredLegend className="mt-4" />
+        <Logo size="md" />
+        <h1 className="mt-2 text-base font-semibold text-ink">{t('admin', 'login')}</h1>
         <div className="mt-4 space-y-4">
           <div>
             {/* Sign-in by username (D-041); the server lower-cases it. */}

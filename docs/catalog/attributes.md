@@ -1,6 +1,6 @@
 # Attributs de montres (filtres)
 
-> Généré le 17 novembre 2026 à partir de la base de données (tables `attributes` et `attribute_values`).
+> Généré le 1 décembre 2026 à partir de la base de données (tables `attributes` et `attribute_values`).
 
 ---
 
@@ -12,7 +12,7 @@
 | **Nom (arabe)**                   | الجنس    |
 | **Slug (adresse web)**            | `gender` |
 | **Ordre**                         | 0        |
-| **Plusieurs valeurs par produit** | Oui      |
+| **Plusieurs valeurs par produit** | Non      |
 
 ### Valeurs
 

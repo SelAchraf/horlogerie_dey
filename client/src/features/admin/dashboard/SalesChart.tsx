@@ -4,10 +4,10 @@ import { formatPrice } from '@/lib/format';
 import type { DashboardTrendDay, OrderSource } from '@/types/admin';
 import { dayRevenue, daySales, niceMax, type Channel } from './dashboard';
 
-/** Series colors follow the channel, never its rank: website forest, boutique champagne. */
+/** Series colors follow the channel, never its rank: website primary, boutique accent. */
 const SERIES: { channel: OrderSource; fill: string }[] = [
-  { channel: 'WEBSITE', fill: 'bg-forest' },
-  { channel: 'BOUTIQUE', fill: 'bg-champagne' },
+  { channel: 'WEBSITE', fill: 'bg-primary' },
+  { channel: 'BOUTIQUE', fill: 'bg-accent' },
 ];
 
 const dayFormat = (locale: string) =>
@@ -55,7 +55,7 @@ export function SalesChart({ days, channel }: { days: DashboardTrendDay[]; chann
           <p className="text-sm text-muted">
             {shown ? fmt.format(asDay(shown.date)) : t('adminDashboard', 'trendPeriod')}
           </p>
-          <p className="mt-1 text-xl font-semibold text-forest tabular-nums">
+          <p className="mt-1 text-xl font-semibold text-primary tabular-nums">
             {formatPrice(shown ? dayRevenue(shown, channel) : periodRevenue, locale)}
             <span className="ms-2 text-sm font-normal text-muted">
               {t('adminDashboard', 'salesCount', {
@@ -65,7 +65,7 @@ export function SalesChart({ days, channel }: { days: DashboardTrendDay[]; chann
           </p>
         </div>
         {/* Legend: always shown for two series; text stays in text colors. */}
-        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-charcoal">
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink">
           {series.map((s) => (
             <li key={s.channel} className="flex items-center gap-2">
               <span className={`size-2.5 rounded-full ${s.fill}`} aria-hidden="true" />
@@ -144,12 +144,12 @@ export function SalesChart({ days, channel }: { days: DashboardTrendDay[]; chann
       </div>
 
       <details className="mt-4 text-sm">
-        <summary className="cursor-pointer text-muted hover:text-forest">
+        <summary className="cursor-pointer text-muted hover:text-primary">
           {t('adminDashboard', 'trendTable')}
         </summary>
         <div className="mt-3 max-h-72 overflow-y-auto border border-line">
           <table className="w-full text-start text-sm">
-            <thead className="sticky top-0 bg-ivory text-xs text-muted">
+            <thead className="sticky top-0 bg-surface text-xs text-muted">
               <tr>
                 <th className="px-3 py-2 text-start font-medium">{t('adminOrders', 'date')}</th>
                 {series.map((s) => (

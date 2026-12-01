@@ -8,7 +8,7 @@ import { createUser, deleteUser, resetUserPassword, updateUser } from '@/service
 import { ApiError } from '@/services/api';
 import type { AdminUserDetail, AssignableRole } from '@/types/admin';
 import { Button, ButtonLink } from '@/components/ui/Button';
-import { Checkbox, Label, RequiredLegend, Select } from '@/components/ui/Field';
+import { Checkbox, Label, Select } from '@/components/ui/Field';
 import { PasswordInput } from '@/components/ui/PasswordInput';
 import { Notice } from '@/components/admin/Notice';
 import { useAction } from '@/features/admin/useAction';
@@ -167,7 +167,7 @@ export function AdminUserEditPage() {
         <AdminFormHeader backTo={list} backLabel={t('adminUsers', 'backToUsers')} title={title} />
         <section className="max-w-2xl space-y-4 border border-line bg-white p-6">
           <AccountSummary user={user} />
-          <p className="text-sm text-charcoal">
+          <p className="text-sm text-ink">
             {t('adminUsers', user.role === 'SUPER_ADMIN' ? 'ownAccountOwner' : 'ownAccount')}
           </p>
           <ButtonLink to={adminPaths.account(locale)} variant="secondary">
@@ -217,10 +217,9 @@ export function AdminUserEditPage() {
         onSubmit={onSubmit}
         className="grid gap-4 border border-line bg-white p-6 sm:grid-cols-2"
       >
-        <h2 className="font-display text-2xl text-forest sm:col-span-2">
+        <h2 className="font-display text-2xl text-primary sm:col-span-2">
           {t('adminUsers', 'details')}
         </h2>
-        <RequiredLegend className="sm:col-span-2" />
         {user && (
           <div className="sm:col-span-2">
             <AccountSummary user={user} />
@@ -299,7 +298,7 @@ export function AdminUserEditPage() {
           // A single choice (an admin gives only SELLER, D-042): shown, not offered.
           <div>
             <input type="hidden" name="role" value={roles[0] ?? 'SELLER'} />
-            <p className="text-sm font-medium text-charcoal">{t('adminUsers', 'role')}</p>
+            <p className="text-sm font-medium text-ink">{t('adminUsers', 'role')}</p>
             <p className="mt-2">
               <RoleBadge role={roles[0] ?? 'SELLER'} />
             </p>
@@ -344,9 +343,8 @@ export function AdminUserEditPage() {
       {user && (
         <section className="grid gap-4 border border-line bg-white p-6">
           <div>
-            <h2 className="font-display text-2xl text-forest">{t('adminUsers', 'resetTitle')}</h2>
+            <h2 className="font-display text-2xl text-primary">{t('adminUsers', 'resetTitle')}</h2>
             <p className="mt-1 max-w-2xl text-sm text-muted">{t('adminUsers', 'resetHint')}</p>
-            <RequiredLegend className="mt-2" />
           </div>
           <form onSubmit={onReset} className="flex flex-col gap-3 sm:flex-row sm:items-end">
             <div className="sm:w-80">
@@ -373,7 +371,7 @@ export function AdminUserEditPage() {
 
       {user && (
         <section className="grid gap-3 border border-line bg-white p-6">
-          <h2 className="font-display text-2xl text-forest">{t('adminUsers', 'deleteTitle')}</h2>
+          <h2 className="font-display text-2xl text-primary">{t('adminUsers', 'deleteTitle')}</h2>
           {user.hasHistory ? (
             <p className="max-w-2xl text-sm text-muted">{t('adminUsers', 'historyHint')}</p>
           ) : (

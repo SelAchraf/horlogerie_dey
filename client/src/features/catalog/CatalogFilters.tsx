@@ -48,9 +48,7 @@ export function CatalogFilters({ brands }: { brands: Brand[] }) {
       )}
 
       <fieldset>
-        <legend className="mb-1 text-sm font-medium text-charcoal">
-          {t('catalog', 'price')} (DA)
-        </legend>
+        <legend className="mb-1 text-sm font-medium text-ink">{t('catalog', 'price')} (DA)</legend>
         <div className="grid grid-cols-2 gap-2">
           <Input
             name="min"

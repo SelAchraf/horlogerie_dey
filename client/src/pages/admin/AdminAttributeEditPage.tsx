@@ -13,7 +13,7 @@ import {
 } from '@/services/admin';
 import type { AdminAttribute } from '@/types/admin';
 import { Button } from '@/components/ui/Button';
-import { Checkbox, Input, Label, RequiredLegend } from '@/components/ui/Field';
+import { Checkbox, Input, Label } from '@/components/ui/Field';
 import { useAction } from '@/features/admin/useAction';
 import { useFormDirty } from '@/features/admin/useFormDirty';
 import { SLUG_HTML_PATTERN, text } from '@/features/admin/catalog/form';
@@ -41,7 +41,7 @@ interface ValueRow {
 }
 
 const iconButton =
-  'flex size-11 items-center justify-center border border-line bg-white text-forest transition-colors hover:border-forest disabled:cursor-not-allowed disabled:opacity-40';
+  'flex size-11 items-center justify-center border border-line bg-white text-primary transition-colors hover:border-primary disabled:cursor-not-allowed disabled:opacity-40';
 
 /** Changes whenever the saved attribute or any of its values changes. */
 function savedVersion(attribute: AdminAttribute | null) {
@@ -197,10 +197,9 @@ function AttributeForm({
   return (
     <form ref={formRef} onSubmit={onSubmit} className="flex flex-1 flex-col space-y-6">
       <section className="grid gap-4 border border-line bg-white p-6 sm:grid-cols-2">
-        <h2 className="font-display text-2xl text-forest sm:col-span-2">
+        <h2 className="font-display text-2xl text-primary sm:col-span-2">
           {t('adminCatalog', 'details')}
         </h2>
-        <RequiredLegend className="sm:col-span-2" />
         <div>
           <Label htmlFor="name" required>
             {t('adminCatalog', 'nameFr')}
@@ -273,7 +272,7 @@ function AttributeForm({
       <section className="border border-line bg-white p-6" aria-labelledby="values-title">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="values-title" className="font-display text-2xl text-forest">
+            <h2 id="values-title" className="font-display text-2xl text-primary">
               {t('adminCatalog', 'valuesTitle')}
             </h2>
             <p className="mt-1 text-sm text-muted">{t('adminCatalog', 'valuesHint')}</p>

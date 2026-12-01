@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Restores an OROLOGIO backup into a database (D-048).
+# Restores an Horlogerie Dey backup into a database (D-048).
 #
 #   restore-db.sh <backup.dump> <target postgresql:// URL>
 #
@@ -31,7 +31,7 @@ counts() {
 }
 
 live=""
-if [ -r "$OROLOGIO_ENV_FILE" ]; then live="$(env_value DATABASE_URL)"; fi
+if [ -r "$HORLOGERIE_DEY_ENV_FILE" ]; then live="$(env_value DATABASE_URL)"; fi
 
 pg_env_from_url "$target"
 target_key="$PGHOST:$PGPORT/$PGDATABASE"

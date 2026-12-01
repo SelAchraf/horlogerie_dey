@@ -40,7 +40,7 @@ export function CategoryFilter({
     <nav aria-label={t('catalog', 'category')} className="border-t border-line">
       <button
         type="button"
-        className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-sm font-medium text-charcoal transition-colors hover:text-forest"
+        className="flex min-h-12 w-full items-center justify-between gap-3 text-start text-sm font-medium text-ink transition-colors hover:text-primary"
         aria-expanded={open}
         aria-controls={`${id}-list`}
         onClick={() => setOpen((o) => !o)}
@@ -57,13 +57,13 @@ export function CategoryFilter({
             <Link
               to={`${o.to}${query}`}
               aria-current={o.active ? 'page' : undefined}
-              className={`flex min-h-11 items-center gap-2.5 text-sm transition-colors hover:text-forest ${o.active ? 'font-medium text-forest' : 'text-charcoal'}`}
+              className={`flex min-h-11 items-center gap-2.5 text-sm transition-colors hover:text-primary ${o.active ? 'font-medium text-primary' : 'text-ink'}`}
             >
               <span
-                className={`flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border ${o.active ? 'border-forest' : 'border-charcoal/40'}`}
+                className={`flex size-[1.125rem] shrink-0 items-center justify-center rounded-full border ${o.active ? 'border-primary' : 'border-ink/40'}`}
                 aria-hidden="true"
               >
-                {o.active && <span className="size-2 rounded-full bg-forest" />}
+                {o.active && <span className="size-2 rounded-full bg-primary" />}
               </span>
               {o.label}
             </Link>

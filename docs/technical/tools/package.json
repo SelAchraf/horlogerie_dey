@@ -1,7 +1,7 @@
 {
-  "name": "orologio-technical-reference-tools",
+  "name": "horlogerie-dey-technical-reference-tools",
   "private": true,
-  "description": "Builds docs/technical/OROLOGIO_Technical_Reference.pdf from TECHNICAL_REFERENCE.md. Not part of the pnpm workspace.",
+  "description": "Builds docs/technical/Horlogerie_Dey_Technical_Reference.pdf from TECHNICAL_REFERENCE.md. Not part of the pnpm workspace.",
   "type": "module",
   "scripts": {
     "build": "node build-pdf.mjs"

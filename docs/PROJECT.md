@@ -1,8 +1,8 @@
-# OROLOGIO — Product Requirements
+# Horlogerie Dey — Product Requirements
 
 ## 1. Product summary
 
-OROLOGIO is a premium watch-store e-commerce website serving customers exclusively in Algeria. It combines an editorial luxury-brand experience with practical shopping and order-management functionality.
+Horlogerie Dey is a premium watch-store e-commerce website serving customers exclusively in Algeria. It combines an editorial luxury-brand experience with practical shopping and order-management functionality.
 
 ## 2. Business constraints
 
@@ -75,7 +75,7 @@ Show a final summary with products, quantities, subtotal, delivery fee, and tota
 
 ### 4.6 Sales channels (D-034)
 
-OROLOGIO has exactly two sales channels:
+Horlogerie Dey has exactly two sales channels:
 
 1. **Website** — the online checkout above (cash on delivery). Visitors arriving from social media (Instagram, TikTok, Facebook, WhatsApp…) order here.
 2. **Boutique** — an in-person sale at the physical shop, recorded by staff on the admin "Vente boutique" screen (§5.4).

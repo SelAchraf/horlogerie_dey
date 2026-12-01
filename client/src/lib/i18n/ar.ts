@@ -1,7 +1,7 @@
 import type { Dictionary } from './types';
 
 export const ar: Dictionary = {
-  meta: { siteName: 'OROLOGIO', tagline: 'ساعات راقية، توصيل إلى كل ولايات الجزائر' },
+  meta: { siteName: 'ساعات الداي', tagline: 'ساعات راقية، توصيل إلى كل ولايات الجزائر' },
   nav: {
     home: 'الرئيسية',
     shop: 'المتجر',
@@ -21,27 +21,26 @@ export const ar: Dictionary = {
   },
   images: {
     hero: 'سوار ساعة جلدي على المعصم، فوق لبّاد أخضر في ضوء آخر النهار.',
-    story: 'عدسة ساعاتي وقطعة قماش كتّاني وعلبة خشبية على طاولة العمل.',
   },
   home: {
-    heroTitle: 'الوقت، بأناقة.',
+    heroEyebrow: 'متجر ساعات في الجزائر العاصمة',
+    heroTitle: 'ساعات تليق بالداي.',
     heroSubtitle:
       'تشكيلة من الساعات اخترناها لطابعها المميز. الدفع عند الاستلام في كل أنحاء الجزائر.',
     heroCta: 'اكتشف المتجر',
     featured: 'مختاراتنا',
     collections: 'المجموعات',
-    collectionsHint: 'تدور المجموعات ببطء. اسحب لتصفحها، أو استعمل أسهم لوحة المفاتيح.',
     collectionCountOne: '{count} ساعة',
     collectionCountMany: '{count} ساعة',
-    discover: 'اكتشف',
-    carousel: 'عرض دوّار',
-    slideOf: '{index} من {total}',
-    previousCollection: 'المجموعة السابقة',
-    nextCollection: 'المجموعة التالية',
     brands: 'علاماتنا',
     viewAll: 'عرض الكل',
-    storyTitle: 'بوتيك OROLOGIO',
-    storyText: 'تجمع OROLOGIO ساعات مختارة بعناية، نعرضها ببساطة ونصفها بدقة لتختار بثقة واطمئنان.',
+    commitments: 'التزاماتنا',
+    storyEyebrow: 'عن المتجر',
+    storyTitle: 'بوتيك ساعات الداي',
+    storyAbout: 'قصتنا',
+    visitUs: 'زورونا',
+    storyText:
+      'يقدّم متجر ساعات الداي تشكيلة من الساعات المختارة بعناية، نعرضها ببساطة ونصفها بدقة لتختار بثقة واطمئنان.',
     trustCod: 'الدفع عند الاستلام',
     trustCodText: 'تدفع نقداً عند استلام طلبك.',
     trustContact: 'استشارة عبر واتساب',
@@ -260,7 +259,6 @@ export const ar: Dictionary = {
     feesNoResults: 'لا توجد ولاية تطابق «{query}».',
     feesUnavailable: 'جدول التكاليف غير متاح حاليًا.',
   },
-  form: { requiredLegend: 'حقل إلزامي' },
   toast: { region: 'الإشعارات', close: 'إغلاق الإشعار' },
   states: {
     error: 'حدث خطأ.',

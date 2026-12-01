@@ -1,3 +1,4 @@
+import { EASE_OUT } from '@/components/motion/ease';
 import {
   useEffect,
   useMemo,
@@ -75,20 +76,20 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: () => void }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, transition: { duration: 0.15 } }}
-      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-      className="pointer-events-auto flex items-start gap-3 border-s-2 border-champagne bg-forest py-3.5 ps-4 pe-2 text-ivory"
+      transition={{ duration: 0.24, ease: EASE_OUT }}
+      className="pointer-events-auto flex items-start gap-3 border-s-2 border-accent bg-primary py-3.5 ps-4 pe-2 text-surface"
     >
-      <Check className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden="true" />
+      <Check className="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true" />
       <div className="min-w-0 flex-1 text-sm">
         <p className="font-medium">{toast.title}</p>
         {toast.description && (
-          <p className="mt-0.5 break-words text-ivory/80">{toast.description}</p>
+          <p className="mt-0.5 break-words text-surface/80">{toast.description}</p>
         )}
         {toast.action && (
           <Link
             to={toast.action.to}
             onClick={onClose}
-            className="mt-2 inline-block font-medium underline decoration-champagne decoration-2 underline-offset-4 hover:decoration-ivory"
+            className="mt-2 inline-block font-medium underline decoration-accent decoration-2 underline-offset-4 hover:decoration-surface"
           >
             {toast.action.label}
           </Link>
@@ -98,7 +99,7 @@ function ToastItem({ toast, onClose }: { toast: Toast; onClose: () => void }) {
         type="button"
         onClick={onClose}
         aria-label={t('toast', 'close')}
-        className="-my-3 inline-flex size-11 shrink-0 items-center justify-center text-ivory/70 transition-colors hover:text-ivory"
+        className="-my-3 inline-flex size-11 shrink-0 items-center justify-center text-surface/70 transition-colors hover:text-surface"
       >
         <X className="size-4" aria-hidden="true" />
       </button>

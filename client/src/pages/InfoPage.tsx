@@ -43,7 +43,7 @@ function Toc({
           <li key={e.id}>
             <a
               href={`#${e.id}`}
-              className="-ms-px block border-s border-transparent ps-4 leading-snug text-charcoal transition-colors hover:border-champagne hover:text-forest"
+              className="-ms-px block border-s border-transparent ps-4 leading-snug text-ink transition-colors hover:border-accent hover:text-primary"
             >
               {e.text}
             </a>
@@ -75,7 +75,7 @@ export function InfoPage() {
   const article = (
     <article className={showToc ? 'min-w-0' : 'mx-auto max-w-[68ch]'}>
       <header>
-        <h1 className="font-display text-display-2 text-forest">{title}</h1>
+        <h1 className="font-display text-display-2 text-primary">{title}</h1>
       </header>
       {showToc && <Toc entries={toc} className="mt-8 border border-line bg-white p-5 lg:hidden" />}
 
@@ -99,7 +99,7 @@ export function InfoPage() {
               <li key={p.key}>
                 <Link
                   to={paths.page(locale, p.key)}
-                  className="inline-flex min-h-11 items-center text-charcoal transition-colors hover:text-forest"
+                  className="inline-flex min-h-11 items-center text-ink transition-colors hover:text-primary"
                 >
                   <span className="link-draw">{pick(p, 'title', locale)}</span>
                 </Link>

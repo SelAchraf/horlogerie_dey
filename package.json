@@ -1,8 +1,8 @@
 {
-  "name": "orologio",
+  "name": "horlogerie-dey",
   "version": "0.1.0",
   "private": true,
-  "description": "OROLOGIO \u2014 premium watch store for Algeria (React + Vite client, Express + Prisma server).",
+  "description": "Horlogerie Dey \u2014 premium watch store for Algeria (React + Vite client, Express + Prisma server).",
   "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": ">=20.20.0 <21",

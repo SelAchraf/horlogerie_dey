@@ -41,10 +41,10 @@ export function AdminPasswordSetupPage() {
   }
 
   return (
-    <main id="main" className="flex min-h-dvh items-center justify-center bg-ivory px-4 py-10">
+    <main id="main" className="flex min-h-dvh items-center justify-center bg-surface px-4 py-10">
       <div className="w-full max-w-md border border-line bg-white p-8">
-        <Logo className="h-9" />
-        <h1 className="mt-2 text-base font-semibold text-charcoal">{title}</h1>
+        <Logo size="md" />
+        <h1 className="mt-2 text-base font-semibold text-ink">{title}</h1>
         <p className="mt-2 text-sm text-muted">
           {t('adminUsers', user.mustChangePassword ? 'setupHint' : 'completeHint', {
             name: user.fullName,
@@ -53,7 +53,7 @@ export function AdminPasswordSetupPage() {
         </p>
         {user.phoneMissing && (
           <section className="mt-6" aria-labelledby="setup-phone-title">
-            <h2 id="setup-phone-title" className="text-sm font-semibold text-forest">
+            <h2 id="setup-phone-title" className="text-sm font-semibold text-primary">
               {t('adminUsers', 'phoneStepTitle')}
             </h2>
             <p className="mt-1 mb-4 text-sm text-muted">{t('adminUsers', 'phoneStepHint')}</p>
@@ -76,7 +76,7 @@ export function AdminPasswordSetupPage() {
             className={`mt-6 ${user.phoneMissing ? 'border-t border-line pt-6' : ''}`}
             aria-labelledby="setup-password-title"
           >
-            <h2 id="setup-password-title" className="mb-4 text-sm font-semibold text-forest">
+            <h2 id="setup-password-title" className="mb-4 text-sm font-semibold text-primary">
               {t('adminUsers', 'passwordStepTitle')}
             </h2>
             <PasswordChangeForm

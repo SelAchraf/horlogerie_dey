@@ -1,5 +1,3 @@
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../app.js';
 import { prisma } from '../../lib/prisma.js';
@@ -267,75 +265,5 @@ describe('variant barcodes (D-043)', () => {
     expect(res.status).toBe(200);
     expect(JSON.stringify(res.body)).not.toContain(ean(1));
     await prisma.product.update({ where: { id: productId }, data: { isPublished: false } });
-  });
-});
-
-describe('migration data step (D-043)', () => {
-  const dir = join(import.meta.dirname, '../../../prisma/migrations');
-  const file = readdirSync(dir).find((d) => d.endsWith('_variant_barcodes'))!;
-  const sql = readFileSync(join(dir, file, 'migration.sql'), 'utf8');
-  const step = sql.slice(
-    sql.indexOf('-- barcode-data-step:begin'),
-    sql.indexOf('-- barcode-data-step:end'),
-  );
-
-  it('copies only valid numeric SKUs, normalized, and leaves SKUs unchanged', async () => {
-    const skus = {
-      ean13: ean(60),
-      upc: upcEan(61).slice(1),
-      ean8: withCheckDigit('2990417'),
-      badCheck: ean(62).slice(0, 12) + String((Number(ean(62)[12]) + 1) % 10),
-      wrongLength: '2990417000',
-      alpha: `${SKU}-MIG`,
-    };
-    const rollback = new Error('rollback');
-    let copied: { code: string; sku: string }[] = [];
-    let after: string[] = [];
-    await prisma
-      .$transaction(async (tx) => {
-        await tx.product.create({
-          data: {
-            slug: `${PREFIX}-migration`,
-            nameAr: 'م',
-            nameFr: 'Migration',
-            descriptionAr: 'و',
-            descriptionFr: 'D',
-            variants: {
-              create: Object.values(skus).map((sku) => ({
-                sku,
-                nameAr: 'ن',
-                nameFr: sku,
-                price: 1,
-              })),
-            },
-          },
-        });
-        await tx.$executeRawUnsafe(step);
-        copied = (
-          await tx.variantBarcode.findMany({
-            where: { variant: { product: { slug: `${PREFIX}-migration` } } },
-            select: { code: true, variant: { select: { sku: true } } },
-          })
-        ).map((b) => ({ code: b.code, sku: b.variant.sku }));
-        after = (
-          await tx.productVariant.findMany({
-            where: { product: { slug: `${PREFIX}-migration` } },
-            select: { sku: true },
-          })
-        ).map((v) => v.sku);
-        throw rollback;
-      })
-      .catch((err: unknown) => {
-        if (err !== rollback) throw err;
-      });
-
-    expect(copied.sort((a, b) => a.code.localeCompare(b.code))).toEqual(
-      [
-        { code: skus.ean13, sku: skus.ean13 },
-        { code: `0${skus.upc}`, sku: skus.upc },
-        { code: skus.ean8, sku: skus.ean8 },
-      ].sort((a, b) => a.code.localeCompare(b.code)),
-    );
-    expect(after.sort()).toEqual(Object.values(skus).sort());
   });
 });

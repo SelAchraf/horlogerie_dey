@@ -7,7 +7,7 @@
  *   the seed before anything is written. Fields absent from the file are never touched.
  * - Default mode, safe for production: creates the row if missing; on an existing row only fills
  *   fields that are null or empty. storeNameFr / storeNameAr are replaced only while they still hold
- *   the schema default "OROLOGIO". A value the owner changed in the admin is never overwritten.
+ *   the schema defaults ("Horlogerie Dey" / "ساعات الداي"). A value the owner changed in the admin is never overwritten.
  * - `--force` writes every field present in the file, replacing the owner's values.
  * - Prints per field "set", "kept (already set)", "overwritten", "unchanged (same value)" or
  *   "skipped (empty in file)", then a one-line summary. Rerunning is a no-op.

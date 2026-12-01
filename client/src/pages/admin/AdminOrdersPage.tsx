@@ -35,7 +35,7 @@ export function AdminOrdersPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">{t('adminOrders', 'title')}</h1>
+        <h1 className="font-display text-display-3 text-primary">{t('adminOrders', 'title')}</h1>
         <ButtonLink to={adminPaths.boutique(locale)} variant="secondary">
           {t('admin', 'navBoutique')}
         </ButtonLink>
@@ -118,7 +118,7 @@ export function AdminOrdersPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {orders.map((o) => (
-                <tr key={o.id} className="hover:bg-ivory">
+                <tr key={o.id} className="hover:bg-surface">
                   <td className="px-4 py-3">
                     <Link
                       to={adminPaths.order(locale, o.id)}

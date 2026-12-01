@@ -1,4 +1,5 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from 'react';
+import { EASE_OUT } from '@/components/motion/ease';
 import { useLocation } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Mail, Phone, Search, X } from 'lucide-react';
@@ -58,8 +59,8 @@ function FaqContact({ settings }: { settings: StoreSettings | null }) {
   }[];
   if (!links.length) return null;
   return (
-    <div className="mt-14 border-s-2 border-champagne bg-white px-6 py-6 sm:px-8">
-      <h2 className="font-display text-2xl text-forest">{t('info', 'faqContactTitle')}</h2>
+    <div className="mt-14 border-s-2 border-accent bg-white px-6 py-6 sm:px-8">
+      <h2 className="font-display text-2xl text-primary">{t('info', 'faqContactTitle')}</h2>
       <p className="mt-1 text-sm text-muted">{t('info', 'faqContactText')}</p>
       <ul className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm">
         {links.map((l) => (
@@ -67,7 +68,7 @@ function FaqContact({ settings }: { settings: StoreSettings | null }) {
             <a
               href={l.href}
               {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              className="group inline-flex min-h-11 items-center gap-2.5 text-charcoal transition-colors hover:text-forest"
+              className="group inline-flex min-h-11 items-center gap-2.5 text-ink transition-colors hover:text-primary"
             >
               {l.icon}
               <span className="sr-only">{l.label}</span>
@@ -163,14 +164,14 @@ export function FaqList({ items, settings }: { items: FaqItem[]; settings: Store
           onChange={(e) => setQuery(e.currentTarget.value)}
           placeholder={t('info', 'faqSearch')}
           autoComplete="off"
-          className="h-12 w-full border border-line bg-white ps-11 pe-11 text-base text-charcoal placeholder:text-muted focus-visible:border-forest"
+          className="h-12 w-full border border-line bg-white ps-11 pe-11 text-base text-ink placeholder:text-muted focus-visible:border-primary"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery('')}
             aria-label={t('info', 'faqClear')}
-            className="absolute inset-e-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center text-muted hover:text-forest"
+            className="absolute inset-e-1 top-1/2 flex size-10 -translate-y-1/2 items-center justify-center text-muted hover:text-primary"
           >
             <X className="size-4" aria-hidden="true" />
           </button>
@@ -182,11 +183,11 @@ export function FaqList({ items, settings }: { items: FaqItem[]; settings: Store
 
       {shown.length === 0 ? (
         <div className="mt-6 border border-dashed border-line px-6 py-10 text-center">
-          <p className="text-charcoal">{t('info', 'faqNoResults', { query: query.trim() })}</p>
+          <p className="text-ink">{t('info', 'faqNoResults', { query: query.trim() })}</p>
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="mt-3 inline-flex min-h-11 items-center text-sm text-forest underline underline-offset-4"
+            className="mt-3 inline-flex min-h-11 items-center text-sm text-primary underline underline-offset-4"
           >
             {t('info', 'faqClear')}
           </button>
@@ -205,14 +206,14 @@ export function FaqList({ items, settings }: { items: FaqItem[]; settings: Store
                     aria-expanded={isOpen}
                     aria-controls={`${anchor}-answer`}
                     onClick={() => toggle(item.id)}
-                    className="group flex w-full items-start justify-between gap-6 py-5 text-start font-display text-xl leading-snug text-forest transition-colors hover:text-forest-deep sm:text-[1.375rem]"
+                    className="group flex w-full items-start justify-between gap-6 py-5 text-start font-display text-xl leading-snug text-primary transition-colors hover:text-primary-deep sm:text-[1.375rem]"
                   >
                     <span>{item.question}</span>
                     {/* Plus that turns into a minus: symmetric, so nothing to mirror in RTL. */}
                     <span className="relative mt-2 size-3.5 shrink-0" aria-hidden="true">
-                      <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-champagne" />
+                      <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-accent" />
                       <span
-                        className={`absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-champagne transition-transform duration-200 motion-reduce:transition-none ${
+                        className={`absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-accent transition-transform duration-200 motion-reduce:transition-none ${
                           isOpen ? 'scale-y-0' : 'scale-y-100'
                         }`}
                       />
@@ -228,7 +229,7 @@ export function FaqList({ items, settings }: { items: FaqItem[]; settings: Store
                         initial={{ height: 0, opacity: 0 }}
                         animate={{ height: 'auto', opacity: 1 }}
                         exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: reduce ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ duration: reduce ? 0 : 0.22, ease: EASE_OUT }}
                       >
                         <RichContent source={item.answer} className="pe-10 pb-6" />
                       </motion.div>

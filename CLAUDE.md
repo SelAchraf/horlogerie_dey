@@ -1,4 +1,4 @@
-# Claude Code — OROLOGIO
+# Claude Code — Horlogerie Dey
 
 Read and follow `AGENTS.md` for repository-wide instructions. This file adds Claude-specific
 guidance and a map of the codebase; it does not override `AGENTS.md` or `docs/`.
@@ -10,7 +10,7 @@ Before starting a task, read the relevant files:
 - `docs/PROJECT.md` — product requirements.
 - `docs/ARCHITECTURE.md` — technical boundaries and data/API design.
 - `docs/DESIGN.md` — visual and interaction rules.
-- `docs/DECISIONS.md` — accepted decisions (D-001 … D-051).
+- `docs/DECISIONS.md` — accepted decisions (D-001 … D-054).
 - `docs/TASKS.md` and `docs/PROGRESS.md` — current implementation status.
 - `PRODUCT.md` (repo root) — short product record for design work; must not contradict `docs/`.
 - `IMAGE_PLAN.md` (repo root) — rules and plan for non-product storefront images.
@@ -53,7 +53,7 @@ pnpm --filter server db:seed:brands       # upsert brands from prisma/seeds/bran
 pnpm --filter server db:seed:delivery     # upsert indicative delivery fees from prisma/seeds/delivery-rates.json; `-- --missing-only` adds only wilayas with no rate, never overwriting edited fees
 pnpm --filter server db:seed:pages        # create missing pages (published, D-052) and FAQ questions (prisma/seeds/pages.json); never overwrites
 pnpm --filter server db:seed:settings     # store settings ("Boutique", D-021) from prisma/seeds/settings.json, validated with the admin rules; fills only
-                                          # empty fields (store names only while still "OROLOGIO"), never an owner edit; `-- --force` overwrites every field in the file
+                                          # empty fields (store names only while still "Horlogerie Dey"), never an owner edit; `-- --force` overwrites every field in the file
 pnpm --filter server db:seed:demo-products  # demo watch catalog from client/public/watches + prisma/seeds/demo-products.json (Cloudinary required); `-- --reset` deletes demo-* products
 # Owner recovery only (D-042): run by the operator on the server, never part of normal setup.
 pnpm --filter server user:reset-super-admin-password -- <username>    # prints a temporary password once; forces a change; ends sessions
@@ -118,7 +118,7 @@ Do not claim tests, builds, or integrations succeeded unless you actually ran an
 
 ## Documentation PDFs
 
-- `docs/technical/OROLOGIO_Technical_Reference.pdf` is built from `docs/technical/TECHNICAL_REFERENCE.md`
+- `docs/technical/Horlogerie_Dey_Technical_Reference.pdf` is built from `docs/technical/TECHNICAL_REFERENCE.md`
   (`cd docs/technical/tools && npm install --no-package-lock && node build-pdf.mjs`). Its front matter
   `commit:` / `date:` record which commit the text describes.
 - At the end of a task, decide whether the change makes the technical reference wrong or incomplete:
@@ -129,7 +129,8 @@ Do not claim tests, builds, or integrations succeeded unless you actually ran an
   changed, set `commit:` to the current HEAD short hash and `date:` to today, rebuild the PDF and check
   that the build succeeded. If no (refactors, tests, styling, i18n wording, images, catalog docs, small
   fixes): don't touch it.
-- `outreach/devis-orologio.pdf` (the client quote): only when a change adds, removes or changes a feature
+- Client quote: no Horlogerie Dey quote is in the repository
+  yet (`outreach/` is git-ignored). If one is added there: only when a change adds, removes or changes a feature
   in the agreed scope (`docs/PROJECT.md` / `docs/TASKS.md`), flag it in the report and ask before editing.
   Never change prices, amounts, payment terms, validity dates or legal wording.
 - In the "Finishing work" report, always state the decision for each PDF: "updated (sections …)" or

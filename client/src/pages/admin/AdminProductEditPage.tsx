@@ -21,7 +21,7 @@ import type {
   FeaturedSlots,
   ProductInput,
 } from '@/types/admin';
-import { Checkbox, Input, Label, RequiredLegend, Select } from '@/components/ui/Field';
+import { Checkbox, Input, Label, Select } from '@/components/ui/Field';
 import { Notice } from '@/components/admin/Notice';
 import { useAction } from '@/features/admin/useAction';
 import { AdminFormActions, FlashNotice, type FlashState } from '@/features/admin/AdminFormPage';
@@ -105,7 +105,7 @@ function Card({
 }) {
   return (
     <section className="@container border border-line bg-white p-6" aria-labelledby={id}>
-      <h2 id={id} className="font-display text-2xl text-forest">
+      <h2 id={id} className="font-display text-2xl text-primary">
         {title}
       </h2>
       {hint && <p className="mt-1 max-w-3xl text-sm text-muted">{hint}</p>}
@@ -430,7 +430,7 @@ function ProductEditor({
                 {attributes.map((a) =>
                   a.allowMultiple ? (
                     <fieldset key={a.id}>
-                      <legend className="mb-1.5 text-sm font-medium text-charcoal">
+                      <legend className="mb-1.5 text-sm font-medium text-ink">
                         {attributeName(a, locale)}
                       </legend>
                       <div className="flex flex-wrap gap-x-5">
@@ -536,7 +536,7 @@ function ProductEditor({
             hint={t('adminCatalog', 'productCategoriesHint')}
           >
             <fieldset>
-              <legend className="mb-1 text-sm font-medium text-charcoal">
+              <legend className="mb-1 text-sm font-medium text-ink">
                 {t('adminCatalog', 'categories')}
               </legend>
               {categories.length === 0 ? (
@@ -622,7 +622,7 @@ function DeleteProduct({ product }: { product: AdminProduct }) {
         type="button"
         onClick={remove}
         disabled={busy}
-        className="mt-4 min-h-11 border border-danger px-4 py-2 text-sm text-danger transition-colors hover:bg-danger hover:text-ivory disabled:opacity-50"
+        className="mt-4 min-h-11 border border-danger px-4 py-2 text-sm text-danger transition-colors hover:bg-danger hover:text-surface disabled:opacity-50"
       >
         {t('adminCatalog', 'deleteProduct')}
       </button>
@@ -647,15 +647,14 @@ export function AdminProductEditPage() {
     <div className="flex flex-1 flex-col space-y-6">
       <Link
         to={adminPaths.products(locale)}
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-forest"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary"
       >
         <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
         {t('adminCatalog', 'backToProducts')}
       </Link>
       <div>
-        <h1 className="font-display text-display-3 text-forest">{title}</h1>
+        <h1 className="font-display text-display-3 text-primary">{title}</h1>
         {product && <p className="mt-1 text-muted">{pick(product, 'name', locale)}</p>}
-        <RequiredLegend className="mt-2" />
       </div>
       <FlashNotice />
 

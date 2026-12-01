@@ -84,7 +84,7 @@ function VariantRow({
 
   return (
     <>
-      <tr className={editing ? 'bg-ivory' : 'hover:bg-ivory'}>
+      <tr className={editing ? 'bg-surface' : 'hover:bg-surface'}>
         <td className="px-4 py-3">
           <span className="font-medium">{pick(variant, 'name', locale)}</span>
           <span className="block text-xs whitespace-nowrap text-muted">
@@ -120,7 +120,7 @@ function VariantRow({
               type="button"
               onClick={makeDefault}
               disabled={busy}
-              className="block text-xs whitespace-nowrap text-muted underline underline-offset-4 hover:text-forest disabled:opacity-50"
+              className="block text-xs whitespace-nowrap text-muted underline underline-offset-4 hover:text-primary disabled:opacity-50"
             >
               {t('adminCatalog', 'setDefault')}
             </button>
@@ -156,7 +156,7 @@ function VariantRow({
         </td>
       </tr>
       {editing && (
-        <tr className="bg-ivory">
+        <tr className="bg-surface">
           <td colSpan={COLUMNS} className="px-4 pt-1 pb-5">
             <form id={formId} onSubmit={save} className={`${grid} border border-line bg-white p-5`}>
               <VariantFields
@@ -260,9 +260,9 @@ function AddVariantForm({ product, onChanged }: { product: AdminProduct; onChang
     <form
       id="add-variant-form"
       onSubmit={add}
-      className={`${grid} mt-4 border border-line bg-ivory/50 p-5`}
+      className={`${grid} mt-4 border border-line bg-surface/50 p-5`}
     >
-      <h3 className="text-sm font-semibold text-forest @md:col-span-2 @3xl:col-span-4">
+      <h3 className="text-sm font-semibold text-primary @md:col-span-2 @3xl:col-span-4">
         {t('adminCatalog', 'newVariantTitle')}
       </h3>
       <VariantFields prefix="v-new" withStock />
@@ -294,14 +294,14 @@ export function VariantsEditor({
       className="@container border border-line bg-white p-6"
       aria-labelledby="variants-title"
     >
-      <h2 id="variants-title" className="font-display text-2xl text-forest">
+      <h2 id="variants-title" className="font-display text-2xl text-primary">
         {t('adminCatalog', 'variantsTitle')}
       </h2>
       <p className="mt-1 max-w-3xl text-sm text-muted">
         {t('adminCatalog', 'variantsHint')}{' '}
         <Link
           to={`${adminPaths.inventory(locale)}?productId=${encodeURIComponent(product.id)}`}
-          className="whitespace-nowrap text-forest underline underline-offset-4"
+          className="whitespace-nowrap text-primary underline underline-offset-4"
         >
           {t('adminCatalog', 'adjustStock')}
         </Link>

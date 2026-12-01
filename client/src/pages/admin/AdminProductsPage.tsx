@@ -47,7 +47,7 @@ export function AdminProductsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">
+        <h1 className="font-display text-display-3 text-primary">
           {t('adminCatalog', 'productsTitle')}
         </h1>
         <ButtonLink to={adminPaths.newProduct(locale)}>
@@ -139,10 +139,10 @@ export function AdminProductsPage() {
                 const stock = p.variants.reduce((n, v) => n + v.stockQuantity, 0);
                 const image = p.images[0];
                 return (
-                  <tr key={p.id} className="hover:bg-ivory">
+                  <tr key={p.id} className="hover:bg-surface">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="size-12 shrink-0 overflow-hidden bg-ivory">
+                        <div className="size-12 shrink-0 overflow-hidden bg-surface">
                           {image && (
                             <img
                               src={cdnImage(image.url, 160)}

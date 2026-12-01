@@ -3,7 +3,7 @@ import { useLocation } from 'react-router';
 import { useLocale } from '@/lib/i18n';
 import { OG_LOCALE, pageSeo } from '@/lib/seo';
 
-const SITE = 'OROLOGIO';
+const SITE = 'Horlogerie Dey';
 const DEFAULT_IMAGE = '/images/share-card.jpg';
 
 export interface PageMetaOptions {

@@ -29,7 +29,7 @@ function ErrorContent() {
   return (
     <main>
       <Container className="py-page text-center">
-        <h1 className="font-display text-display-2 text-forest">
+        <h1 className="font-display text-display-2 text-primary">
           {notFound ? t('states', 'notFound') : t('states', 'error')}
         </h1>
         <p className="mx-auto mt-4 max-w-md text-muted">

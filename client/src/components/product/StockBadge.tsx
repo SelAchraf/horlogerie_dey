@@ -14,7 +14,7 @@ export function StockBadge({ quantity }: { quantity: number }) {
         : t('product', 'inStock');
   const color = state === 'out' ? 'bg-danger' : state === 'low' ? 'bg-warning' : 'bg-success';
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-charcoal">
+    <span className="inline-flex items-center gap-2 text-sm text-ink">
       <span className={`size-2 rounded-full ${color}`} aria-hidden="true" />
       {label}
     </span>

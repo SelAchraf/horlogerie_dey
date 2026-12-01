@@ -9,7 +9,7 @@ import { updateAdminSettings } from '@/services/admin';
 import { ApiError } from '@/services/api';
 import type { AdminSettings } from '@/types/admin';
 import { Button } from '@/components/ui/Button';
-import { Input, Label, RequiredLegend } from '@/components/ui/Field';
+import { Input, Label } from '@/components/ui/Field';
 import { Notice } from '@/components/admin/Notice';
 
 export interface AdminSettingsData {
@@ -93,14 +93,13 @@ export function AdminSettingsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-display-3 text-forest">{t('adminSettings', 'title')}</h1>
+      <h1 className="font-display text-display-3 text-primary">{t('adminSettings', 'title')}</h1>
       <p className="max-w-3xl text-sm text-muted">{t('adminSettings', 'hint')}</p>
       <form
         ref={formRef}
         onSubmit={onSubmit}
         className="grid gap-4 border border-line bg-white p-6 sm:grid-cols-2"
       >
-        <RequiredLegend className="sm:col-span-2" />
         {FIELDS.map((f) => (
           <div key={f.name} className={f.wide ? 'sm:col-span-2' : undefined}>
             <Label htmlFor={f.name} required={f.required}>

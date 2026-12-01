@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Builds the OROLOGIO technical reference PDF.
+ * Builds the Horlogerie Dey technical reference PDF.
  *
  *   1. Renders every docs/technical/diagrams/*.mmd to an .svg next to it (Mermaid, in headless Chrome).
  *   2. Converts docs/technical/TECHNICAL_REFERENCE.md to HTML: numbered headings, a linked table of
  *      contents, highlight.js code blocks, callouts, and the diagram SVGs inlined.
- *   3. Prints it with Chrome to docs/technical/OROLOGIO_Technical_Reference.pdf (A4, page numbers,
+ *   3. Prints it with Chrome to docs/technical/Horlogerie_Dey_Technical_Reference.pdf (A4, page numbers,
  *      commit and date in the footer, PDF outline), after checking that no table or code block is
  *      wider than the page.
  *
@@ -28,9 +28,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, '..');
 const DIAGRAMS = join(ROOT, 'diagrams');
 const SOURCE = join(ROOT, 'TECHNICAL_REFERENCE.md');
-const OUTPUT = join(ROOT, 'OROLOGIO_Technical_Reference.pdf');
+const OUTPUT = join(ROOT, 'Horlogerie_Dey_Technical_Reference.pdf');
 // The intermediate HTML is kept for inspection outside the repository (Prettier would check it).
-const HTML_OUT = join(tmpdir(), 'orologio-technical-reference.html');
+const HTML_OUT = join(tmpdir(), 'horlogerie-dey-technical-reference.html');
 const MERMAID_JS = require.resolve('mermaid/dist/mermaid.min.js');
 const HLJS_CSS = readFileSync(require.resolve('highlight.js/styles/github.css'), 'utf8');
 
@@ -185,18 +185,18 @@ function toHtml(markdown) {
 
 const CSS = `
 @page { size: A4; }
-:root { --ink:#1c2420; --muted:#5b665f; --forest:#1f3d2f; --rule:#d9dfdb; --champagne:#b89b5e; }
+:root { --ink:#161a27; --muted:#5d6170; --primary:#16213b; --rule:#e2d8c3; --accent:#a8801f; }
 * { box-sizing: border-box; }
 html { font-size: 9.6pt; }
 body { font-family: 'DejaVu Sans', 'Noto Sans', 'Noto Sans Arabic', Arial, sans-serif; color: var(--ink);
   line-height: 1.45; margin: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-h1, h2, h3, h4 { color: var(--forest); line-height: 1.2; break-after: avoid; page-break-after: avoid; }
-h1 { font-size: 19pt; margin: 0 0 10pt; padding-bottom: 5pt; border-bottom: 2px solid var(--champagne);
+h1, h2, h3, h4 { color: var(--primary); line-height: 1.2; break-after: avoid; page-break-after: avoid; }
+h1 { font-size: 19pt; margin: 0 0 10pt; padding-bottom: 5pt; border-bottom: 2px solid var(--accent);
   break-before: page; page-break-before: always; }
 h2 { font-size: 13.5pt; margin: 16pt 0 6pt; }
 h3 { font-size: 11pt; margin: 12pt 0 4pt; }
 h4 { font-size: 10pt; margin: 10pt 0 4pt; }
-.num { color: var(--champagne); margin-inline-end: 4pt; }
+.num { color: var(--accent); margin-inline-end: 4pt; }
 p, li { orphans: 3; widows: 3; }
 a { color: #1d5b8f; text-decoration: none; }
 code { font-family: 'DejaVu Sans Mono', 'Liberation Mono', monospace; font-size: 0.88em;
@@ -209,7 +209,7 @@ thead { display: table-header-group; }
 tr { break-inside: avoid; page-break-inside: avoid; }
 th, td { border: 1px solid var(--rule); padding: 3pt 4pt; vertical-align: top; text-align: start;
   overflow-wrap: break-word; word-break: normal; hyphens: manual; }
-th { background: #eef2ef; color: var(--forest); }
+th { background: #eef2ef; color: var(--primary); }
 td code, th code { font-size: 0.95em; }
 blockquote.callout { margin: 8pt 0; padding: 6pt 9pt; border-inline-start: 4px solid; border-radius: 3px; break-inside: avoid; }
 blockquote.callout p { margin: 2pt 0; }
@@ -220,8 +220,8 @@ figure.diagram { margin: 10pt 0; text-align: center; break-inside: avoid; }
 figure.diagram svg { max-width: 100%; height: auto; max-height: 225mm; }
 figcaption { font-size: 8pt; color: var(--muted); margin-top: 4pt; }
 .cover { height: 250mm; display: flex; flex-direction: column; justify-content: center; }
-.cover .brand { letter-spacing: 6pt; color: var(--champagne); font-size: 12pt; }
-.cover .title { font-size: 30pt; color: var(--forest); margin: 8pt 0; border: none; break-before: auto; }
+.cover .brand { letter-spacing: 6pt; color: var(--accent); font-size: 12pt; }
+.cover .title { font-size: 30pt; color: var(--primary); margin: 8pt 0; border: none; break-before: auto; }
 .cover .sub { font-size: 12pt; color: var(--muted); }
 .cover dl { margin-top: 28pt; display: grid; grid-template-columns: max-content 1fr; gap: 4pt 14pt; font-size: 10pt; }
 .cover dt { color: var(--muted); } .cover dd { margin: 0; }
@@ -240,8 +240,8 @@ function page({ meta, tocHtml, body }) {
 <style>${CSS}</style></head>
 <body>
 <section class="cover">
-  <div class="brand">OROLOGIO</div>
-  <h1 class="title">${escapeHtml((meta.title ?? 'Technical Reference').replace(/^OROLOGIO\s+/, ''))}</h1>
+  <div class="brand">Horlogerie Dey</div>
+  <h1 class="title">${escapeHtml((meta.title ?? 'Technical Reference').replace(/^Horlogerie Dey\s+/, ''))}</h1>
   <div class="sub">${escapeHtml(meta.subtitle ?? '')}</div>
   <dl>
     <dt>Documented commit</dt><dd><code>${escapeHtml(meta.commit ?? '')}</code></dd>
@@ -314,7 +314,7 @@ async function main() {
 
     const footer = `
       <div style="width:100%; font-size:7pt; color:#5b665f; padding:0 16mm; display:flex; justify-content:space-between; font-family:'DejaVu Sans',Arial,sans-serif;">
-        <span>OROLOGIO Technical Reference · commit ${escapeHtml(meta.commit ?? '')} · ${escapeHtml(meta.date ?? '')}</span>
+        <span>Horlogerie Dey Technical Reference · commit ${escapeHtml(meta.commit ?? '')} · ${escapeHtml(meta.date ?? '')}</span>
         <span>Page <span class="pageNumber"></span> / <span class="totalPages"></span></span>
       </div>`;
     await browserPage.pdf({

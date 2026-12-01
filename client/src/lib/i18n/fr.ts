@@ -1,5 +1,5 @@
 export const fr = {
-  meta: { siteName: 'OROLOGIO', tagline: 'Montres de prestige, livrées partout en Algérie' },
+  meta: { siteName: 'Horlogerie Dey', tagline: 'Montres de prestige, livrées partout en Algérie' },
   nav: {
     home: 'Accueil',
     shop: 'Boutique',
@@ -19,29 +19,26 @@ export const fr = {
   },
   images: {
     hero: "Bracelet de montre en cuir au poignet, posé sur un feutre vert dans la lumière de fin d'après-midi.",
-    story: "Une loupe d'horloger, un chiffon en lin et un écrin en bois sur une table de travail.",
   },
   home: {
-    heroTitle: 'Le temps, avec élégance.',
+    heroEyebrow: 'Horlogerie à Alger',
+    heroTitle: 'Des montres dignes d’un Dey.',
     heroSubtitle:
       'Une sélection de montres choisies pour leur caractère. Paiement à la livraison partout en Algérie.',
     heroCta: 'Découvrir la boutique',
     featured: 'Sélection',
     collections: 'Collections',
-    collectionsHint:
-      'Les collections tournent lentement. Faites glisser pour les parcourir, ou utilisez les flèches du clavier.',
     collectionCountOne: '{count} montre',
     collectionCountMany: '{count} montres',
-    discover: 'Découvrir',
-    carousel: 'carrousel',
-    slideOf: '{index} sur {total}',
-    previousCollection: 'Collection précédente',
-    nextCollection: 'Collection suivante',
     brands: 'Nos marques',
     viewAll: 'Voir tout',
-    storyTitle: 'La boutique OROLOGIO',
+    commitments: 'Nos engagements',
+    storyEyebrow: 'La maison',
+    storyTitle: 'La boutique Horlogerie Dey',
+    storyAbout: 'Notre histoire',
+    visitUs: 'Nous rendre visite',
     storyText:
-      'OROLOGIO réunit des montres sélectionnées avec exigence, présentées avec sobriété. Chaque pièce est décrite avec précision pour que votre choix soit serein.',
+      'Horlogerie Dey réunit des montres sélectionnées avec exigence, présentées avec sobriété. Chaque pièce est décrite avec précision pour que votre choix soit serein.',
     trustCod: 'Paiement à la livraison',
     trustCodText: 'Vous réglez en espèces à la réception de votre commande.',
     trustContact: 'Conseil sur WhatsApp',
@@ -264,7 +261,6 @@ export const fr = {
     feesNoResults: 'Aucune wilaya ne correspond à « {query} ».',
     feesUnavailable: 'Le tableau des frais est momentanément indisponible.',
   },
-  form: { requiredLegend: 'Champ obligatoire' },
   toast: { region: 'Notifications', close: 'Fermer la notification' },
   states: {
     error: 'Une erreur est survenue.',

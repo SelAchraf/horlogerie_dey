@@ -16,20 +16,20 @@ const CONTENT = W - MARGIN * 2;
 const FOOTER_TOP = H - MARGIN - 26;
 
 // docs/DESIGN.md palette.
-const FOREST = '#0d2d1e';
-const CHAMPAGNE = '#d4a382';
-const IVORY = '#f5f1ea';
-const CHARCOAL = '#22251f';
-const MUTED = '#6b6a63';
-const LINE = '#e4ded4';
+const PRIMARY = '#16213b';
+const ACCENT = '#d6a73a';
+const SURFACE = '#f7f2e6';
+const INK = '#161a27';
+const MUTED = '#5d6170';
+const LINE = '#e2d8c3';
 
-const LATIN = '"Inter", system-ui, sans-serif';
+const LATIN = '"Source Sans 3", system-ui, sans-serif';
 const FACES = {
-  ltr: { body: LATIN, display: '"Cormorant Garamond", Georgia, serif', displayWeight: 500 },
+  ltr: { body: LATIN, display: '"Marcellus", "Times New Roman", serif', displayWeight: 400 },
   rtl: {
     body: '"IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif',
-    display: '"IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif',
-    displayWeight: 500,
+    display: '"Amiri", "IBM Plex Sans Arabic", serif',
+    displayWeight: 700,
   },
 };
 
@@ -124,7 +124,7 @@ class Painter {
   text(text: string, offset: number, y: number, style: TextStyle, align: Align = 'start') {
     const { ctx } = this;
     ctx.font = this.font(style);
-    ctx.fillStyle = style.color ?? CHARCOAL;
+    ctx.fillStyle = style.color ?? INK;
     if (!this.rtl || style.ltr) {
       ctx.direction = 'ltr';
       ctx.textAlign = (align === 'start') !== this.rtl ? 'left' : 'right';
@@ -200,9 +200,9 @@ class Painter {
 
   continuationHeader() {
     const { doc } = this;
-    this.text(doc.title, 0, this.y + 10, { size: 11, weight: 600, color: FOREST });
+    this.text(doc.title, 0, this.y + 10, { size: 11, weight: 600, color: PRIMARY });
     this.text(doc.orderNumber.value, CONTENT, this.y + 10, { size: 10, ltr: true }, 'end');
-    this.rule(0, CONTENT, this.y + 20, CHAMPAGNE, 0.8);
+    this.rule(0, CONTENT, this.y + 20, ACCENT, 0.8);
     this.y += 40;
   }
 }
@@ -239,20 +239,20 @@ function drawHeader(p: Painter, doc: OrderDocument, logo: HTMLImageElement | nul
   const top = p.y;
   let startBottom: number;
   if (logo) {
-    const h = 26;
+    const h = 52;
     const w = (logo.naturalWidth / logo.naturalHeight) * h;
     const left = doc.dir === 'rtl' ? W - MARGIN - w : MARGIN;
     p.ctx.drawImage(logo, left, top, w, h);
     startBottom = top + h;
   } else {
-    p.text(doc.store.name, 0, top + 20, { size: 22, display: true, color: FOREST });
+    p.text(doc.store.name, 0, top + 20, { size: 22, display: true, color: PRIMARY });
     startBottom = top + 26;
   }
 
   // Store details at the end edge.
   const width = 210;
   let y = top + 8;
-  p.text(doc.store.name, CONTENT, y, { size: 9.5, weight: 600, color: FOREST }, 'end');
+  p.text(doc.store.name, CONTENT, y, { size: 9.5, weight: 600, color: PRIMARY }, 'end');
   for (const line of doc.store.address ? p.wrap(doc.store.address, width, { size: 8.5 }) : []) {
     y += 12;
     p.text(line, CONTENT, y, { size: 8.5, color: MUTED }, 'end');
@@ -263,12 +263,12 @@ function drawHeader(p: Painter, doc: OrderDocument, logo: HTMLImageElement | nul
   }
 
   p.y = Math.max(startBottom, y + 4) + 14;
-  p.rule(0, CONTENT, p.y, CHAMPAGNE, 0.8);
+  p.rule(0, CONTENT, p.y, ACCENT, 0.8);
   p.y += 40;
 }
 
 function drawTitle(p: Painter, doc: OrderDocument) {
-  p.text(doc.title, 0, p.y, { size: 30, display: true, color: FOREST });
+  p.text(doc.title, 0, p.y, { size: 30, display: true, color: PRIMARY });
   p.y += 26;
   const items = [
     { ...doc.orderNumber, ltr: true },
@@ -294,7 +294,7 @@ function drawRows(
 ) {
   const labelWidth = 64;
   let y = top;
-  p.text(title, from, y, { size: 9.5, weight: 600, color: FOREST });
+  p.text(title, from, y, { size: 9.5, weight: 600, color: PRIMARY });
   y += 18;
   for (const row of rows) {
     p.text(row.label, from, y, { size: 8.5, color: MUTED });
@@ -319,8 +319,8 @@ function drawParties(p: Painter, doc: OrderDocument) {
 
 function drawTableHeader(p: Painter, doc: OrderDocument) {
   const h = doc.table.headers;
-  const style: TextStyle = { size: 8, weight: 600, color: FOREST };
-  p.box(0, CONTENT, p.y, 22, IVORY);
+  const style: TextStyle = { size: 8, weight: 600, color: PRIMARY };
+  p.box(0, CONTENT, p.y, 22, SURFACE);
   const base = p.y + 14;
   p.text(h.product, COL.product.x + 8, base, style);
   p.text(h.sku, COL.sku.x, base, style);
@@ -367,10 +367,10 @@ function drawTotals(p: Painter, doc: OrderDocument) {
   p.ensure(doc.totals.length * 20 + 12);
   for (const row of doc.totals) {
     if (row.strong) {
-      p.rule(from, CONTENT, p.y - 4, FOREST, 0.6);
+      p.rule(from, CONTENT, p.y - 4, PRIMARY, 0.6);
       p.y += 16;
-      p.text(row.label, from, p.y, { size: 11, weight: 600, color: FOREST });
-      p.text(row.value, CONTENT - 8, p.y, { size: 13, weight: 600, color: FOREST }, 'end');
+      p.text(row.label, from, p.y, { size: 11, weight: 600, color: PRIMARY });
+      p.text(row.value, CONTENT - 8, p.y, { size: 13, weight: 600, color: PRIMARY }, 'end');
       p.y += 12;
     } else {
       p.y += 4;
@@ -387,9 +387,9 @@ function drawNextStep(p: Painter, doc: OrderDocument) {
   const lines = p.wrap(doc.nextStep.text, CONTENT - 36, style);
   const height = 34 + lines.length * 14 + 6;
   p.ensure(height);
-  p.box(0, CONTENT, p.y, height, IVORY);
-  p.box(0, 2, p.y, height, CHAMPAGNE);
-  p.text(doc.nextStep.title, 18, p.y + 22, { size: 9.5, weight: 600, color: FOREST });
+  p.box(0, CONTENT, p.y, height, SURFACE);
+  p.box(0, 2, p.y, height, ACCENT);
+  p.text(doc.nextStep.title, 18, p.y + 22, { size: 9.5, weight: 600, color: PRIMARY });
   lines.forEach((t, i) => p.text(t, 18, p.y + 40 + i * 14, style));
   p.y += height;
 }
@@ -433,7 +433,7 @@ export async function createOrderPdf(doc: OrderDocument): Promise<Blob> {
   const painter = new Painter(doc);
   painter.newPage();
   const [logo] = await Promise.all([
-    loadImage('/brand/orologio-logo-forest.png'),
+    loadImage('/brand/dey-emblem-primary.png'),
     loadFonts(doc, painter),
   ]);
 

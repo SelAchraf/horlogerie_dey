@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { EASE_OUT } from '@/components/motion/ease';
 import { Link, useLoaderData, useNavigate } from 'react-router';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
@@ -27,7 +28,7 @@ export interface CheckoutData {
   rates: DeliveryRate[];
 }
 
-const REQUEST_ID_KEY = 'orologio:checkout-request';
+const REQUEST_ID_KEY = 'horlogerie-dey:checkout-request';
 
 /** One id per checkout attempt so a retried submission never creates a second order. */
 function checkoutRequestId() {
@@ -220,7 +221,7 @@ export function CheckoutPage() {
   if (items.length === 0 || blocked) {
     return (
       <Container className="pt-page">
-        <h1 className="font-display text-display-2 text-forest">{t('checkout', 'title')}</h1>
+        <h1 className="font-display text-display-2 text-primary">{t('checkout', 'title')}</h1>
         <div className="mt-10">
           <EmptyState title={blocked ? t('checkout', 'fixCart') : t('checkout', 'emptyCart')}>
             <ButtonLink to={blocked ? paths.cart(locale) : paths.shop(locale)} variant="secondary">
@@ -236,7 +237,7 @@ export function CheckoutPage() {
     <Container className="pt-page">
       <Link
         to={paths.cart(locale)}
-        className="group inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-forest"
+        className="group inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-primary"
       >
         <ArrowLeft
           className="size-4 transition-transform duration-300 group-hover:-translate-x-0.5 motion-reduce:transform-none rtl:-scale-x-100 rtl:group-hover:translate-x-0.5"
@@ -244,7 +245,7 @@ export function CheckoutPage() {
         />
         {t('checkout', 'backToCart')}
       </Link>
-      <h1 className="mt-2 font-display text-display-2 text-forest">{t('checkout', 'title')}</h1>
+      <h1 className="mt-2 font-display text-display-2 text-primary">{t('checkout', 'title')}</h1>
 
       {rates.length === 0 && (
         <p className="mt-6 border border-warning/40 bg-white p-4 text-sm text-warning" role="alert">
@@ -259,7 +260,7 @@ export function CheckoutPage() {
       >
         <div className="space-y-10 lg:col-span-7">
           <fieldset className="min-w-0 space-y-5">
-            <legend className="mb-5 w-full border-b border-line pb-3 font-display text-display-4 text-forest">
+            <legend className="mb-5 w-full border-b border-line pb-3 font-display text-display-4 text-primary">
               {t('checkout', 'contact')}
             </legend>
             <div>
@@ -296,7 +297,7 @@ export function CheckoutPage() {
           </fieldset>
 
           <fieldset className="min-w-0 space-y-5">
-            <legend className="mb-5 w-full border-b border-line pb-3 font-display text-display-4 text-forest">
+            <legend className="mb-5 w-full border-b border-line pb-3 font-display text-display-4 text-primary">
               {t('checkout', 'delivery')}
             </legend>
             <div>
@@ -327,7 +328,7 @@ export function CheckoutPage() {
             </div>
 
             <fieldset className="min-w-0">
-              <legend className="mb-2 text-sm font-medium text-charcoal">
+              <legend className="mb-2 text-sm font-medium text-ink">
                 {t('checkout', 'deliveryType')}
                 <RequiredMark />
               </legend>
@@ -339,7 +340,7 @@ export function CheckoutPage() {
                     <label
                       key={type}
                       className={`flex min-h-12 cursor-pointer items-center justify-between gap-3 border px-4 py-3 text-sm transition-colors ${
-                        deliveryType === type ? 'border-forest bg-white' : 'border-line'
+                        deliveryType === type ? 'border-primary bg-white' : 'border-line'
                       } ${disabled ? 'cursor-not-allowed opacity-50' : ''}`}
                     >
                       <span className="flex items-center gap-2">
@@ -351,7 +352,7 @@ export function CheckoutPage() {
                           checked={deliveryType === type}
                           disabled={disabled}
                           onChange={() => setDeliveryType(type)}
-                          className="accent-forest"
+                          className="accent-primary"
                         />
                         {t('checkout', type === 'HOME' ? 'home' : 'stopDesk')}
                       </span>
@@ -402,7 +403,7 @@ export function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => setAttempt((n) => n + 1)}
-                        className="font-medium text-forest underline underline-offset-4"
+                        className="font-medium text-primary underline underline-offset-4"
                       >
                         {t('checkout', 'communeRetry')}
                       </button>
@@ -421,7 +422,7 @@ export function CheckoutPage() {
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: reduceMotion ? 0 : 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: reduceMotion ? 0 : 0.22, ease: EASE_OUT }}
                   className="-mx-1 mb-0! overflow-hidden px-1"
                 >
                   <div className="pb-5">
@@ -454,7 +455,7 @@ export function CheckoutPage() {
 
         <aside className="lg:col-span-5">
           <div className="border border-line bg-white p-6 sm:p-8 lg:sticky lg:top-28">
-            <h2 className="font-display text-display-4 text-forest">{t('checkout', 'summary')}</h2>
+            <h2 className="font-display text-display-4 text-primary">{t('checkout', 'summary')}</h2>
             <ul className="mt-4 divide-y divide-line text-sm">
               {orderable.map((item) => (
                 <li key={item.variantId} className="flex justify-between gap-4 py-3">
@@ -496,8 +497,8 @@ export function CheckoutPage() {
               <p className="mt-3 text-xs text-muted">{t('checkout', 'selectWilayaForFee')}</p>
             )}
 
-            <div className="mt-6 border-s-2 border-champagne bg-ivory p-4">
-              <p className="text-sm font-semibold text-forest">{t('checkout', 'payment')}</p>
+            <div className="mt-6 border-s-2 border-accent bg-surface p-4">
+              <p className="text-sm font-semibold text-primary">{t('checkout', 'payment')}</p>
               <p className="mt-1 font-medium">{t('checkout', 'codTitle')}</p>
               <p className="mt-1 text-sm text-muted">{t('checkout', 'codText')}</p>
             </div>

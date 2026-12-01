@@ -1,4 +1,5 @@
 import { Logo } from '../ui/Logo';
+import { EASE_OUT } from '@/components/motion/ease';
 import { useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronDown, X } from 'lucide-react';
@@ -8,7 +9,7 @@ import { LanguageSwitcher } from './LanguageSwitcher';
 import type { NavItem } from './storeNav';
 
 const topLink =
-  'flex min-h-14 items-center border-b font-display text-2xl text-forest transition-colors hover:border-forest';
+  'flex min-h-14 items-center border-b font-display text-2xl text-primary transition-colors hover:border-primary';
 
 /** An item with children: a button that shows its links indented below it (accordion). */
 function NavSection({ item, onNavigate }: { item: NavItem; onNavigate: () => void }) {
@@ -22,7 +23,7 @@ function NavSection({ item, onNavigate }: { item: NavItem; onNavigate: () => voi
         aria-expanded={expanded}
         aria-controls={id}
         onClick={() => setExpanded((v) => !v)}
-        className="flex min-h-14 w-full items-center justify-between gap-3 text-start font-display text-2xl text-forest"
+        className="flex min-h-14 w-full items-center justify-between gap-3 text-start font-display text-2xl text-primary"
       >
         {item.label}
         <ChevronDown
@@ -37,12 +38,12 @@ function NavSection({ item, onNavigate }: { item: NavItem; onNavigate: () => voi
               to={child.to!}
               aria-current={child.current}
               onClick={onNavigate}
-              className={`flex min-h-11 items-center gap-3 ps-4 text-base transition-colors hover:text-forest ${
-                child.current ? 'text-forest' : 'text-charcoal'
+              className={`flex min-h-11 items-center gap-3 ps-4 text-base transition-colors hover:text-primary ${
+                child.current ? 'text-primary' : 'text-ink'
               }`}
             >
               <span
-                className={`size-1.5 shrink-0 rounded-full ${child.current ? 'bg-champagne' : 'bg-transparent'}`}
+                className={`size-1.5 shrink-0 rounded-full ${child.current ? 'bg-accent' : 'bg-transparent'}`}
                 aria-hidden="true"
               />
               {child.label}
@@ -67,7 +68,8 @@ export function MobileNav({
   const { locale } = useLocale();
   const reduce = useReducedMotion();
   // The panel sits at the inline end, so it leaves towards the left in Arabic and the right in French.
-  const offscreen = reduce ? 0 : locale === 'ar' ? '-100%' : '100%';
+  // The drawer opens from the reading start, where the menu button sits (D-053).
+  const offscreen = reduce ? 0 : locale === 'ar' ? '100%' : '-100%';
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -114,7 +116,7 @@ export function MobileNav({
         >
           <button
             type="button"
-            className="absolute inset-0 bg-charcoal/40"
+            className="absolute inset-0 bg-ink/40"
             aria-label={t('nav', 'closeMenu')}
             onClick={onClose}
           />
@@ -123,20 +125,20 @@ export function MobileNav({
             role="dialog"
             aria-modal="true"
             aria-label={t('nav', 'menu')}
-            className="absolute inset-y-0 inset-e-0 flex w-80 max-w-[85vw] flex-col bg-ivory p-6 shadow-xl"
+            className="absolute inset-y-0 inset-s-0 flex w-80 max-w-[85vw] flex-col bg-surface p-6 shadow-xl"
             initial={{ x: offscreen }}
             animate={{ x: 0 }}
             exit={{ x: offscreen }}
-            transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: reduce ? 0 : 0.3 }}
+            transition={{ type: 'tween', ease: EASE_OUT, duration: reduce ? 0 : 0.3 }}
           >
             <div className="flex items-center justify-between">
-              <Logo className="h-8" />
+              <Logo size="sm" />
               <button
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
                 aria-label={t('nav', 'closeMenu')}
-                className="-me-2.5 p-2.5 text-forest"
+                className="-me-2.5 p-2.5 text-primary"
               >
                 <X className="size-6" aria-hidden="true" />
               </button>
@@ -151,7 +153,7 @@ export function MobileNav({
                     to={item.to!}
                     aria-current={item.current}
                     onClick={onClose}
-                    className={`${topLink} ${item.current ? 'border-forest' : 'border-line'}`}
+                    className={`${topLink} ${item.current ? 'border-primary' : 'border-line'}`}
                   >
                     {item.label}
                   </Link>

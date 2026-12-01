@@ -8,7 +8,7 @@ const app = createApp();
 const onListening = () => {
   logger.info(
     { host: env.HOST ?? 'all', port: env.PORT, env: env.NODE_ENV },
-    'OROLOGIO API listening',
+    'Horlogerie Dey API listening',
   );
 };
 if (env.HOST) app.listen(env.PORT, env.HOST, onListening);

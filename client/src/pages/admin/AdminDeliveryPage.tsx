@@ -6,7 +6,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { deleteDeliveryRate, upsertDeliveryRate } from '@/services/admin';
 import type { AdminWilaya } from '@/types/admin';
 import { Button } from '@/components/ui/Button';
-import { Checkbox, Input, Label, RequiredLegend, Select } from '@/components/ui/Field';
+import { Checkbox, Input, Label, Select } from '@/components/ui/Field';
 import { Notice } from '@/components/admin/Notice';
 import { useAction } from '@/features/admin/useAction';
 
@@ -161,7 +161,7 @@ export function AdminDeliveryPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">{t('adminDelivery', 'title')}</h1>
+        <h1 className="font-display text-display-3 text-primary">{t('adminDelivery', 'title')}</h1>
         <Button type="button" onClick={openAdd} disabled={adding || available.length === 0}>
           {t('adminDelivery', 'add')}
         </Button>
@@ -177,7 +177,6 @@ export function AdminDeliveryPage() {
           className="grid gap-3 border border-line bg-white p-4 sm:grid-cols-2 lg:grid-cols-6"
           aria-label={t('adminDelivery', 'add')}
         >
-          <RequiredLegend className="sm:col-span-2 lg:col-span-6" />
           <div className="lg:col-span-2">
             <Label htmlFor="new-wilaya" required>
               {t('adminDelivery', 'wilaya')}
@@ -272,7 +271,7 @@ export function AdminDeliveryPage() {
                 const id = `w${w.code}`;
                 if (editing === w.code) {
                   return (
-                    <tr key={w.code} className="bg-ivory">
+                    <tr key={w.code} className="bg-surface">
                       <td className="px-4 py-3 font-medium">{wilayaLabel(w, locale)}</td>
                       <td className="px-4 py-3">
                         <label htmlFor={`${id}-home`} className="sr-only">
@@ -338,7 +337,7 @@ export function AdminDeliveryPage() {
                   );
                 }
                 return (
-                  <tr key={w.code} className="hover:bg-ivory">
+                  <tr key={w.code} className="hover:bg-surface">
                     <td className="px-4 py-3 font-medium">{wilayaLabel(w, locale)}</td>
                     <td className="px-4 py-3 text-end tabular-nums">
                       {formatPrice(rate.homeFee, locale)}

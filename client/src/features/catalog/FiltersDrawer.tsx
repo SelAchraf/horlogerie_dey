@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { EASE_OUT } from '@/components/motion/ease';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useLocale, useT } from '@/lib/i18n';
@@ -70,7 +71,7 @@ export function FiltersDrawer({
           <button
             type="button"
             tabIndex={-1}
-            className="absolute inset-0 bg-charcoal/40"
+            className="absolute inset-0 bg-ink/40"
             aria-label={t('catalog', 'closeFilters')}
             onClick={onClose}
           />
@@ -79,20 +80,20 @@ export function FiltersDrawer({
             role="dialog"
             aria-modal="true"
             aria-label={t('catalog', 'filters')}
-            className="absolute inset-y-0 inset-s-0 flex w-96 max-w-[90vw] flex-col bg-ivory shadow-xl"
+            className="absolute inset-y-0 inset-s-0 flex w-96 max-w-[90vw] flex-col bg-surface shadow-xl"
             initial={{ x: offscreen }}
             animate={{ x: 0 }}
             exit={{ x: offscreen }}
-            transition={{ type: 'tween', ease: [0.16, 1, 0.3, 1], duration: reduce ? 0 : 0.3 }}
+            transition={{ type: 'tween', ease: EASE_OUT, duration: reduce ? 0 : 0.3 }}
           >
             <div className="flex items-center justify-between border-b border-line px-6 py-4">
-              <h2 className="font-display text-2xl text-forest">{t('catalog', 'filters')}</h2>
+              <h2 className="font-display text-2xl text-primary">{t('catalog', 'filters')}</h2>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={onClose}
                 aria-label={t('catalog', 'closeFilters')}
-                className="-me-2.5 p-2.5 text-forest"
+                className="-me-2.5 p-2.5 text-primary"
               >
                 <X className="size-6" aria-hidden="true" />
               </button>

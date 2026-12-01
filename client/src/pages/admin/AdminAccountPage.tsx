@@ -38,11 +38,13 @@ export function AdminAccountPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-display-3 text-forest">{t('adminUsers', 'accountTitle')}</h1>
+      <h1 className="font-display text-display-3 text-primary">
+        {t('adminUsers', 'accountTitle')}
+      </h1>
 
       <section className="grid gap-4 border border-line bg-white p-6">
         <div>
-          <h2 className="font-display text-2xl text-forest">{t('adminUsers', 'profile')}</h2>
+          <h2 className="font-display text-2xl text-primary">{t('adminUsers', 'profile')}</h2>
           <p className="mt-1 max-w-2xl text-sm text-muted">
             {t(
               'adminUsers',
@@ -90,7 +92,7 @@ export function AdminAccountPage() {
         {isOwner && (
           <section className="grid gap-4 border border-line bg-white p-6">
             <div>
-              <h2 className="font-display text-2xl text-forest">
+              <h2 className="font-display text-2xl text-primary">
                 {t('adminUsers', 'usernameTitle')}
               </h2>
               <p className="mt-1 max-w-2xl text-sm text-muted">
@@ -105,7 +107,7 @@ export function AdminAccountPage() {
           className={`grid gap-4 border border-line bg-white p-6 ${isOwner ? '' : 'lg:col-span-2'}`}
         >
           <div>
-            <h2 className="font-display text-2xl text-forest">
+            <h2 className="font-display text-2xl text-primary">
               {t('adminUsers', 'passwordTitle')}
             </h2>
             <p className="mt-1 max-w-2xl text-sm text-muted">

@@ -35,7 +35,7 @@ export function AdminBrandsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">
+        <h1 className="font-display text-display-3 text-primary">
           {t('adminCatalog', 'brandsTitle')}
         </h1>
         <ButtonLink to={adminPaths.newBrand(locale)}>{t('adminCatalog', 'newBrand')}</ButtonLink>
@@ -64,7 +64,7 @@ export function AdminBrandsPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {brands.map((b) => (
-                <tr key={b.id} className="hover:bg-ivory">
+                <tr key={b.id} className="hover:bg-surface">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <span className="flex aspect-3/2 w-16 shrink-0 items-center justify-center overflow-hidden border border-line bg-white">

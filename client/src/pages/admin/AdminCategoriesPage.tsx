@@ -35,7 +35,7 @@ export function AdminCategoriesPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">
+        <h1 className="font-display text-display-3 text-primary">
           {t('adminCatalog', 'categoriesTitle')}
         </h1>
         <ButtonLink to={adminPaths.newCategory(locale)}>
@@ -67,10 +67,10 @@ export function AdminCategoriesPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {categories.map((c) => (
-                <tr key={c.id} className="hover:bg-ivory">
+                <tr key={c.id} className="hover:bg-surface">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <span className="flex aspect-3/2 w-16 shrink-0 items-center justify-center overflow-hidden border border-line bg-ivory">
+                      <span className="flex aspect-3/2 w-16 shrink-0 items-center justify-center overflow-hidden border border-line bg-surface">
                         {c.imageUrl ? (
                           <img
                             src={cdnImage(c.imageUrl, 160)}

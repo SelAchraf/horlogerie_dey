@@ -21,12 +21,12 @@ export function AdminFormHeader({
     <>
       <Link
         to={backTo}
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-forest"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary"
       >
         <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
         {backLabel}
       </Link>
-      <h1 className="font-display text-display-3 text-forest">{title}</h1>
+      <h1 className="font-display text-display-3 text-primary">{title}</h1>
     </>
   );
 }

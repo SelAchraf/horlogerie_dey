@@ -3,14 +3,14 @@ import { useT } from '@/lib/i18n';
 import type { StaffRole } from '@/types/admin';
 
 const TONE: Record<StaffRole, string> = {
-  SUPER_ADMIN: 'border-champagne bg-forest-deep text-champagne-soft',
-  ADMIN: 'border-forest bg-forest text-ivory',
-  SELLER: 'border-line bg-white text-charcoal',
+  SUPER_ADMIN: 'border-accent bg-primary-deep text-accent-soft',
+  ADMIN: 'border-primary bg-primary text-surface',
+  SELLER: 'border-line bg-white text-ink',
 };
 
 /**
- * Role pill (D-040, D-042): the super admin on deep forest with a champagne rim and a crown, an
- * administrator in forest, a seller on a plain hairline. The text carries the meaning.
+ * Role pill (D-040, D-042): the super admin on deep primary with a accent rim and a crown, an
+ * administrator in primary, a seller on a plain hairline. The text carries the meaning.
  */
 export function RoleBadge({ role }: { role: StaffRole }) {
   const t = useT();

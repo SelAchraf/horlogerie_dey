@@ -53,7 +53,7 @@ export function buildPdf(
     2,
     `<< /Type /Pages /Kids [${pages.map((_, i) => `${pageId(i)} 0 R`).join(' ')}] /Count ${pages.length} >>`,
   );
-  object(3, `<< /Title ${pdfText(title)} /Producer (OROLOGIO) >>`);
+  object(3, `<< /Title ${pdfText(title)} /Producer (Horlogerie Dey) >>`);
 
   pages.forEach((page, i) => {
     const id = pageId(i);

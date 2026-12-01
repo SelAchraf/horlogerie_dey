@@ -1,8 +1,8 @@
-# OROLOGIO — Repository Instructions
+# Horlogerie Dey — Repository Instructions
 
 ## Project identity
 
-OROLOGIO is a premium watch-store e-commerce platform operating exclusively in Algeria. The store uses DZD, supports Arabic (RTL) and French (LTR), sells through two channels (D-034): website orders with Cash on Delivery (COD) and in-person boutique sales recorded by staff. WhatsApp is a contact channel only. There is no online payment gateway.
+Horlogerie Dey is a premium watch-store e-commerce platform operating exclusively in Algeria. The store uses DZD, supports Arabic (RTL) and French (LTR), sells through two channels (D-034): website orders with Cash on Delivery (COD) and in-person boutique sales recorded by staff. WhatsApp is a contact channel only. There is no online payment gateway.
 
 ## Instruction precedence
 

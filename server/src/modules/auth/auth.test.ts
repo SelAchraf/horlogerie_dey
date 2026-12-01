@@ -56,7 +56,7 @@ describe('admin auth', () => {
       phoneMissing: false,
     });
     expect(res.body.user.passwordHash).toBeUndefined();
-    expect(cookie).toMatch(/orologio_admin_session=/);
+    expect(cookie).toMatch(/horlogerie_dey_admin_session=/);
     expect(cookie).toMatch(/HttpOnly/);
     expect(cookie).toMatch(/SameSite=Strict/);
     expect(cookie).toMatch(/Path=\/api\/v1\/admin/);
@@ -109,9 +109,9 @@ describe('admin auth', () => {
     const without = await request(app).get(ME);
     expect(without.status).toBe(401);
 
-    const bogus = await request(app).get(ME).set('Cookie', 'orologio_admin_session=bogus');
+    const bogus = await request(app).get(ME).set('Cookie', 'horlogerie_dey_admin_session=bogus');
     expect(bogus.status).toBe(401);
-    expect(bogus.headers['set-cookie']?.[0]).toMatch(/orologio_admin_session=;/);
+    expect(bogus.headers['set-cookie']?.[0]).toMatch(/horlogerie_dey_admin_session=;/);
   });
 
   it('blocks state-changing requests without a trusted Origin (CSRF)', async () => {

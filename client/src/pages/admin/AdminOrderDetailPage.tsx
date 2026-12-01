@@ -10,7 +10,7 @@ import { changeOrderStatus, updateOrderNote } from '@/services/admin';
 import { ApiError } from '@/services/api';
 import type { AdminOrder, OrderStatus } from '@/types/admin';
 import { Button } from '@/components/ui/Button';
-import { Input, Label, RequiredLegend, Select } from '@/components/ui/Field';
+import { Input, Label, Select } from '@/components/ui/Field';
 import { StatusBadge } from '@/components/admin/StatusBadge';
 import { Notice } from '@/components/admin/Notice';
 import { OrderTimeline } from '@/components/admin/OrderTimeline';
@@ -92,7 +92,7 @@ export function AdminOrderDetailPage() {
     <div className="space-y-8">
       <Link
         to={adminPaths.orders(locale)}
-        className="inline-flex items-center gap-2 text-sm text-muted hover:text-forest"
+        className="inline-flex items-center gap-2 text-sm text-muted hover:text-primary"
       >
         <ArrowLeft className="size-4 rtl:-scale-x-100" aria-hidden="true" />
         {t('admin', 'navOrders')}
@@ -100,7 +100,7 @@ export function AdminOrderDetailPage() {
 
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-display-3 text-forest" dir="ltr">
+          <h1 className="font-display text-display-3 text-primary" dir="ltr">
             {order.orderNumber}
           </h1>
           <p className="mt-1 text-sm text-muted">
@@ -116,7 +116,7 @@ export function AdminOrderDetailPage() {
         <div className="space-y-8 lg:col-span-2">
           <section className="grid gap-6 border border-line bg-white p-5 sm:grid-cols-2">
             <div>
-              <h2 className="text-sm font-semibold text-forest">{t('adminOrder', 'customer')}</h2>
+              <h2 className="text-sm font-semibold text-primary">{t('adminOrder', 'customer')}</h2>
               <p className="mt-2 font-medium">
                 {order.customerName ?? (
                   <span className="font-normal text-muted">{t('adminOrder', 'anonymous')}</span>
@@ -138,13 +138,15 @@ export function AdminOrderDetailPage() {
             </div>
             {inStore ? (
               <div>
-                <h2 className="text-sm font-semibold text-forest">{t('adminOrder', 'payment')}</h2>
+                <h2 className="text-sm font-semibold text-primary">{t('adminOrder', 'payment')}</h2>
                 <p className="mt-2">{t('paymentMethod', order.paymentMethod)}</p>
                 <p className="text-sm text-muted">{t('adminOrder', 'inStore')}</p>
               </div>
             ) : (
               <div>
-                <h2 className="text-sm font-semibold text-forest">{t('adminOrder', 'delivery')}</h2>
+                <h2 className="text-sm font-semibold text-primary">
+                  {t('adminOrder', 'delivery')}
+                </h2>
                 <p className="mt-2">
                   {String(order.wilayaCode).padStart(2, '0')} — {order.wilayaName}, {order.commune}
                 </p>
@@ -161,7 +163,7 @@ export function AdminOrderDetailPage() {
 
           <section className="overflow-x-auto border border-line bg-white">
             <table className="w-full text-sm">
-              <caption className="px-4 pt-4 pb-2 text-start text-sm font-semibold text-forest">
+              <caption className="px-4 pt-4 pb-2 text-start text-sm font-semibold text-primary">
                 {t('adminOrder', 'items')}
               </caption>
               <thead>
@@ -237,7 +239,7 @@ export function AdminOrderDetailPage() {
           </section>
 
           <section className="border border-line bg-white p-5">
-            <h2 className="text-sm font-semibold text-forest">{t('adminOrder', 'history')}</h2>
+            <h2 className="text-sm font-semibold text-primary">{t('adminOrder', 'history')}</h2>
             <OrderTimeline
               history={order.statusHistory}
               movements={order.stockMovements}
@@ -250,12 +252,13 @@ export function AdminOrderDetailPage() {
 
         <aside className="space-y-8">
           <form onSubmit={submitStatus} className="border border-line bg-white p-5">
-            <h2 className="text-sm font-semibold text-forest">{t('adminOrder', 'changeStatus')}</h2>
+            <h2 className="text-sm font-semibold text-primary">
+              {t('adminOrder', 'changeStatus')}
+            </h2>
             {order.allowedTransitions.length === 0 ? (
               <p className="mt-3 text-sm text-muted">{t('adminOrder', 'noTransitions')}</p>
             ) : (
               <div className="mt-3 space-y-3">
-                <RequiredLegend />
                 <div>
                   <Label htmlFor="status" required>
                     {t('adminOrder', 'newStatus')}
@@ -317,7 +320,7 @@ export function AdminOrderDetailPage() {
               rows={4}
               maxLength={1000}
               defaultValue={order.internalNote ?? ''}
-              className="w-full border border-line bg-white px-3 py-2.5 text-base focus-visible:border-forest sm:text-sm"
+              className="w-full border border-line bg-white px-3 py-2.5 text-base focus-visible:border-primary sm:text-sm"
             />
             <p className="mt-1 text-xs text-muted">{t('adminOrder', 'internalNoteHint')}</p>
             {noteMsg && (

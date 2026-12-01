@@ -38,7 +38,7 @@ export interface AdminLayoutData {
 }
 
 /** Per-browser choice of the desktop sidebar width ('collapsed' or 'expanded'). */
-const SIDEBAR_KEY = 'orologio.admin.sidebar';
+const SIDEBAR_KEY = 'horlogerie-dey.admin.sidebar';
 
 function readCollapsed() {
   try {
@@ -57,11 +57,11 @@ function saveCollapsed(collapsed: boolean) {
 }
 
 /**
- * Square header button (sidebar toggle, phone menu): a hairline frame that turns forest on hover
+ * Square header button (sidebar toggle, phone menu): a hairline frame that turns primary on hover
  * and presses in on click, like the image-field buttons.
  */
 const headerButton =
-  'relative shrink-0 items-center justify-center border border-line bg-white text-forest transition-[border-color,background-color,scale] duration-150 ease-out hover:border-forest hover:bg-ivory active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100';
+  'relative shrink-0 items-center justify-center border border-line bg-white text-primary transition-[border-color,background-color,scale] duration-150 ease-out hover:border-primary hover:bg-surface active:scale-95 motion-reduce:transition-none motion-reduce:active:scale-100';
 
 /** Inset ring: the nav scrolls, so a ring drawn outside a link would be clipped at its edges. */
 const insetRing = 'focus-visible:outline-offset-[-3px]';
@@ -224,8 +224,8 @@ export function AdminLayout() {
             className={({ isActive }) =>
               `flex min-h-10 items-center gap-3 border-s-2 px-3 text-sm whitespace-nowrap transition-colors duration-200 ${insetRing} ${rail ? 'lg:justify-center lg:px-0' : ''} ${
                 isActive
-                  ? 'border-champagne bg-forest text-ivory focus-visible:outline-champagne'
-                  : 'border-transparent text-charcoal hover:border-line hover:bg-ivory'
+                  ? 'border-accent bg-primary text-surface focus-visible:outline-accent'
+                  : 'border-transparent text-ink hover:border-line hover:bg-surface'
               }`
             }
           >
@@ -234,7 +234,7 @@ export function AdminLayout() {
               {badge ? (
                 <span
                   aria-hidden="true"
-                  className={`absolute -end-1 -top-1 hidden size-2 rounded-full bg-champagne ring-2 ring-white ${rail ? 'lg:block' : ''}`}
+                  className={`absolute -end-1 -top-1 hidden size-2 rounded-full bg-accent ring-2 ring-white ${rail ? 'lg:block' : ''}`}
                 />
               ) : null}
             </span>
@@ -242,7 +242,7 @@ export function AdminLayout() {
             {badge ? (
               <span
                 title={badgeLabel}
-                className={`ms-auto inline-flex min-w-6 items-center justify-center rounded-full bg-champagne px-1.5 text-xs leading-5 font-semibold text-forest tabular-nums ${rail ? 'lg:hidden' : ''}`}
+                className={`ms-auto inline-flex min-w-6 items-center justify-center rounded-full bg-accent px-1.5 text-xs leading-5 font-semibold text-primary tabular-nums ${rail ? 'lg:hidden' : ''}`}
               >
                 <span aria-hidden="true">{badge > 99 ? '99+' : badge}</span>
                 <span className="sr-only">{badgeLabel}</span>
@@ -254,7 +254,7 @@ export function AdminLayout() {
       <Link
         to={paths.home(locale)}
         {...railName(t('admin', 'navStorefront'))}
-        className={`mt-4 flex min-h-10 items-center gap-3 border-s-2 border-transparent px-3 text-sm whitespace-nowrap text-muted transition-colors hover:text-forest ${insetRing} ${rail ? 'lg:justify-center lg:px-0' : 'self-start'}`}
+        className={`mt-4 flex min-h-10 items-center gap-3 border-s-2 border-transparent px-3 text-sm whitespace-nowrap text-muted transition-colors hover:text-primary ${insetRing} ${rail ? 'lg:justify-center lg:px-0' : 'self-start'}`}
       >
         <Store className="size-4.5 shrink-0" aria-hidden="true" />
         <span className={labelClass}>{t('admin', 'navStorefront')}</span>
@@ -267,7 +267,7 @@ export function AdminLayout() {
     'transition-[opacity,rotate,translate] duration-200 ease-out motion-reduce:transition-none';
 
   return (
-    <div className="admin-shell flex min-h-dvh flex-col bg-ivory lg:flex-row">
+    <div className="admin-shell flex min-h-dvh flex-col bg-surface lg:flex-row">
       <aside
         id="admin-sidebar"
         className={`border-b border-line bg-white transition-[width] duration-200 ease-out motion-reduce:transition-none lg:sticky lg:top-0 lg:flex lg:h-dvh lg:shrink-0 lg:flex-col lg:overflow-hidden lg:border-e lg:border-b-0 ${
@@ -282,7 +282,8 @@ export function AdminLayout() {
           }`}
         >
           <div className={`min-w-0 ${rail ? 'lg:hidden' : ''}`}>
-            <Logo className="h-8" />
+            {/* Crown above the wordmark: side by side they are wider than the sidebar beside its button. */}
+            <Logo stacked />
             <p className="mt-1.5 text-sm whitespace-nowrap text-muted">{t('admin', 'title')}</p>
           </div>
           {/* Short mark in the collapsed rail. */}
@@ -309,7 +310,7 @@ export function AdminLayout() {
             {!open && pendingOrders ? (
               <span
                 aria-hidden="true"
-                className="absolute end-1.5 top-1.5 size-2 rounded-full bg-champagne ring-2 ring-white"
+                className="absolute end-1.5 top-1.5 size-2 rounded-full bg-accent ring-2 ring-white"
               />
             ) : null}
           </button>
@@ -360,28 +361,26 @@ export function AdminLayout() {
               className={({ isActive }) =>
                 `group flex min-h-14 items-center gap-3 border px-3 py-2 transition-colors duration-200 ${insetRing} ${
                   isActive
-                    ? 'border-line bg-ivory'
-                    : 'border-transparent hover:border-line hover:bg-ivory'
+                    ? 'border-line bg-surface'
+                    : 'border-transparent hover:border-line hover:bg-surface'
                 } ${rail ? 'lg:size-12 lg:min-h-0 lg:justify-center lg:p-0' : ''}`
               }
             >
               <span
                 aria-hidden="true"
-                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-forest text-xs font-semibold tracking-wide text-ivory ring-2 ring-champagne/40 ring-offset-2 ring-offset-white"
+                className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold tracking-wide text-surface ring-2 ring-accent/40 ring-offset-2 ring-offset-white"
               >
                 {initials(user.fullName, user.username)}
               </span>
               <span className={`min-w-0 flex-1 ${rail ? 'lg:hidden' : ''}`}>
-                <span className="block truncate text-sm font-medium text-charcoal">
-                  {user.fullName}
-                </span>
+                <span className="block truncate text-sm font-medium text-ink">{user.fullName}</span>
                 <span className="block truncate text-xs text-muted">
                   {t('adminUsers', `role_${user.role}`)}
                 </span>
               </span>
               <ChevronRight
                 aria-hidden="true"
-                className={`size-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-forest motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 ${rail ? 'lg:hidden' : ''}`}
+                className={`size-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5 ${rail ? 'lg:hidden' : ''}`}
               />
             </NavLink>
             {/* Two equal actions on one line: language and sign-out. */}
@@ -397,7 +396,7 @@ export function AdminLayout() {
                     aria-hidden="true"
                   />
                 }
-                className={`${footerAction} ps-3 pe-2 hover:bg-ivory ${rail ? 'lg:size-10 lg:px-0' : ''}`}
+                className={`${footerAction} ps-3 pe-2 hover:bg-surface ${rail ? 'lg:size-10 lg:px-0' : ''}`}
               />
               <button
                 type="button"

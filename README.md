@@ -1,4 +1,4 @@
-# OROLOGIO
+# Horlogerie Dey
 
 Premium watch-store e-commerce website for Algeria. DZD pricing, Arabic (RTL) and French (LTR), Cash on Delivery checkout and WhatsApp ordering.
 

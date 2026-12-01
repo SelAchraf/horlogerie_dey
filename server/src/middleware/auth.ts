@@ -4,7 +4,7 @@ import { AppError } from '../lib/errors.js';
 import { getSessionUser, type SessionUser } from '../modules/auth/auth.service.js';
 import type { UserRole } from '../generated/prisma/enums.js';
 
-export const SESSION_COOKIE = 'orologio_admin_session';
+export const SESSION_COOKIE = 'horlogerie_dey_admin_session';
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export function sessionCookieOptions(expires?: Date) {

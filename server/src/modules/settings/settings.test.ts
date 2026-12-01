@@ -53,13 +53,13 @@ describe('admin settings', () => {
     const ok = await admin.put('/api/v1/admin/settings').send({
       whatsappNumber: '+213550000000',
       contactEmail: '',
-      instagramUrl: 'https://instagram.com/orologio',
+      instagramUrl: 'https://instagram.com/horlogerie_dey',
     });
     expect(ok.status).toBe(200);
     expect(ok.body.settings).toMatchObject({
       whatsappNumber: '+213550000000',
       contactEmail: null,
-      instagramUrl: 'https://instagram.com/orologio',
+      instagramUrl: 'https://instagram.com/horlogerie_dey',
     });
     const pub = await request(app).get('/api/v1/settings');
     expect(pub.body.settings.whatsappNumber).toBe('+213550000000');
@@ -92,7 +92,7 @@ describe('admin settings', () => {
 
 describe('settings seed', () => {
   const seed = settingsSeedSchema.parse({
-    storeNameFr: 'OROLOGIO',
+    storeNameFr: 'Horlogerie Dey',
     whatsappNumber: '+213541998631',
     contactEmail: 'contact@example.com',
     instagramUrl: 'https://www.instagram.com/example',
@@ -111,20 +111,20 @@ describe('settings seed', () => {
 
   it('plans: fills empty fields and default names, keeps owner values, --force overwrites', () => {
     const current = {
-      storeNameFr: 'OROLOGIO',
-      storeNameAr: 'OROLOGIO',
+      storeNameFr: 'Horlogerie Dey',
+      storeNameAr: 'ساعات الداي',
       whatsappNumber: '+213550000000',
       contactEmail: '',
       instagramUrl: null,
     };
     const named = settingsSeedSchema.parse({
-      storeNameFr: 'Orologio DZ',
-      storeNameAr: 'أورولوجيو',
+      storeNameFr: 'Horlogerie Dey Alger',
+      storeNameAr: 'ساعات الداي الجزائر',
     });
     expect(planSettingsSeed(current, { ...seed, ...named }, false)).toEqual({
       changes: {
-        storeNameFr: 'Orologio DZ',
-        storeNameAr: 'أورولوجيو',
+        storeNameFr: 'Horlogerie Dey Alger',
+        storeNameAr: 'ساعات الداي الجزائر',
         contactEmail: 'contact@example.com',
         instagramUrl: 'https://www.instagram.com/example',
       },

@@ -1,5 +1,5 @@
 ---
-description: Plan and implement one documented OROLOGIO feature
+description: Plan and implement one documented Horlogerie Dey feature
 ---
 
 Read `AGENTS.md` and the relevant files in `docs/` before coding.

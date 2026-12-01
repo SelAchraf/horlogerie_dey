@@ -40,7 +40,7 @@ function forChannel(breakdown: RevenueBreakdown, channel: Channel): RevenueFigur
   return channel === 'ALL' ? breakdown : breakdown.byChannel[channel];
 }
 
-const sectionTitle = 'text-sm font-semibold text-forest';
+const sectionTitle = 'text-sm font-semibold text-primary';
 const actionLink =
   'inline-flex min-h-11 items-center gap-2 border px-4 text-sm font-medium transition-colors duration-200';
 
@@ -85,16 +85,16 @@ function QueueCard({
   return (
     <Link
       to={to}
-      className={`group flex flex-col border bg-white p-4 transition-colors duration-200 hover:border-forest ${
-        busy ? 'border-t-2 border-line border-t-forest' : 'border-line'
+      className={`group flex flex-col border bg-white p-4 transition-colors duration-200 hover:border-primary ${
+        busy ? 'border-t-2 border-line border-t-primary' : 'border-line'
       }`}
     >
-      <span className="flex items-center gap-2 text-sm font-medium text-charcoal">
-        <Icon className="size-4 shrink-0 text-forest" aria-hidden="true" />
+      <span className="flex items-center gap-2 text-sm font-medium text-ink">
+        <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
         {label}
       </span>
       <span
-        className={`mt-3 font-display text-3xl tabular-nums ${busy ? 'text-forest' : 'text-muted'}`}
+        className={`mt-3 font-display text-3xl tabular-nums ${busy ? 'text-primary' : 'text-muted'}`}
       >
         {formatNumber(count, locale)}
       </span>
@@ -181,7 +181,7 @@ export function AdminDashboardPage() {
       <header className="space-y-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="font-display text-display-3 text-forest">
+            <h1 className="font-display text-display-3 text-primary">
               {t('adminDashboard', 'title')}
             </h1>
             <p className="mt-1 text-sm text-muted" aria-live="polite">
@@ -192,7 +192,7 @@ export function AdminDashboardPage() {
             type="button"
             onClick={() => void revalidator.revalidate()}
             disabled={refreshing}
-            className={`${actionLink} border-line bg-white text-forest hover:border-forest disabled:opacity-60`}
+            className={`${actionLink} border-line bg-white text-primary hover:border-primary disabled:opacity-60`}
           >
             <RefreshCw
               className={`size-4 ${refreshing ? 'animate-spin motion-reduce:animate-none' : ''}`}
@@ -206,28 +206,28 @@ export function AdminDashboardPage() {
         <nav aria-label={t('adminDashboard', 'quickActions')} className="flex flex-wrap gap-2">
           <Link
             to={adminPaths.boutique(locale)}
-            className={`${actionLink} border-forest bg-forest text-ivory hover:bg-forest-deep`}
+            className={`${actionLink} border-primary bg-primary text-surface hover:bg-primary-deep`}
           >
             <ScanBarcode className="size-4" aria-hidden="true" />
             {t('adminDashboard', 'actionSale')}
           </Link>
           <Link
             to={`${orders}?status=PENDING`}
-            className={`${actionLink} border-line bg-white text-forest hover:border-forest`}
+            className={`${actionLink} border-line bg-white text-primary hover:border-primary`}
           >
             <ClipboardCheck className="size-4" aria-hidden="true" />
             {t('adminDashboard', 'actionPending')}
           </Link>
           <Link
             to={adminPaths.newProduct(locale)}
-            className={`${actionLink} border-line bg-white text-forest hover:border-forest`}
+            className={`${actionLink} border-line bg-white text-primary hover:border-primary`}
           >
             <Plus className="size-4" aria-hidden="true" />
             {t('adminDashboard', 'actionProduct')}
           </Link>
           <Link
             to={`${adminPaths.inventory(locale)}?adjust=1`}
-            className={`${actionLink} border-line bg-white text-forest hover:border-forest`}
+            className={`${actionLink} border-line bg-white text-primary hover:border-primary`}
           >
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             {t('adminDashboard', 'actionStock')}
@@ -285,7 +285,7 @@ export function AdminDashboardPage() {
             delivered: formatNumber(data.ordersByStatus.DELIVERED, locale),
             cancelled: formatNumber(data.ordersByStatus.CANCELLED, locale),
           })}{' '}
-          <Link to={orders} className="underline underline-offset-4 hover:text-forest">
+          <Link to={orders} className="underline underline-offset-4 hover:text-primary">
             {t('adminDashboard', 'viewAll')}
           </Link>
         </p>
@@ -308,7 +308,7 @@ export function AdminDashboardPage() {
                 aria-pressed={channel === c}
                 onClick={() => selectChannel(c)}
                 className={`min-h-11 px-4 text-sm transition-colors ${
-                  channel === c ? 'bg-forest text-ivory' : 'text-charcoal hover:bg-ivory'
+                  channel === c ? 'bg-primary text-surface' : 'text-ink hover:bg-surface'
                 }`}
               >
                 {c === 'ALL' ? t('adminDashboard', 'channelAll') : t('source', c)}
@@ -368,7 +368,7 @@ export function AdminDashboardPage() {
             {(['CASH', 'CARD'] as const).map((method) => (
               <div key={method}>
                 <dt className="text-muted">{t('paymentMethod', method)}</dt>
-                <dd className="mt-1 font-medium text-forest tabular-nums">
+                <dd className="mt-1 font-medium text-primary tabular-nums">
                   {formatPrice(till.byPayment[method].collected, locale)}
                 </dd>
                 <dd className="text-xs text-muted">
@@ -397,7 +397,7 @@ export function AdminDashboardPage() {
             ).map(([key, value]) => (
               <div key={key}>
                 <dt className="text-xs text-muted">{t('adminDashboard', `web_${key}`)}</dt>
-                <dd className="mt-1 font-medium text-forest tabular-nums">
+                <dd className="mt-1 font-medium text-primary tabular-nums">
                   {formatNumber(value, locale)}
                 </dd>
               </div>
@@ -413,7 +413,7 @@ export function AdminDashboardPage() {
           <p className="mt-4 border-t border-line pt-3 text-sm">
             <Link
               to={adminPaths.products(locale)}
-              className="underline-offset-4 hover:text-forest hover:underline"
+              className="underline-offset-4 hover:text-primary hover:underline"
             >
               {t('adminDashboard', 'catalogLine', {
                 published: data.products.published,
@@ -439,10 +439,10 @@ export function AdminDashboardPage() {
                 <li key={p.id}>
                   <Link
                     to={adminPaths.product(locale, p.id)}
-                    className="flex items-center gap-3 px-4 py-3 hover:bg-ivory"
+                    className="flex items-center gap-3 px-4 py-3 hover:bg-surface"
                   >
                     <span className="w-4 shrink-0 text-xs text-muted tabular-nums">{i + 1}</span>
-                    <span className="size-10 shrink-0 overflow-hidden bg-ivory">
+                    <span className="size-10 shrink-0 overflow-hidden bg-surface">
                       {p.imageUrl && (
                         <img
                           src={cdnImage(p.imageUrl, 160)}
@@ -454,7 +454,7 @@ export function AdminDashboardPage() {
                     </span>
                     <span className="min-w-0 flex-1 truncate">{pick(p, 'name', locale)}</span>
                     <span className="shrink-0 text-end">
-                      <span className="block font-medium text-forest tabular-nums">
+                      <span className="block font-medium text-primary tabular-nums">
                         {t('adminDashboard', 'unitsSold', { count: p.quantity })}
                       </span>
                       <span className="block text-xs text-muted tabular-nums">
@@ -492,7 +492,7 @@ export function AdminDashboardPage() {
                         <span className="truncate">{w.wilayaName}</span>
                       </span>
                       <span className="shrink-0 tabular-nums">
-                        <span className="font-medium text-forest">
+                        <span className="font-medium text-primary">
                           {t('adminDashboard', 'ordersCount', { count: w.orders })}
                         </span>
                         <span className="ms-2 text-xs text-muted">
@@ -500,8 +500,8 @@ export function AdminDashboardPage() {
                         </span>
                       </span>
                     </div>
-                    <span className="mt-2 block h-1 bg-ivory" aria-hidden="true">
-                      <span className="block h-full bg-forest" style={{ width: `${share}%` }} />
+                    <span className="mt-2 block h-1 bg-surface" aria-hidden="true">
+                      <span className="block h-full bg-primary" style={{ width: `${share}%` }} />
                     </span>
                   </li>
                 );
@@ -529,7 +529,7 @@ export function AdminDashboardPage() {
                 <li key={o.id}>
                   <Link
                     to={adminPaths.order(locale, o.id)}
-                    className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-ivory"
+                    className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-surface"
                   >
                     <span className="font-medium" dir="ltr">
                       {o.orderNumber}
@@ -562,7 +562,7 @@ export function AdminDashboardPage() {
                 <li key={v.id}>
                   <Link
                     to={`${adminPaths.inventory(locale)}?productId=${encodeURIComponent(v.product.id)}&adjust=1`}
-                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-ivory"
+                    className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-surface"
                     title={t('adminDashboard', 'restock')}
                   >
                     <span className="min-w-0">

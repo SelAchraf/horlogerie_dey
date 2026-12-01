@@ -92,10 +92,10 @@ describe('Header menu', () => {
       renderHeader(url);
       const boutique = screen.getByRole('link', { name: 'Boutique' });
       expect(['page', 'true']).toContain(boutique.getAttribute('aria-current'));
-      expect(boutique.className.split(' ')).toContain('text-forest');
+      expect(boutique.className.split(' ')).toContain('text-primary');
       expect(screen.getByRole('link', { name: 'Accueil' }).getAttribute('aria-current')).toBeNull();
       expect(trigger().getAttribute('aria-current')).toBeNull();
-      expect(trigger().className.split(' ')).not.toContain('text-forest');
+      expect(trigger().className.split(' ')).not.toContain('text-primary');
     },
   );
 

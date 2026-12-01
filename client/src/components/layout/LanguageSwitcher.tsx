@@ -13,8 +13,11 @@ export function LanguageSwitcher({
   compact = false,
   plain = false,
   icon,
+  tone = 'light',
 }: {
   className?: string;
+  /** The ground it sits on: navy text on light grounds, pale gold on navy (footer). */
+  tone?: 'light' | 'dark';
   compact?: boolean;
   plain?: boolean;
   icon?: ReactNode;
@@ -31,7 +34,7 @@ export function LanguageSwitcher({
       hrefLang={target}
       aria-label={label}
       title={compact ? label : undefined}
-      className={`${plain ? '' : 'link-draw'} text-sm font-medium text-forest ${className}`}
+      className={`${plain ? '' : 'link-draw'} text-sm font-medium ${tone === 'dark' ? 'text-accent-soft' : 'text-primary'} ${className}`}
     >
       {icon}
       {compact ? (

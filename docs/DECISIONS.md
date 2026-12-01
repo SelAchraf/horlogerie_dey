@@ -1,11 +1,11 @@
-# OROLOGIO — Architecture and Product Decisions
+# Horlogerie Dey — Architecture and Product Decisions
 
 Record accepted decisions here. Add new decisions with date, context, decision, and consequences. Do not silently reverse an accepted decision.
 
 ## D-001 — Store market
 
 - Status: Accepted
-- Decision: OROLOGIO sells exclusively in Algeria.
+- Decision: Horlogerie Dey sells exclusively in Algeria.
 - Consequences: Algerian delivery information and phone validation are relevant; international shipping and multi-currency checkout are out of scope.
 
 ## D-002 — Currency
@@ -65,7 +65,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 ## D-011 — Visual direction
 
 - Status: Accepted
-- Decision: Use Luxury Typography as the primary style, adapted to OROLOGIO's forest-green and champagne identity.
+- Decision: Use Luxury Typography as the primary style, adapted to the template's forest-green and champagne identity. Superseded for Horlogerie Dey by D-053 (classic heritage, navy and gold).
 - Consequences: Follow `docs/DESIGN.md`; do not copy another brand's identity.
 
 ## D-012 — Product image storage
@@ -80,7 +80,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 - Date: 2026-11-15
 - Status: Accepted
 - Decision: Admin access uses server-side sessions stored in PostgreSQL (`sessions` table) referenced by an opaque random token in an HTTP-only cookie. Only the SHA-256 hash of the token is stored. Passwords are hashed with Argon2id (19 MiB, t=2, p=1).
-- Cookie: `orologio_admin_session`, `HttpOnly`, `SameSite=Strict`, `Secure` in production, `Path=/api/v1/admin`, absolute lifetime `SESSION_TTL_HOURS` (default 12). Logout deletes the session server-side.
+- Cookie: `horlogerie_dey_admin_session`, `HttpOnly`, `SameSite=Strict`, `Secure` in production, `Path=/api/v1/admin`, absolute lifetime `SESSION_TTL_HOURS` (default 12). Logout deletes the session server-side.
 - CSRF: `SameSite=Strict` plus an `Origin` check on every cookie-authenticated state-changing request; the Origin must equal `CLIENT_ORIGIN`.
 - Rate limiting: login is limited to 10 attempts per IP per 15 minutes.
 - No public admin registration; the first admin is created with `pnpm db:seed` from `ADMIN_EMAIL` / `ADMIN_PASSWORD` (minimum 12 characters).
@@ -251,7 +251,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 
 - Date: 2026-11-18
 - Status: Accepted (owner request, 2026-11-18). Replaces the story section's two-column layout (3:2 photograph beside the text); extends D-030.
-- Decision: "La boutique OROLOGIO" uses the same full-bleed treatment as the hero, through one shared component (`components/home/PhotoBanner.tsx`, which the hero now also uses): `story-atelier` fills the section (`object-position: 35% 60%`), same height rule as the hero, same forest overlay, the `h2` title piece by piece (letters in French, words in Arabic), the champagne underline and the text centred, no button. The section stays the last one before the footer (`data-flush-end`).
+- Decision: "La boutique Horlogerie Dey" uses the same full-bleed treatment as the hero, through one shared component (`components/home/PhotoBanner.tsx`, which the hero now also uses): `story-atelier` fills the section (`object-position: 35% 60%`), same height rule as the hero, same forest overlay, the `h2` title piece by piece (letters in French, words in Arabic), the champagne underline and the text centred, no button. The section stays the last one before the footer (`data-flush-end`).
 - Entrance: the photograph is shown as is from the start, with no fade or zoom (owner request, 2026-11-18). When the section is 35% in view (once), only the overlay deepens (0 → 1 over 2.5 s) and the copy enters with the D-030 timings: the title piece by piece, the underline, then the text, starting at once rather than after a photograph animation; the image is lazy-loaded. No scroll-exit lift on this section. Reduced motion shows everything at once. (`PhotoBanner` option `animateImage={false}`; the hero keeps its zoom.)
 - Image: variants 640/1200/1800/2496 (`sizes="100vw"`), the supplied 3:2 frame.
 - Overlay: to keep the story paragraph at AA where the linen cloth sits behind it at 768 px, the darker ellipse behind the copy was widened (75% × 60%) and deepened (0.78) for both sections. Measured against the brightest pixel behind each line at 375, 768 and 1440 px in FR and AR: story title ≥ 5.6:1, text ≥ 4.8:1; hero title ≥ 6.7:1, subtitle ≥ 5.9:1.
@@ -280,7 +280,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 
 - Date: 2026-11-19
 - Status: Accepted (owner decision). Supersedes D-008, D-020 and D-024; amends D-009 and the WhatsApp bullet of D-023.
-- Context: Customers who find OROLOGIO on social media (Instagram, TikTok, Facebook, WhatsApp…) are sent to the website to order, and the physical shop needs to record counter sales against the same stock. WhatsApp ordering and staff-typed delivery orders are dropped.
+- Context: Customers who find Horlogerie Dey on social media (Instagram, TikTok, Facebook, WhatsApp…) are sent to the website to order, and the physical shop needs to record counter sales against the same stock. WhatsApp ordering and staff-typed delivery orders are dropped.
 - Decision:
   - Exactly two channels, `OrderSource` = `WEBSITE` | `BOUTIQUE`. `WEBSITE` is the online checkout (cash on delivery, D-023 unchanged). `BOUTIQUE` is an in-person sale recorded by staff at `/:locale/admin/boutique`. The database held no `WHATSAPP` order when the value was replaced (migration `20261119150000_sales_channels_boutique`).
   - WhatsApp stays a contact channel only: footer link, home "Conseil sur WhatsApp" item with a link, the store number in settings and on the receipt. No product or cart order action, no "order" wording.
@@ -378,7 +378,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
   - **Migration of existing accounts** (`20261124140000_user_username_phone`): the columns are added nullable; each account, oldest first, gets a username from the part of its email before `@`, lower-cased, any other character replaced by `-`, padded to 3 and cut to 32, with a numeric suffix when taken (`admin`, `admin2`…); the phone gets the unique placeholder `pending-<id>`; then both become NOT NULL and unique, and `email` becomes nullable.
   - **Placeholder phones.** The API reports `phoneMissing: true` (`/auth/me`, login, the users list and detail) while the phone starts with `pending-`. After sign-in the panel opens the account setup screen (the one used for the forced password change, D-040), which asks for the phone first; the rest of the panel opens once it is saved. The users list shows "À compléter" for such accounts; an admin may also enter the number.
   - **Seed.** `pnpm db:seed` requires `ADMIN_USERNAME` and `ADMIN_PHONE`, keeps `ADMIN_EMAIL` optional, and is idempotent by username.
-- Consequences: existing admins sign in with the username derived from their email (for example `admin@orologio.local` → `admin`) and must enter their phone at their next sign-in; tell them their username before deploying. The phone requirement is enforced by the panel, not by the API (only the password change is enforced server-side, D-040). Actor names on orders, boutique sales, status history and stock movements still come from `fullName`; nothing reads a user's email.
+- Consequences: existing admins sign in with the username derived from their email (for example `admin@horlogerie-dey.local` → `admin`) and must enter their phone at their next sign-in; tell them their username before deploying. The phone requirement is enforced by the panel, not by the API (only the password change is enforced server-side, D-040). Actor names on orders, boutique sales, status history and stock movements still come from `fullName`; nothing reads a user's email.
 
 ## D-042 — Super admin: the boutique owner's account
 
@@ -473,7 +473,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 - Date: 2026-11-25
 - Status: Accepted (owner's choice of a single Linux VPS, 2026-11-25). Resolves "Hosting provider and production topology" (ARCHITECTURE §11).
 - Decision:
-  - **One Ubuntu 24.04 LTS server** with Nginx (TLS by Let's Encrypt, HTTP and `www` redirected to `https://<domain>`), the API as one Node process under systemd (`orologio` user, hardened unit), and PostgreSQL 16 on the same server. Firewall open on 22, 80 and 443 only. Any VPS provider.
+  - **One Ubuntu 24.04 LTS server** with Nginx (TLS by Let's Encrypt, HTTP and `www` redirected to `https://<domain>`), the API as one Node process under systemd (`horlogerie-dey` user, hardened unit), and PostgreSQL 16 on the same server. Firewall open on 22, 80 and 443 only. Any VPS provider.
   - **One origin.** Nginx serves the client build and forwards `/api/*`, `/robots.txt` and `/sitemap.xml` to the API, overwriting `X-Forwarded-For` (one trusted hop, `trust proxy` = 1). The API listens on `127.0.0.1` through a new optional `HOST` setting; when unset it keeps listening on every interface, as before. One API process, since rate limits are kept in memory.
   - **Security headers** from Nginx on every response: HSTS, `nosniff`, referrer policy, permissions policy, COOP, and a Content-Security-Policy limited to the site, Google Fonts, Cloudinary images and admin `blob:` previews, with no inline scripts and no eval. zod runs `jitless` in the client so the checkout does not probe for eval.
   - **Caching**: hashed `/assets/` for a year, site images for a week, `index.html` never.
@@ -489,7 +489,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 - Context: customers want a document of their order to keep or show: the reference, the lines and the cash-on-delivery total. The confirmation page only shows the order on screen, and there is no public order lookup endpoint (ARCHITECTURE §7).
 - Decision:
   - **What and when.** On `/:locale/order/:orderNumber`, a "Bon de commande" / "وصل الطلب" PDF (A4 portrait, in the page's language, Arabic right to left) downloads by itself the first time the page shows that order. A "Télécharger le bon de commande" / "تحميل وصل الطلب" button downloads it again at any time; it is the fallback for browsers that block automatic downloads (mobile Safari above all). The file is named `bon-de-commande-<orderNumber>.pdf` in both languages.
-  - **Once per order.** The order number of the last automatic download is kept in `sessionStorage` next to the saved order (`orologio:last-order-document`). A reload, coming back to the page or switching language does not download it again. Without storage there is no automatic download, only the button.
+  - **Once per order.** The order number of the last automatic download is kept in `sessionStorage` next to the saved order (`horlogerie-dey:last-order-document`). A reload, coming back to the page or switching language does not download it again. Without storage there is no automatic download, only the button.
   - **Data.** Built entirely in the browser from the order saved at checkout (`storeLastOrder`: the server's response to `POST /orders`) and the public store settings already loaded by the site layout. Totals, prices and fees are the server's, formatted with `formatPrice`; nothing is recalculated. No lookup endpoint is added. When the order is not saved in this browser (the "not found" branch), there is no download and no button.
   - **Content.** Logo, store name, address and phone (settings); title, order number, date and time; customer name, phone, wilaya (localized), commune, address and delivery type; lines with product name, variant, SKU, unit price, quantity and line total; subtotal, delivery fee and total in DZD; payment "cash on delivery", status "pending confirmation", and the next step (the store calls to confirm). Footer: the WhatsApp number (or the phone) as a way to ask about the order, never as a way to order (D-034). Never a barcode (D-043): order snapshots carry only the SKU.
   - **How it is drawn.** No library. `client/src/features/checkout/order-pdf.ts` draws the document on A4 canvases (200 dpi) with the Canvas 2D API, in the site's web fonts (Cormorant Garamond, Inter, IBM Plex Sans Arabic) and the DESIGN.md colours. The browser's own text engine shapes Arabic and applies the bidi algorithm. Latin runs inside Arabic (phone numbers) are wrapped in LRI/PDI by the data builder, and the renderer also draws them as separate left-to-right runs, so they never depend on a browser's canvas honouring isolates. Each page becomes a JPEG, and `pdf.ts`, a small PDF 1.4 writer, puts one full-page image on each PDF page. Long orders continue on further pages with the table header repeated.
@@ -507,8 +507,9 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
   - **Toasts.** `components/ui/toast-store.ts` keeps the queue and timers outside React (unit-tested); `Toast.tsx` (`ToastProvider`, viewport) and `toast-context.ts` (`useToast`) expose `show({ title, description?, action? })`. The provider is mounted once in `LocaleBoundary`, above every storefront and admin page, because a toast needs the router (its link) and the translations; a toast therefore survives navigation. Each toast stays 4 s (`TOAST_DURATION_MS`), pauses while the pointer is over the stack or focus is inside it and then finishes the time it had left, has a close button, and stacks with the newest last (3 at most; the oldest is dropped). Forest surface, ivory text, champagne check and start border, link with the champagne underline. Bottom of the screen inside the 16 px gutter on phones, bottom end corner (right in French, left in Arabic) from `sm`. Framer Motion fade and 16 px rise; under reduced motion `MotionConfig` keeps only the fade. The always-present `role="status"` `aria-live="polite"` region announces each toast; nothing takes focus.
   - **Add to cart.** `ProductActions` (the only place an item is added) shows "Ajouté au panier", "<product name> — quantité : n" and a "Voir le panier" link. The inline status line under the button is removed so the message is announced once.
   - **Required fields.** A mandatory field is one the server's zod schema refuses empty. Its label shows the red asterisk (`Label required`, or `RequiredMark` in a fieldset legend) and its control carries `required` (`aria-required` on the stock screen's variant combobox). Each form with a mandatory field shows one `RequiredLegend`, "* Champ obligatoire" / "* حقل إلزامي", above its first field. The product page's earlier "Champs obligatoires" legend now uses it.
-  - **Tab icon.** The "Ŏ" mark (`brand/orologio-mark-forest.png`, 164×175) is used unchanged, centred on square canvases with ImageMagick (a system tool, not a project dependency): `favicon.ico` (16/32/48, transparent), `favicon-32.png` (transparent) and `apple-touch-icon.png` (180×180 on ivory `#F5F1EA`, because iOS fills transparency with black). No crop, recolour or effect. Declared in `index.html`, so every locale and the admin show it.
+  - **Tab icon.** The "Ŏ" mark (`brand/horlogerie-dey-mark-forest.png`, 164×175) is used unchanged, centred on square canvases with ImageMagick (a system tool, not a project dependency): `favicon.ico` (16/32/48, transparent), `favicon-32.png` (transparent) and `apple-touch-icon.png` (180×180 on ivory `#F5F1EA`, because iOS fills transparency with black). No crop, recolour or effect. Declared in `index.html`, so every locale and the admin show it.
 - Consequences: other screens can call `useToast()` when they need a passing notice; admin save messages keep their own inline notices (`useFadingSuccess`). If the mark changes, the three icon files must be generated again from it. A toast's link keeps the language it was created in if the visitor switches language within its 4 s.
+- Amended 2026-12-01 (owner request): the "* Champ obligatoire" / "* حقل إلزامي" legend is removed from every form, with its `RequiredLegend` component and `form.requiredLegend` text. Mandatory fields keep their red asterisk and their `required` attribute; the "Champ obligatoire" error under an empty field is unchanged.
 
 ## D-051 — Commune list per wilaya, and an address for home delivery only
 
@@ -534,3 +535,27 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
   - Unchanged: the seed never updates an existing page (content, titles or publish status), so a page the owner unpublished or edited stays as it is on a rerun. FAQ questions are still created published unless they contain a `[À compléter : …]` / `[يُستكمل: …]` marker.
   - Unchanged: the Prisma default `Page.isPublished @default(false)` and the admin's page save; only the seed differs.
 - Consequences: on a database without these pages, the seeded ABOUT, RETURNS, PRIVACY and TERMS pages are visible to visitors at once, **including their `[À compléter : …]` markers** (the seed does not go through the admin's marker confirmation), and the header "À propos" link and the footer links appear. The owner should replace the markers (TASKS Phase 7) before the site is public, or unpublish a page in the admin; a rerun will not publish it again. Databases where the pages already exist (including the local one) are not affected.
+
+## D-053 — Horlogerie Dey identity: classic heritage, navy and gold
+
+- Date: 2026-12-01
+- Status: Accepted (owner request: an existing store code base is reused for Horlogerie Dey). Supersedes the palette and typography of D-011 and the "Ŏ" mark of D-050; the icon files of D-050 are kept and regenerated. Client and docs only; no schema, API or business-logic change.
+- Context: the repository is a copy of another watch store's code base. The new store has its own name and logo (a gold crown, an "OR" band and "DEY", supplied as a photograph on navy fabric) and must not look like that store recoloured.
+- Decision:
+  - **Name.** "Horlogerie Dey" (Latin wordmark "HORLOGERIE DEY"); Arabic name "ساعات الداي". Technical names follow: `horlogerie-dey` for paths, services and files, `horlogerie_dey` for the database and the session cookie (`horlogerie_dey_admin_session`), `HORLOGERIE_DEY_` for the operations scripts' variables, `horlogerie-dey:` for browser storage keys. The store names' schema defaults are "Horlogerie Dey" / "ساعات الداي" (since D-054, in the `init` migration); the settings seed treats those values as "not named yet".
+  - **Style.** Classic heritage: framed plates, fine double gold rules, engraved capitals, navy bands; calmer motion than before (shorter distances, no scroll-linked parallax). Details in `docs/DESIGN.md`.
+  - **Logo.** Transparent variants cut from the supplied artwork without redrawing (emblem, crown; gold, navy, parchment), a text lockup "crown + HORLOGERIE DEY" in the display face, and browser icons from the gold crown.
+  - **Palette and type.** Tokens renamed to neutral roles (`primary`, `primary-deep`, `accent`, `accent-soft`, `surface`, `ink`), values sampled from the logo; Marcellus + Source Sans 3 in French, Amiri + IBM Plex Sans Arabic in Arabic. Every text pairing is at or above 4.5:1; gold never carries text on parchment.
+- Consequences: a future rebrand changes token values, the files in `client/public/brand/` and the fonts link, not component class names. The D-028 ring and marquee, the D-030/D-031 photo banners, the parallax and the template's logos and unused photographs were deleted (owner request, 2026-12-01). Storefront photographs that carry the template's green styling must be replaced (IMAGE_PLAN.md).
+
+## D-054 — One fresh migration history for Horlogerie Dey
+
+- Date: 2026-12-01
+- Status: Accepted (owner request). Builds on D-053. No change to the data model, the API or the application code.
+- Context: the 18 inherited migrations were the template store's history (its upgrades and data fixes), plus one D-053 migration for the store-name defaults. Horlogerie Dey had never been deployed, and its only database was its local development one.
+- Decision:
+  - The 19 migrations are replaced by a single `server/prisma/migrations/20261201000000_init/migration.sql`: the data model generated from `schema.prisma` (`prisma migrate diff --from-empty`), the three order CHECK constraints in their final form (`orders_website_delivery_check` with the address optional, `orders_in_store_check`, `orders_discount_check`), and the attribute reference data (6 attributes, 27 values, fixed ids, Gender single-choice).
+  - Verified before switching: applied to an empty database and compared with the database built by the old history. The structure (tables, columns, types, defaults, indexes, foreign keys, constraints) and the attribute data were identical; only the column order differs.
+  - The template's data fixes (usernames and phones for old accounts, first super-admin promotion, SKU-to-barcode copy, gender backfill) had nothing to act on in a new database, so they are not carried over. Their tests (`users.migration.test.ts` and the "migration data step" block of `barcodes.test.ts`) are removed.
+  - The local `horlogerie_dey` database was recreated from the new history and seeded again. The template store's own database was not touched.
+- Consequences: migration names cited in earlier decisions and in `docs/PROGRESS.md` refer to the template's history, which is kept only in git. Any database built from the old history must be recreated, not migrated (`prisma migrate` would report the old migrations as missing). Future schema changes add migrations after `init` as usual; applied migrations are never edited.

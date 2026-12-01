@@ -18,7 +18,7 @@ export function QuantityStepper({
   const t = useT();
   const clamp = (n: number) => Math.max(1, Math.min(max, n));
   const buttonClass =
-    'flex size-11 items-center justify-center text-forest transition-colors hover:bg-line/60 disabled:cursor-not-allowed disabled:opacity-40';
+    'flex size-11 items-center justify-center text-primary transition-colors hover:bg-line/60 disabled:cursor-not-allowed disabled:opacity-40';
   return (
     <div className="inline-flex items-center border border-line bg-white">
       <button

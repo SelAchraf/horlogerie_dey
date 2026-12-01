@@ -53,7 +53,7 @@ export function AdminInventoryPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">
+        <h1 className="font-display text-display-3 text-primary">
           {t('adminCatalog', 'inventoryTitle')}
         </h1>
         <Button
@@ -134,10 +134,10 @@ export function AdminInventoryPage() {
                 const product = m.variant.product;
                 const label = t('adminOrder', `movement_${m.type}`);
                 return (
-                  <tr key={m.id} className="hover:bg-ivory">
+                  <tr key={m.id} className="hover:bg-surface">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="size-12 shrink-0 overflow-hidden bg-ivory">
+                        <div className="size-12 shrink-0 overflow-hidden bg-surface">
                           {product.image && (
                             <img
                               src={cdnImage(product.image.url, 160)}

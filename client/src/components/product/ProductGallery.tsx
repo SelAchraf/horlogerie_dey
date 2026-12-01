@@ -18,7 +18,7 @@ const ZOOM = 2.5;
 const SWIPE_MIN = 40;
 
 const arrowButton =
-  'absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center border border-line bg-ivory/90 text-forest transition-[background-color,border-color,opacity] duration-200 hover:border-forest hover:bg-ivory sm:opacity-80 sm:group-hover:opacity-100 sm:focus-visible:opacity-100';
+  'absolute top-1/2 z-10 flex size-11 -translate-y-1/2 items-center justify-center border border-line bg-surface/90 text-primary transition-[background-color,border-color,opacity] duration-200 hover:border-primary hover:bg-surface sm:opacity-80 sm:group-hover:opacity-100 sm:focus-visible:opacity-100';
 
 /**
  * True only for an actual mouse. Touch and pen input report their own pointer type, so phones,
@@ -174,7 +174,7 @@ export function ProductGallery({
               <ChevronRight className="size-5 rtl:-scale-x-100" aria-hidden="true" />
             </button>
             <p
-              className="absolute inset-e-3 bottom-3 bg-ivory/90 px-2 py-0.5 text-xs text-charcoal tabular-nums"
+              className="absolute inset-e-3 bottom-3 bg-surface/90 px-2 py-0.5 text-xs text-ink tabular-nums"
               aria-live="polite"
             >
               {/* LTR so Arabic reads "1 / 3", not the mirrored "3 / 1". */}
@@ -197,7 +197,7 @@ export function ProductGallery({
                 onClick={() => setIndex(i)}
                 aria-label={t('product', 'imageOf', { index: i + 1, total: count })}
                 aria-current={i === index ? 'true' : undefined}
-                className={`block size-20 overflow-hidden border bg-white transition-[border-color,opacity] duration-200 ${i === index ? 'border-forest ring-1 ring-forest' : 'border-line opacity-75 hover:border-muted hover:opacity-100'}`}
+                className={`block size-20 overflow-hidden border bg-white transition-[border-color,opacity] duration-200 ${i === index ? 'border-primary ring-1 ring-primary' : 'border-line opacity-75 hover:border-muted hover:opacity-100'}`}
               >
                 <img
                   src={cdnImage(img.url, 160)}

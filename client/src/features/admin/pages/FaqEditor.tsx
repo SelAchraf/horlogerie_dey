@@ -5,7 +5,7 @@ import { Checkbox, Input, Label, Textarea } from '@/components/ui/Field';
 import { FAQ_LIMITS, newRow, type FaqErrors, type FaqField, type FaqRow } from './faqDraft';
 
 const iconButton =
-  'flex size-10 shrink-0 items-center justify-center text-forest transition-colors hover:bg-ivory disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent';
+  'flex size-10 shrink-0 items-center justify-center text-primary transition-colors hover:bg-surface disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent';
 
 /**
  * The FAQ questions on the Pages screen (D-037): one collapsible row per question with the FR
@@ -93,7 +93,7 @@ export function FaqEditor({
   return (
     <section className="sm:col-span-2" aria-labelledby="faq-title">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="faq-title" className="font-display text-2xl text-forest">
+        <h2 id="faq-title" className="font-display text-2xl text-primary">
           {t('adminPages', 'faqTitle')}
         </h2>
         <span className="text-sm text-muted tabular-nums">
@@ -133,7 +133,7 @@ export function FaqEditor({
                       aria-hidden="true"
                     />
                     <span className="text-xs text-muted tabular-nums">{n}.</span>
-                    <span className="truncate text-sm font-medium text-charcoal">{label}</span>
+                    <span className="truncate text-sm font-medium text-ink">{label}</span>
                   </button>
                   <span className="hidden items-center gap-2 sm:flex">
                     <span className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-muted">
@@ -200,7 +200,7 @@ export function FaqEditor({
         type="button"
         onClick={add}
         disabled={disabled || full}
-        className="mt-3 inline-flex min-h-11 items-center gap-2 border border-dashed border-line px-4 text-sm text-forest transition-colors hover:border-forest disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-3 inline-flex min-h-11 items-center gap-2 border border-dashed border-line px-4 text-sm text-primary transition-colors hover:border-primary disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Plus className="size-4" aria-hidden="true" />
         {t('adminPages', 'addQuestion')}

@@ -1,4 +1,4 @@
-// OROLOGIO — Prisma schema
+// Horlogerie Dey — Prisma schema
 // Decisions: D-002 (DZD Decimal), D-015 guest checkout, D-016 variants, D-017 categories/brand/gender,
 // D-018 stock on confirmation, D-019 delivery per wilaya, D-020 order source, D-021 owner-supplied content.
 // Localized text uses explicit *Ar / *Fr columns (Arabic / French).
@@ -461,8 +461,8 @@ model OrderStatusHistory {
 /// Single-row table (id is always 1).
 model StoreSetting {
   id             Int      @id @default(1)
-  storeNameAr    String   @default("OROLOGIO")
-  storeNameFr    String   @default("OROLOGIO")
+  storeNameAr    String   @default("ساعات الداي")
+  storeNameFr    String   @default("Horlogerie Dey")
   whatsappNumber String? /// E.164, e.g. +2135XXXXXXXX
   contactPhone   String?
   contactEmail   String?

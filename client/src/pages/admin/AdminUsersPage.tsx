@@ -45,7 +45,7 @@ export function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <h1 className="font-display text-display-3 text-forest">{t('adminUsers', 'title')}</h1>
+        <h1 className="font-display text-display-3 text-primary">{t('adminUsers', 'title')}</h1>
         <ButtonLink to={adminPaths.userNew(locale)}>{t('adminUsers', 'newUser')}</ButtonLink>
       </div>
       <p className="max-w-3xl text-sm text-muted">{t('adminUsers', 'hint')}</p>
@@ -122,9 +122,9 @@ export function AdminUsersPage() {
             </thead>
             <tbody className="divide-y divide-line">
               {users.map((u) => (
-                <tr key={u.id} className={`hover:bg-ivory ${u.isActive ? '' : 'text-muted'}`}>
+                <tr key={u.id} className={`hover:bg-surface ${u.isActive ? '' : 'text-muted'}`}>
                   <td className="px-4 py-3">
-                    <span className="font-medium text-charcoal">
+                    <span className="font-medium text-ink">
                       {u.fullName}
                       {u.id === me.id && (
                         <span className="ms-1.5 text-xs font-normal text-muted">
@@ -169,7 +169,7 @@ export function AdminUsersPage() {
                   <td className="px-4 py-3 text-end">
                     <Link
                       to={adminPaths.user(locale, u.id)}
-                      className="underline underline-offset-4 hover:text-forest"
+                      className="underline underline-offset-4 hover:text-primary"
                       aria-label={t('adminUsers', u.canManage ? 'editNamed' : 'viewNamed', {
                         name: u.fullName,
                       })}

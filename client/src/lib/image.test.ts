@@ -1,12 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { cdnImage, cdnSrcSet, responsiveImage } from './image';
 
-const URL_ = 'https://res.cloudinary.com/demo/image/upload/v1795354189/orologio/products/p1/01.png';
+const URL_ =
+  'https://res.cloudinary.com/demo/image/upload/v1795354189/horlogerie-dey/products/p1/01.png';
 
 describe('cdnImage', () => {
   it('inserts resize, format and quality after /upload/', () => {
     expect(cdnImage(URL_, 640)).toBe(
-      'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_limit,w_640/v1795354189/orologio/products/p1/01.png',
+      'https://res.cloudinary.com/demo/image/upload/f_auto,q_auto,c_limit,w_640/v1795354189/horlogerie-dey/products/p1/01.png',
     );
   });
 

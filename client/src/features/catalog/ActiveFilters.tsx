@@ -74,7 +74,7 @@ export function ActiveFilters({ facets, brands }: { facets: AttributeFacet[]; br
           type="button"
           onClick={() => setParams(chip.remove(), { preventScrollReset: true })}
           aria-label={t('catalog', 'removeFilter', { label: chip.label })}
-          className="inline-flex min-h-11 items-center gap-2 border border-line bg-white px-3.5 text-sm text-charcoal transition-colors hover:border-forest hover:text-forest"
+          className="inline-flex min-h-11 items-center gap-2 border border-line bg-white px-3.5 text-sm text-ink transition-colors hover:border-primary hover:text-primary"
         >
           {chip.label}
           <X className="size-3.5 shrink-0" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function ActiveFilters({ facets, brands }: { facets: AttributeFacet[]; br
       <button
         type="button"
         onClick={() => setParams(clearAllFilters(params), { preventScrollReset: true })}
-        className="inline-flex min-h-11 items-center px-2 text-sm text-forest underline underline-offset-4 hover:text-forest-deep"
+        className="inline-flex min-h-11 items-center px-2 text-sm text-primary underline underline-offset-4 hover:text-primary-deep"
       >
         {t('catalog', 'clearAll')}
       </button>
