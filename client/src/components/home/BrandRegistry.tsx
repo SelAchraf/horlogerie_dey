@@ -24,10 +24,14 @@ export function BrandRegistry({ brands }: { brands: LogoBrand[] }) {
     <section aria-labelledby={headingId} className="bg-white">
       <Container className="py-section">
         <SectionHeading id={headingId} title={t('home', 'brands')} />
-        {/* The list draws the start and top hairlines, each cell its end and bottom ones. */}
-        <ul className="grid grid-cols-2 border-s border-t border-line sm:grid-cols-3 lg:grid-cols-6">
+        {/* A centred wrap, so an incomplete last row sits in the middle. Each cell draws its own
+            four hairlines and overlaps its neighbours by 1px, so shared lines stay single. */}
+        <ul className="flex flex-wrap justify-center pt-px">
           {brands.map((brand) => (
-            <li key={brand.id} className="border-e border-b border-line">
+            <li
+              key={brand.id}
+              className="-ms-px -mt-px basis-1/2 border border-line sm:basis-1/3 lg:basis-1/6"
+            >
               <Link
                 to={`${paths.shop(locale)}?brand=${encodeURIComponent(brand.slug)}`}
                 className="group flex h-24 items-center justify-center p-5 transition-colors duration-300 hover:bg-surface focus-visible:bg-surface focus-visible:outline-offset-[-3px] sm:h-28"

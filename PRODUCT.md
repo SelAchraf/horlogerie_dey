@@ -48,7 +48,8 @@ Horlogerie Dey sells authentic watches from known brands. Authenticity is the ma
 ## Evidence on Hand
 
 - Present: genuine product photographs of the watches sold; an active social media presence.
-- Absent, never to be fabricated: customer reviews or testimonials, lifestyle or editorial brand photography, press, sales figures, authenticity certificates or warranty terms.
+- Approved by the owner (2026-12-01): generated atmosphere images with no watches, brands or text (the home hero and the collection fallback, `IMAGE_PLAN.md`). They set the mood only and are never presented as stock; real product photographs remain the only product evidence.
+- Absent, never to be fabricated: customer reviews or testimonials, lifestyle or editorial photography that shows watches or brands, press, sales figures, authenticity certificates or warranty terms.
 - Policy texts and delivery promises do not exist until the owner supplies them.
 
 ## Product Principles

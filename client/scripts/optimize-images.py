@@ -19,10 +19,11 @@ MANIFEST = ROOT / "src" / "lib" / "site-images.ts"
 #        optional crop window as fractions x0,y0,x1,y1)
 # The crop window is applied first; the result is then centre-cropped to the ratio.
 IMAGES = {
-    # Home hero arch (D-053): shown at 4:5 under a round-topped frame that hides the top corners.
-    "hero-home": ("hero-home.jpeg", 4 / 5, [640, 960, 1280, 1856], None),
+    # Home hero (D-053, amended 2026-12-01): fills the whole hero section as its background
+    # (object-cover), so it keeps the source's own ratio.
+    "hero-home": ("hero-home.jpeg", None, [640, 960, 1280, 1856], None),
     # Collections arcade (D-053): a 3:4 arched window, at most ~260 px wide.
-    "collection-fallback": ("collection-fallback.jpg", 3 / 4, [480, 960], None),
+    "collection-fallback": ("collection-fallback.jpeg", 3 / 4, [480, 960], None),
 }
 # Link-preview image: JPEG, because some social crawlers do not read WebP. The Horlogerie Dey card
 # (gold emblem and wordmark on navy, D-053) is its own source: image-sources/share-card.jpeg.

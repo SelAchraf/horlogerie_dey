@@ -13,7 +13,8 @@ const SIZES = '(min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 6
 
 /**
  * Home "Collections" (D-053, replaces the D-028 ring): an arcade of arched windows, one per
- * category. A swipeable row on phones (snap), a grid from `sm`. Hover or focus: the photograph
+ * category. A swipeable row on phones (snap); from `sm` a centred wrap of 3 / 4 / 5 per row, so an
+ * incomplete last row sits in the middle. Hover or focus: the photograph
  * eases in by 3% and a gold arch is drawn inside the frame. Nothing moves on its own.
  */
 export function CollectionsArcade({ categories }: { categories: Category[] }) {
@@ -34,12 +35,15 @@ export function CollectionsArcade({ categories }: { categories: Category[] }) {
             </Link>
           }
         />
-        <ul className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-4 xl:grid-cols-5">
+        <ul className="-mx-4 flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0">
           {categories.map((category, i) => {
             const name = pick(category, 'name', locale);
             const count = category.productCount;
             return (
-              <li key={category.id} className="w-56 shrink-0 snap-start sm:w-auto">
+              <li
+                key={category.id}
+                className="w-56 shrink-0 snap-start sm:w-[calc((100%-3rem)/3)] lg:w-[calc((100%-4.5rem)/4)] xl:w-[calc((100%-6rem)/5)]"
+              >
                 <FadeIn delay={Math.min(i, 5) * 0.06}>
                   <Link
                     to={paths.category(locale, category.slug)}

@@ -425,7 +425,7 @@ export function AdminDashboardPage() {
       </section>
 
       <div className="grid gap-10 lg:grid-cols-2">
-        <section aria-labelledby="top-products">
+        <section className="min-w-0" aria-labelledby="top-products">
           <h2 id="top-products" className={`mb-3 ${sectionTitle}`}>
             {t('adminDashboard', 'topProducts')}
           </h2>
@@ -468,7 +468,7 @@ export function AdminDashboardPage() {
           )}
         </section>
 
-        <section aria-labelledby="top-wilayas">
+        <section className="min-w-0" aria-labelledby="top-wilayas">
           <h2 id="top-wilayas" className={`mb-3 ${sectionTitle}`}>
             {t('adminDashboard', 'topWilayas')}
           </h2>
@@ -512,7 +512,7 @@ export function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-10 lg:grid-cols-5">
-        <section className="lg:col-span-3" aria-labelledby="recent">
+        <section className="min-w-0 lg:col-span-3" aria-labelledby="recent">
           <div className="mb-3 flex items-end justify-between">
             <h2 id="recent" className={sectionTitle}>
               {t('adminDashboard', 'recentOrders')}
@@ -550,7 +550,7 @@ export function AdminDashboardPage() {
           )}
         </section>
 
-        <section className="lg:col-span-2" aria-labelledby="low-stock">
+        <section className="min-w-0 lg:col-span-2" aria-labelledby="low-stock">
           <h2 id="low-stock" className={`mb-3 ${sectionTitle}`}>
             {t('adminDashboard', 'lowStock', { threshold: data.lowStock.threshold })}
           </h2>

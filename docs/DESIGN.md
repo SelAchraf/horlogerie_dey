@@ -69,7 +69,7 @@ Implemented scale (`client/src/styles/index.css`): `text-display-1` (hero) to `t
 
 - Generous but purposeful whitespace; strong, symmetric alignment (centred headings, centred card text).
 - Bands alternate grounds so sections read as plates: navy, parchment, white, parchment, white, navy.
-- Thin separators and restrained borders. The heritage ornaments are only: the **double gold rule** (`border-double` 3px in `accent`: under the header, above the footer, around the commitments and the story plate), the **crown ornament** (`components/ui/Ornament.tsx`: two gold hairlines meeting the crown, under section titles) and the **arch** (`rounded-t-full`: the hero photograph and the collection windows).
+- Thin separators and restrained borders. The heritage ornaments are only: the **double gold rule** (`border-double` 3px in `accent`: under the header, above the footer, around the commitments and the story plate), the **crown ornament** (`components/ui/Ornament.tsx`: two gold hairlines meeting the crown, under section titles) and the **arch** (`rounded-t-full`: the collection windows).
 - Product photography is the main visual asset; consistent ratios within a collection (4:5 cards).
 - Keep navigation, filters, cart, and checkout immediately understandable.
 - Avoid heavy shadows, glass effects, decorative gradients, textures and flourishes over content.
@@ -78,11 +78,11 @@ Implemented rhythm: `py-section` between home sections, `pt-page` at the top of 
 
 ### Home page (D-053)
 
-1. **Frontispiece** (`HomeHero`): navy (`primary-deep`) band; at the reading start a gold eyebrow "Horlogerie à Alger" with a short rule, the `text-display-1` title, a short double gold rule, the subtitle and the gold shop button; at the end the house photograph in a 4:5 arch, ringed by a gold hairline arch. Stacked on phones, copy first.
+1. **Frontispiece** (`HomeHero`): the house photograph (`hero-home`, a cognac strap on navy felt) fills the whole band (`object-cover`), under a `primary-deep` scrim: on phones it fades from the top, where the copy sits, so the strap shows below the button; from `lg` it fades from the reading start (left in French, right in Arabic) and the copy sits at that side, vertically centred. The copy: a gold eyebrow "Horlogerie à Alger" with a short rule, the `text-display-1` title, a short double gold rule, the subtitle and the gold shop button. Amended 2026-12-01 (owner request; the photograph was in a 4:5 arch).
 2. **Commitments** (`Commitments`): small-caps label, then three numbered items (I, II, III in Marcellus) between a double gold rule, hairline-separated columns from `sm`.
-3. **Collections** (`CollectionsArcade`, replaces the D-028 ring): white band, centred heading with "Voir tout", arched 3:4 windows with the name and count below. Swipeable snap row on phones; 3 / 4 / 5 columns from `sm` / `lg` / `xl`.
+3. **Collections** (`CollectionsArcade`, replaces the D-028 ring): white band, centred heading with "Voir tout", arched 3:4 windows with the name and count below. Swipeable snap row on phones; 3 / 4 / 5 per row from `sm` / `lg` / `xl`, an incomplete last row centred.
 4. **Selection**: the product grid under a centred heading (D-038 unchanged).
-5. **Brands** (`BrandRegistry`, replaces the marquee): white band, a still register of logos in hairline cells (2 / 3 / 6 columns), grey at rest, colour on hover or focus.
+5. **Brands** (`BrandRegistry`, replaces the marquee): white band, a still register of logos in hairline cells (2 / 3 / 6 per row, an incomplete last row centred), grey at rest, colour on hover or focus.
 6. **The house** (`HouseStory`, last, flush with the footer): navy, a plate framed by a double gold rule with the gold emblem, the story, the shop address with a Maps link ("Nous rendre visite") and "Notre histoire" while the About page is published.
 
 ## 5. Components

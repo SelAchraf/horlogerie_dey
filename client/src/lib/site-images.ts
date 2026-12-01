@@ -2,7 +2,7 @@
 // width/height are the intrinsic size of the largest file; widths lists every file on disk.
 export const siteImages = {
   'hero-home': { width: 1856, height: 2304, widths: [640, 960, 1280, 1856] },
-  'collection-fallback': { width: 1200, height: 800, widths: [600, 1200] },
+  'collection-fallback': { width: 960, height: 1280, widths: [480, 960] },
 } as const;
 
 export type SiteImageName = keyof typeof siteImages;

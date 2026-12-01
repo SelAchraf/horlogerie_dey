@@ -99,7 +99,7 @@ function BlockView({ block }: { block: Block }) {
           }`}
         >
           {block.items.map((item, i) => (
-            <li key={i} className="ps-1.5">
+            <li key={i} className="ps-1.5 text-pretty">
               <Inlines nodes={item} />
             </li>
           ))}

@@ -724,3 +724,25 @@ Phase 7: responsive/RTL/accessibility QA on real devices, security review, SEO, 
 
 - Owner request: the legend is removed from the 15 admin forms that showed it (it was already gone from the storefront), with `RequiredLegend` and the `form.requiredLegend` text in both languages. Asterisks and `required` stay.
 - Checks: format, lint, typecheck pass; client tests 192/192.
+
+### 2026-12-01 — Impeccable scan: dashboard overflow fixed, waivers recorded
+
+- Scan: `impeccable detect` (4.12.1) over 14 pages (8 storefront, 6 admin) in FR and AR at 390×844 and 1280×800, against a temporary mock API outside the repository.
+- Admin dashboard: at 390 px the page was wider than the screen (469 px in FR, 480 px in AR) because the grid sections around the top products, top wilayas, recent orders and low stock lists could not shrink below their long, non-wrapping names. The four sections get `min-w-0`, so the names truncate (`AdminDashboardPage.tsx`).
+- Page content: list items use `text-wrap: pretty` (`text-pretty` in `RichContent.tsx`), so a single word no longer sits alone on the last line.
+- Waivers in `.impeccable/config.json`, each scoped to one rule and the narrowest page glob (the detector reads no value for these rules): `cream-palette` on every page (parchment ground, DESIGN §2); `kicker-above-heading` on the home page (`**/fr`, `**/ar`: the hero eyebrow and "La maison"); `low-contrast` on the checkout (`**/fr/checkout`, `**/ar/checkout`: the disabled stop-desk option).
+- Re-scan: 0 findings on the 56 page, language and size combinations; without the config only the waived findings return.
+- Checks: format, lint, typecheck pass; client tests 192/192; the 3 non-DB server test files pass. Server DB tests not run (they would write to the local `horlogerie_dey` database).
+
+### 2026-12-01 — Horlogerie Dey atmosphere images; full-bleed home hero
+
+- Images: the template's `hero-home` (green felt) and `collection-fallback` (champagne linen on green felt) replaced by owner-supplied generated images from the IMAGE_PLAN.md prompts (navy felt, parchment linen, brass buckle, cognac strap; no dial, brand or text). Sources `client/image-sources/hero-home.jpeg` and `collection-fallback.jpeg`; `optimize-images.py` now reads `collection-fallback.jpeg` and keeps the hero's own ratio; outputs regenerated, the stale `collection-fallback-600/1200.webp` deleted.
+- Home hero (owner request, D-053 amended): the photograph fills the whole section behind the copy, under a deep-navy scrim (from the top on phones, from the reading start from `lg`). Alt text `images.hero` rewritten in FR and AR. `PRODUCT.md` "Evidence on Hand" records the owner's approval of generated atmosphere images.
+- Not done, awaiting the owner: the 12 category pictures in `client/public/categories/` (template photos, mostly other brands' marketing images; listed in IMAGE_PLAN.md).
+- Checks: client typecheck, lint, tests 192/192, format pass; home page screenshotted in FR and AR at 1440 and 390 px in headless Chrome.
+
+### 2026-12-01 — Brand register and collections: incomplete last row centred
+
+- Owner request: on the home "Nos marques" register, a last row with fewer logos than columns is centred instead of starting at the reading edge. `BrandRegistry.tsx` uses a centred flex wrap (2 / 3 / 6 per row) where each cell draws its own hairlines and overlaps its neighbours by 1 px. Checked in headless Chrome: FR and AR at 1440 px (17 brands: 6 + 6 + 5 centred), FR at 390 px (last logo centred).
+- Checks: client typecheck, lint, tests, format pass.
+- Same for the home "Collections" arcade (owner request): from `sm` a centred flex wrap of 3 / 4 / 5 per row with the same gaps (`CollectionsArcade.tsx`); the phone swipe row is unchanged. Checked at 1440 px FR and AR (10 categories: 5 + 5), 1100 px (4 + 4 + 2 centred) and 700 px (3 + 3 + 3 + 1 centred).

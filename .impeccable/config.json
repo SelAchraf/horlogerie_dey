@@ -1,0 +1,29 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": ["**/fr/checkout", "**/ar/checkout"],
+        "createdAt": "2026-12-01T12:33:15.304Z",
+        "reason": "Disabled control, WCAG exempt"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": ["**/fr", "**/ar"],
+        "createdAt": "2026-12-01T12:33:15.346Z",
+        "reason": "Documented hero eyebrow, docs/DESIGN.md:81 (also covers the House story eyebrow \"La maison\", eyebrow labels per docs/DESIGN.md:63)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": ["**"],
+        "createdAt": "2026-12-01T12:33:40.832Z",
+        "reason": "Parchment page ground, docs/DESIGN.md:42"
+      }
+    ]
+  }
+}

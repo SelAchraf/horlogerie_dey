@@ -18,11 +18,11 @@ export const fr = {
     switchTo: 'العربية',
   },
   images: {
-    hero: "Bracelet de montre en cuir au poignet, posé sur un feutre vert dans la lumière de fin d'après-midi.",
+    hero: "Poignet en chemise de lin écru posé sur un feutre bleu nuit, bracelet en cuir cognac à boucle dorée, dans la lumière d'une fenêtre.",
   },
   home: {
     heroEyebrow: 'Horlogerie à Alger',
-    heroTitle: 'Des montres dignes d’un Dey.',
+    heroTitle: 'L’élégance, à votre poignet.',
     heroSubtitle:
       'Une sélection de montres choisies pour leur caractère. Paiement à la livraison partout en Algérie.',
     heroCta: 'Découvrir la boutique',
