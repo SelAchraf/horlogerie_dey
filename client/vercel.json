@@ -1,8 +1,8 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://YOUR-API-HOST.onrender.com/api/:path*" },
-    { "source": "/robots.txt", "destination": "https://YOUR-API-HOST.onrender.com/robots.txt" },
-    { "source": "/sitemap.xml", "destination": "https://YOUR-API-HOST.onrender.com/sitemap.xml" },
+    { "source": "/api/:path*", "destination": "https://horlogerie-dey.onrender.com/api/:path*" },
+    { "source": "/robots.txt", "destination": "https://horlogerie-dey.onrender.com/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "https://horlogerie-dey.onrender.com/sitemap.xml" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

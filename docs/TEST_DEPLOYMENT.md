@@ -4,6 +4,25 @@
 > `docs/DEPLOYMENT.md`). When you move to the VPS, follow
 > [§7 Remove the test deployment](#7-remove-the-test-deployment).
 
+## Deploy checklist
+
+Do the steps in this order. Each arrow is a value you copy from one service to another.
+
+1. **Supabase** (§3): create the project and copy the **Session pooler** string (port 5432),
+   with `?uselibpqcompat=true&sslmode=require` added.
+   → it becomes `DATABASE_URL` on Render, and in the seed commands (§6).
+2. **Render** (§4): create the web service with all the environment variables _before_ the first
+   deploy (the build needs `DATABASE_URL`). For `CLIENT_ORIGIN`, use the Vercel address you plan
+   to use (e.g. `https://horlogerie-dey-test.vercel.app`). Check `/api/v1/health`.
+   → copy the Render host (`<service>.onrender.com`).
+3. **Repository:** in `client/vercel.json`, replace `YOUR-API-HOST.onrender.com` with that Render
+   host (3 places), then commit and push.
+4. **Vercel** (§5): import the project and deploy.
+   → copy the production address. It must equal `CLIENT_ORIGIN` on Render exactly (`https`, no
+   trailing slash). If it differs, update `CLIENT_ORIGIN` on Render and redeploy the API.
+5. **Seeds** (§6): run them from your computer against the Supabase string, in the order shown.
+6. **Check** (end of §6): shop, deep-link reload, admin login and a test order.
+
 ## 1. How it fits together
 
 ```
@@ -38,6 +57,19 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
    - Don't use the _Direct connection_. It is IPv6-only, and Render can't reach it.
 3. That string is your `DATABASE_URL` from now on. Replace `[YOUR-PASSWORD]` in it. If the
    password has special characters (`@ # / ? %`), URL-encode them.
+4. Add `?uselibpqcompat=true&sslmode=require` to the end, so the API connects over TLS:
+
+   ```
+   postgresql://postgres.<ref>:<password>@aws-0-<region>.pooler.supabase.com:5432/postgres?uselibpqcompat=true&sslmode=require
+   ```
+
+   - Don't add `sslmode=require` on its own. The `pg` driver (used by `@prisma/adapter-pg`)
+     treats it as `verify-full`, and Supabase's certificate is not in Node's trust store, so the
+     connection fails with a certificate error. `uselibpqcompat=true` gives the usual meaning:
+     encrypted, certificate not verified.
+   - Without any parameter, the API connects unencrypted. That works only while
+     "Enforce SSL" is off in the Supabase database settings.
+   - Prisma migrations (`db:deploy`) accept the same string.
 
 ## 4. Render (API)
 
@@ -52,8 +84,12 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
      ```
 
      `--prod=false` is required. Because `NODE_ENV=production` is set, pnpm would otherwise skip
-     the dev dependencies (`prisma`, `typescript`) that the build needs. `db:deploy` applies the
-     Prisma migrations to Supabase.
+     the dev dependencies (`prisma`, `typescript`) that the build needs. The server `build`
+     script runs `prisma generate` before `tsc`. `db:deploy` applies the Prisma migrations to
+     Supabase.
+
+     `DATABASE_URL` must already be set when the build runs: `server/prisma.config.ts` reads it,
+     and `prisma generate` stops without it.
 
    - **Start command:** `pnpm --filter server start`
    - **Instance type:** Free is enough for testing. It sleeps after about 15 minutes idle, and
@@ -86,7 +122,9 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
    - **Root directory:** `client`
    - **Framework preset:** Vite
    - **Build command:** `pnpm build` · **Output directory:** `dist`
-   - **Node.js version:** 20.x (Project Settings → Build and Deployment)
+   - **Node.js version:** 22.x (Project Settings → Build and Deployment). Vercel no longer
+     offers 20.x. The root `package.json` `engines` allows Node 22 for this build only (D-014);
+     everything else stays on Node 20.20 (`.nvmrc`).
    - **Environment variable:** `ENABLE_EXPERIMENTAL_COREPACK` = `1`, so Vercel uses the pnpm
      version pinned in `package.json`.
    - Don't set `VITE_API_BASE_URL`. The client must keep calling `/api` on its own address.
@@ -96,15 +134,26 @@ matters because the admin session cookie is `SameSite=Strict` and the API only a
 
 ## 6. Seed the data (from your computer)
 
-Run these from the repo root. Each line passes the variables only to that command, so your
-local `server/.env` is not changed.
+Run these from the repo root, in this order. Each line passes the variables only to that
+command, so your local `server/.env` is not changed.
+
+The seeds still read `server/.env` for any variable you don't pass on the line (values on the
+line win). Always pass `CLOUDINARY_FOLDER='horlogerie-dey/test'` with the Cloudinary
+variables, or a folder set in your local `.env` would be used for the test images.
 
 ```bash
-DATABASE_URL='<supabase session pooler string>' ADMIN_USERNAME='owner' ADMIN_PHONE='0555000000' ADMIN_PASSWORD='<strong password>' ADMIN_NAME='Owner' pnpm --filter server db:seed
+DATABASE_URL='<supabase session pooler string>' ADMIN_USERNAME='owner' ADMIN_PHONE='0555000000' ADMIN_PASSWORD='<strong password, 12+ characters>' ADMIN_NAME='Owner' pnpm --filter server db:seed
+```
+
+Categories and brands also upload their pictures and logos to Cloudinary. Without the Cloudinary
+variables they are created as text only, with a warning.
+
+```bash
+DATABASE_URL='<supabase session pooler string>' CLOUDINARY_CLOUD_NAME='…' CLOUDINARY_API_KEY='…' CLOUDINARY_API_SECRET='…' CLOUDINARY_FOLDER='horlogerie-dey/test' pnpm --filter server db:seed:categories
 ```
 
 ```bash
-DATABASE_URL='<supabase session pooler string>' pnpm --filter server db:seed:categories
+DATABASE_URL='<supabase session pooler string>' CLOUDINARY_CLOUD_NAME='…' CLOUDINARY_API_KEY='…' CLOUDINARY_API_SECRET='…' CLOUDINARY_FOLDER='horlogerie-dey/test' pnpm --filter server db:seed:brands
 ```
 
 ```bash
@@ -115,7 +164,11 @@ DATABASE_URL='<supabase session pooler string>' pnpm --filter server db:seed:del
 DATABASE_URL='<supabase session pooler string>' pnpm --filter server db:seed:pages
 ```
 
-Optional demo catalog (needs the Cloudinary variables too):
+```bash
+DATABASE_URL='<supabase session pooler string>' pnpm --filter server db:seed:settings
+```
+
+Optional demo catalog (needs the Cloudinary variables, and the categories and brands above):
 
 ```bash
 DATABASE_URL='<supabase session pooler string>' CLOUDINARY_CLOUD_NAME='…' CLOUDINARY_API_KEY='…' CLOUDINARY_API_SECRET='…' CLOUDINARY_FOLDER='horlogerie-dey/test' pnpm --filter server db:seed:demo-products
@@ -148,6 +201,8 @@ Then check that it works:
 Do this when the VPS production deployment (`docs/DEPLOYMENT.md`) is live.
 
 1. **Repository:** delete `client/vercel.json` and this file (`docs/TEST_DEPLOYMENT.md`).
+   If nothing else needs Node 22, set `engines.node` in the root `package.json` back to
+   `>=20.20.0 <21` and note it under D-014.
    Remove the test-deployment notes from `docs/PROGRESS.md`, and the link in `README.md` if
    you added one.
 2. **Vercel:** Project → Settings → delete the project.

@@ -94,7 +94,7 @@ Record accepted decisions here. Add new decisions with date, context, decision, 
 - Status: Accepted
 - Context: Phase 0 requires pinned Node.js, package manager, and TypeScript versions before scaffolding. The development machine has Node.js 20.20.2 and pnpm 12.18.0 installed.
 - Decision: Use Node.js 20.20.x (`.nvmrc`), pnpm 12 as the package manager (pinned via `packageManager` in root `package.json`, `engine-strict`), a pnpm workspace with `client/` and `server/` packages, TypeScript in both packages, and exact dependency versions (`save-exact=true`). Application dependency versions are pinned at the time each workspace is created.
-- Consequences: All contributors run the same Node/pnpm line. Root scripts (`dev`, `build`, `lint`, `typecheck`, `test`, `check`) delegate to workspaces. Changing the package manager or Node major is a documented decision, not a drive-by change.
+- Consequences: All contributors run the same Node/pnpm line. Root scripts (`dev`, `build`, `lint`, `typecheck`, `test`, `check`) delegate to workspaces. Changing the package manager or Node major is a documented decision, not a drive-by change. Amended 2026-12-01 (owner request): the root `engines.node` also accepts Node 22 (`>=22.12.0 <23`) because Vercel, which builds the temporary test storefront (`docs/TEST_DEPLOYMENT.md`), no longer offers Node 20. `.nvmrc`, development, Render and production on the VPS (D-048) stay on Node 20.20.x.
 
 ## D-015 — Customer checkout model
 
