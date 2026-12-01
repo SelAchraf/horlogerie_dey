@@ -1,0 +1,508 @@
+// OROLOGIO — Prisma schema
+// Decisions: D-002 (DZD Decimal), D-015 guest checkout, D-016 variants, D-017 categories/brand/gender,
+// D-018 stock on confirmation, D-019 delivery per wilaya, D-020 order source, D-021 owner-supplied content.
+// Localized text uses explicit *Ar / *Fr columns (Arabic / French).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+/// ADMIN: full admin panel. SELLER: boutique sales and website orders only (D-040).
+/// CUSTOMER is reserved for a later phase (D-015).
+enum UserRole {
+  /// The boutique owner (D-042): every ADMIN permission, and the only role that manages ADMIN accounts.
+  SUPER_ADMIN
+  ADMIN
+  SELLER
+  CUSTOMER
+}
+
+enum Gender {
+  MEN
+  WOMEN
+  UNISEX
+}
+
+/// Sales channels (D-034): online checkout, or a counter sale recorded by staff in the shop.
+enum OrderSource {
+  WEBSITE
+  BOUTIQUE
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+/// COD for website orders; CASH or CARD for boutique sales (recorded only, never processed — D-034).
+enum PaymentMethod {
+  COD
+  CASH
+  CARD
+}
+
+enum DeliveryType {
+  HOME
+  STOP_DESK
+  IN_STORE /// boutique sale handed over at the counter (D-034)
+}
+
+enum StockMovementType {
+  ORDER_CONFIRMED
+  ORDER_CANCELLED
+  MANUAL_ADJUSTMENT
+  BOUTIQUE_SALE
+}
+
+enum PageKey {
+  ABOUT
+  FAQ
+  SHIPPING
+  RETURNS
+  PRIVACY
+  TERMS
+}
+
+// ---------------------------------------------------------------------------
+// Users (admins and sellers, D-040; customers reserved for a later phase — D-015)
+// ---------------------------------------------------------------------------
+
+model User {
+  id                 String    @id @default(cuid())
+  /// Sign-in identifier (D-041): 3–32 of [a-z0-9._-], stored lower-case.
+  username           String    @unique
+  fullName           String
+  /// Algerian number in local form (lib/phone.ts); `pending-<id>` until a migrated account enters one (D-041).
+  phone              String    @unique
+  /// Contact only since D-041; no longer used to sign in.
+  email              String?   @unique
+  passwordHash       String
+  role               UserRole  @default(ADMIN)
+  isActive           Boolean   @default(true)
+  /// Set when an admin creates the account or resets its password; the person must choose a new one (D-040).
+  mustChangePassword Boolean   @default(false)
+  lastLoginAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  sessions         Session[]
+  ordersAsCustomer Order[]              @relation("OrderCustomer")
+  ordersCreated    Order[]              @relation("OrderCreatedBy")
+  statusChanges    OrderStatusHistory[]
+  stockMovements   StockMovement[]
+  barcodesCreated  VariantBarcode[]
+
+  @@map("users")
+}
+
+/// Server-side login session (D-013). The cookie holds a random token; only its SHA-256 hash is stored.
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  userId     String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+  ipAddress  String?
+  userAgent  String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+// ---------------------------------------------------------------------------
+// Catalog
+// ---------------------------------------------------------------------------
+
+model Brand {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  name          String    @unique
+  /// Logo shown on the storefront; both fields are null until an image is uploaded.
+  imageUrl      String?
+  imagePublicId String?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  products      Product[]
+
+  @@map("brands")
+}
+
+model Category {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  nameAr        String
+  nameFr        String
+  descriptionAr String?
+  descriptionFr String?
+  imageUrl      String?
+  imagePublicId String?
+  sortOrder     Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  products ProductCategory[]
+
+  @@map("categories")
+}
+
+model Product {
+  id            String    @id @default(cuid())
+  slug          String    @unique
+  nameAr        String
+  nameFr        String
+  descriptionAr String
+  descriptionFr String
+  gender        Gender    @default(UNISEX)
+  brandId       String?
+  isPublished   Boolean   @default(false)
+  isFeatured    Boolean   @default(false)
+  publishedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  brand           Brand?                  @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  categories      ProductCategory[]
+  images          ProductImage[]
+  variants        ProductVariant[]
+  orderItems      OrderItem[]
+  attributeValues ProductAttributeValue[]
+
+  @@index([isPublished, publishedAt])
+  @@index([brandId])
+  @@index([gender])
+  @@map("products")
+}
+
+/// Many-to-many Product <-> Category (D-017).
+model ProductCategory {
+  productId  String
+  categoryId String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([productId, categoryId])
+  @@index([categoryId])
+  @@map("product_categories")
+}
+
+/// Filterable product attribute such as Gender or Movement (D-027). `name` is the French label.
+/// Attribute slugs are also storefront query keys (?movement=automatic), so they must not clash
+/// with the reserved catalog parameters.
+model Attribute {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  nameAr        String   @map("name_ar")
+  /// Whether a product may carry several values of this attribute (Gender: a watch can be Men + Unisex).
+  allowMultiple Boolean  @default(false) @map("allow_multiple")
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  values AttributeValue[]
+
+  @@map("attributes")
+}
+
+/// One option of an attribute; `label` is the French label.
+model AttributeValue {
+  id          String   @id @default(cuid())
+  attributeId String   @map("attribute_id")
+  slug        String
+  label       String
+  labelAr     String   @map("label_ar")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  attribute Attribute               @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  products  ProductAttributeValue[]
+
+  @@unique([attributeId, slug])
+  @@index([attributeId, sortOrder])
+  @@map("attribute_values")
+}
+
+/// Many-to-many Product <-> AttributeValue (D-027).
+model ProductAttributeValue {
+  productId        String @map("product_id")
+  attributeValueId String @map("attribute_value_id")
+
+  product        Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  attributeValue AttributeValue @relation(fields: [attributeValueId], references: [id], onDelete: Cascade)
+
+  @@id([productId, attributeValueId])
+  @@index([attributeValueId, productId])
+  @@map("product_attribute_values")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  url       String
+  publicId  String   @unique
+  altAr     String?
+  altFr     String?
+  sortOrder Int      @default(0)
+  /// Variant this image shows; null = shared by every variant (D-029). Deleting the variant makes it shared.
+  variantId String?
+  createdAt DateTime @default(now())
+
+  product Product         @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([productId, sortOrder])
+  @@index([variantId])
+  @@map("product_images")
+}
+
+/// Every product has at least one variant; a product without options has a single default variant (D-016).
+/// Variants carry their own SKU, price and stock. The variant label (nameAr/nameFr) describes the version,
+/// e.g. "Bracelet acier" / "سوار فولاذي".
+model ProductVariant {
+  id            String   @id @default(cuid())
+  productId     String
+  sku           String   @unique
+  nameAr        String
+  nameFr        String
+  price         Decimal  @db.Decimal(12, 2)
+  stockQuantity Int      @default(0)
+  isDefault     Boolean  @default(false)
+  isActive      Boolean  @default(true)
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  product        Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderItems     OrderItem[]
+  stockMovements StockMovement[]
+  images         ProductImage[]
+  barcodes       VariantBarcode[]
+
+  @@index([productId, sortOrder])
+  @@map("product_variants")
+}
+
+/// Supplier barcode of a variant (D-043). `code` is normalized (lib/barcode.ts) and never equals
+/// another variant's SKU (checked by the products service).
+model VariantBarcode {
+  id          String   @id @default(cuid())
+  variantId   String
+  code        String   @unique
+  createdById String?
+  createdAt   DateTime @default(now())
+
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  createdBy User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([variantId])
+  @@map("variant_barcodes")
+}
+
+/// Ledger of stock changes so confirmation/cancellation are idempotent (D-018).
+/// Rows follow their variant on deletion; variants referenced by orders cannot be deleted, so order-related rows persist.
+model StockMovement {
+  id          String            @id @default(cuid())
+  variantId   String
+  orderId     String?
+  type        StockMovementType
+  quantity    Int /// signed delta applied to stockQuantity
+  note        String?
+  createdById String?
+  createdAt   DateTime          @default(now())
+
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  order     Order?         @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  createdBy User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([orderId, variantId, type])
+  @@index([variantId, createdAt])
+  @@map("stock_movements")
+}
+
+// ---------------------------------------------------------------------------
+// Delivery (D-019)
+// ---------------------------------------------------------------------------
+
+model DeliveryRate {
+  id          String   @id @default(cuid())
+  wilayaCode  Int      @unique /// 1..69
+  nameAr      String
+  nameFr      String
+  homeFee     Decimal  @db.Decimal(12, 2)
+  stopDeskFee Decimal? @db.Decimal(12, 2) /// null when no stop-desk option exists for the wilaya
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("delivery_rates")
+}
+
+// ---------------------------------------------------------------------------
+// Orders
+// ---------------------------------------------------------------------------
+
+model Order {
+  id              String        @id @default(cuid())
+  orderNumber     String        @unique
+  /// Client-generated key for website checkout so a retried submission never creates a second order.
+  clientRequestId String?       @unique
+  source          OrderSource
+  status          OrderStatus   @default(PENDING)
+  paymentMethod   PaymentMethod @default(COD)
+
+  // Customer and delivery snapshots (guest checkout — D-015). Required for WEBSITE orders, optional
+  // or absent for BOUTIQUE (IN_STORE) sales; a CHECK constraint enforces this in the database (D-034).
+  // A website stop-desk order has no address (D-051).
+  customerId    String?
+  customerName  String?
+  customerPhone String?
+  wilayaCode    Int?
+  wilayaName    String?
+  commune       String? /// French name of the commune at order time (D-051)
+  communeCode   Int? /// ONS code from src/lib/communes.ts; null for orders placed before D-051 (D-051)
+  address       String? /// optional, home delivery only for website orders (D-051)
+  customerNote  String?
+  deliveryType  DeliveryType
+
+  // Server-calculated money (D-002)
+  subtotal    Decimal @db.Decimal(12, 2)
+  /// Per-sale amount off the subtotal; boutique sales only, 0 for website orders (D-034).
+  discount    Decimal @default(0) @db.Decimal(12, 2)
+  deliveryFee Decimal @db.Decimal(12, 2)
+  total       Decimal @db.Decimal(12, 2) /// subtotal − discount + deliveryFee
+
+  // Operations
+  internalNote       String?
+  cancellationReason String?
+  createdById        String? /// admin who recorded a boutique sale (D-034)
+  confirmedAt        DateTime?
+  shippedAt          DateTime?
+  deliveredAt        DateTime?
+  cancelledAt        DateTime?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  customer       User?                @relation("OrderCustomer", fields: [customerId], references: [id], onDelete: SetNull)
+  createdBy      User?                @relation("OrderCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  items          OrderItem[]
+  statusHistory  OrderStatusHistory[]
+  stockMovements StockMovement[]
+
+  @@index([status, createdAt])
+  @@index([source, createdAt])
+  @@index([customerPhone])
+  @@map("orders")
+}
+
+/// Immutable snapshot of what was ordered, at the price shown when the order was created.
+model OrderItem {
+  id            String  @id @default(cuid())
+  orderId       String
+  productId     String?
+  variantId     String?
+  productNameAr String
+  productNameFr String
+  variantNameAr String
+  variantNameFr String
+  sku           String
+  unitPrice     Decimal @db.Decimal(12, 2)
+  quantity      Int
+  lineTotal     Decimal @db.Decimal(12, 2)
+
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variant ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+
+  @@index([orderId])
+  @@index([variantId])
+  @@map("order_items")
+}
+
+model OrderStatusHistory {
+  id          String       @id @default(cuid())
+  orderId     String
+  fromStatus  OrderStatus?
+  toStatus    OrderStatus
+  note        String?
+  changedById String?
+  createdAt   DateTime     @default(now())
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy User? @relation(fields: [changedById], references: [id], onDelete: SetNull)
+
+  @@index([orderId, createdAt])
+  @@map("order_status_history")
+}
+
+// ---------------------------------------------------------------------------
+// Store settings and content (D-021). Public values only — never secrets.
+// ---------------------------------------------------------------------------
+
+/// Single-row table (id is always 1).
+model StoreSetting {
+  id             Int      @id @default(1)
+  storeNameAr    String   @default("OROLOGIO")
+  storeNameFr    String   @default("OROLOGIO")
+  whatsappNumber String? /// E.164, e.g. +2135XXXXXXXX
+  contactPhone   String?
+  contactEmail   String?
+  addressAr      String?
+  addressFr      String?
+  /// Google Maps link the footer address opens; null falls back to a search for the address.
+  addressMapsUrl String?  @map("address_maps_url")
+  instagramUrl   String?
+  facebookUrl    String?
+  tiktokUrl      String?
+  updatedAt      DateTime @updatedAt
+
+  @@map("store_settings")
+}
+
+/// Informational pages: about, FAQ, and policies. Content is supplied by the owner (D-021).
+model Page {
+  key         PageKey  @id
+  titleAr     String
+  titleFr     String
+  contentAr   String
+  contentFr   String
+  isPublished Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+
+  @@map("pages")
+}
+
+/// One FAQ question and answer (D-037). Shown on the FAQ page, which must itself be published.
+model FaqItem {
+  id          String   @id @default(cuid())
+  questionFr  String
+  questionAr  String
+  answerFr    String
+  answerAr    String
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([sortOrder])
+  @@map("faq_items")
+}
